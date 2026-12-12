@@ -353,7 +353,7 @@ const ROSTER = [
     hp: 1190, power: 1.21, defense: 1.15, speed: 0.9, chargeRate: 0.92, projSpeed: 0.95,
     dodge: { side: [24, 2, 17], duck: [23, 2, 17], hop: [27, 3, 22] },
     display: { POW: 5, SPD: 1, RNG: 2, DEF: 5 },
-    bio: 'A chrome hunter-frame sent back from a war the machines already won. Pistons hiss before every hook — huge damage, huge wind-ups — and its Z-Charge shrugs off one hit.',
+    bio: 'A chrome hunter-frame sent back from a war the machines already won — its armour burned away, leaving a grinning skull, a ribcage with a reactor burning inside, and eyes that never stop tracking you. Pistons hiss before every hook — huge damage, huge wind-ups — and its Z-Charge shrugs off one hit.',
     moves: {
       jab: { name: 'RIVET JAB', startup: 8, dmg: 34 },
       hookR: { name: 'PISTON HOOK (R)', startup: 22, dmg: 92, recovery: 22 }, hookL: { name: 'PISTON HOOK (L)', startup: 22, dmg: 92, recovery: 22 },
@@ -5097,73 +5097,176 @@ ART.vespera = {
  *  T-99 BASTION — chrome war machine sent back from 2099
  * ------------------------------------------------------------------------- */
 ART.bastion = {
-  sw: 33, scale: 1.04,
-  C: { chrome: '#aab6ca', gun: '#4a5262', gap: '#16191f', red: '#ff2a3a', hot: '#ff8a5a' },
+  sw: 29, scale: 1.13,
+  C: { chrome: '#b4bfd0', steel: '#7c8798', gun: '#3a404c', gap: '#0c0d12', red: '#ff1e30', hot: '#ffd0c8', cable: '#22262e' },
+  /** the hunter: hunched forward, arms hanging loose, head lowered to glare — servos twitch the skull every few seconds */
+  stance(p, T, f, mix, w) {
+    const cyc = T % 150, tw = cyc > 96 && cyc < 112 ? (Math.floor(T / 150) % 2 ? 3.2 : -3.2) : 0, tilt = cyc > 96 && cyc < 112 ? 0.12 : 0;
+    for (const k of ['chest', 'neck', 'sL', 'sR']) p[k].y += 2 * w;
+    p.head.y += 4 * w; p.head.x += tw * w; p.neck.x += tw * 0.3 * w; p.lean += 0.03 * w + tilt * 0.08 * (tw > 0 ? 1 : -1) * w;
+    mix('hL', -33, -104, 0.1, w); mix('eL', -35, -128, 0, w); mix('hR', 33, -108, 0.2, w); mix('eR', 36, -130, 0.05, w);
+    mix('fL', -22, 0, 0, w); mix('fR', 22, 0, 0, w); mix('kL', -17, -48, 0.1, w); mix('kR', 17, -48, 0.1, w);
+  },
+  /** twin-bone segment with an exposed hydraulic piston running alongside */
+  bone(D, a, b, r, side, piston) {
+    const C = this.C, M = { c: C.chrome, k: 'metal' }, dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, nx = -dy / L * side, ny = dx / L * side;
+    const off = (pt, s) => ({ x: pt.x + nx * s, y: pt.y + ny * s, k: pt.k });
+    if (piston) {   // cylinder (dark) + polished rod, offset to the outside of the bone
+      const pa = off(lerpPt(a, b, 0.08), r * 1.9), pm = off(lerpPt(a, b, 0.58), r * 1.9), pb = off(lerpPt(a, b, 0.92), r * 1.7);
+      D.stick(pa, pm, r * 0.95, { c: C.gun, k: 'metal' }); D.stick(pm, pb, r * 0.5, { c: '#eef3fa', k: 'metal' });
+    }
+    D.stick(off(a, -r * 0.7), off(b, -r * 0.7), r * 0.62, { c: C.steel, k: 'metal' });   // second, thinner bone
+    D.stick(off(a, r * 0.35), off(b, r * 0.35), r, M);
+  },
+  /** skeletal claw: palm plate and jointed fingers that curl into a fist when striking */
+  claw(D, e, h, curl) {
+    const C = this.C, M = { c: C.chrome, k: 'metal' }, dx = h.x - e.x, dy = h.y - e.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, nx = -uy, ny = ux, k = h.k || 1;
+    D.ball(h.x, h.y, 3.4 * k, { c: C.gun, k: 'metal' });
+    const palm = { x: h.x + ux * 4.5 * k, y: h.y + uy * 4.5 * k };
+    D.poly([[h.x + nx * 4 * k, h.y + ny * 4 * k], [h.x - nx * 4 * k, h.y - ny * 4 * k], [palm.x - nx * 5 * k + ux * 3 * k, palm.y - ny * 5 * k + uy * 3 * k], [palm.x + nx * 5 * k + ux * 3 * k, palm.y + ny * 5 * k + uy * 3 * k]], M, { lw: 0.8 });
+    for (let i = 0; i < 4; i++) {
+      const s = (i - 1.5) * 2.9 * k, b0 = { x: palm.x + nx * s + ux * 3 * k, y: palm.y + ny * s + uy * 3 * k };
+      const l1 = 5.2 * k * (i === 0 || i === 3 ? 0.85 : 1), sp = (i - 1.5) * (0.35 - curl * 0.25);
+      const j1 = { x: b0.x + (ux + nx * sp) * l1 * (1 - 0.45 * curl), y: b0.y + (uy + ny * sp) * l1 * (1 - 0.45 * curl) };
+      const j2 = { x: j1.x + (ux + nx * sp * 1.3) * l1 * 0.85 * (1 - 0.75 * curl), y: j1.y + (uy + ny * sp * 1.3) * l1 * 0.85 * (1 - 0.75 * curl) };
+      D.stick(b0, j1, 1.25 * k, M); D.stick(j1, j2, 1.05 * k, M);
+      if (D.on) D.dot(j2.x, j2.y, 0.9 * k, '#e8eef8');
+    }
+    // thumb
+    const tb = { x: h.x + nx * 4.5 * k + ux * 2 * k, y: h.y + ny * 4.5 * k + uy * 2 * k };
+    D.stick(tb, { x: tb.x + nx * 3 * k + ux * 4 * k * (1 - curl * 0.5), y: tb.y + ny * 3 * k + uy * 4 * k }, 1.2 * k, M);
+  },
   paint(D, q, f, p) {
-    const C = this.C, T = D.T, F = D.front, hd = q.head, h = q.hip, c = q.chest, M = { c: C.chrome, k: 'metal' };
-    // legs: hydraulic struts + armoured shins + blocky feet
+    const C = this.C, T = D.T, F = D.front, hd = q.head, h = q.hip, c = q.chest, M = { c: C.chrome, k: 'metal' }, GN = { c: C.gun, k: 'metal' };
+    const atk = f.state === 'attack' || f.state === 'clash' || f.state === 'ascend';
+    const rage = clamp((p.glowR || 0) + (p.glowL || 0) + (p.orb || 0) + (atk ? 0.4 : 0) + (f.state === 'charge' ? 0.7 : 0), 0, 1.6);
+    const flick = 0.86 + 0.14 * Math.sin(T * 0.9) * Math.sin(T * 0.37);
+    // ---- legs: femur + piston, knee cap, twin shin bones, skeletal feet
     for (const sd of ['L', 'R']) {
-      const sg = sd === 'L' ? -1 : 1, k = q['k' + sd], ft = q['f' + sd], hp = { x: h.x + sg * 12, y: h.y };
-      D.limb(hp, k, 11, 8 * k.k, C.gun, 0.05);
-      D.limb(lerpPt(hp, k, 0.1), lerpPt(hp, k, 0.75), 9, 7, M, 0.1);
-      D.ball(k.x, k.y, 8.5 * k.k, M);
-      D.limb(k, ft, 8 * k.k, 9 * ft.k, M, 0.12);
-      D.stick({ x: k.x + sg * 9, y: k.y + 4 }, { x: lerp(k.x, ft.x, 0.7) + sg * 9, y: lerp(k.y, ft.y, 0.7) }, 1.8, { c: '#e8eef8', k: 'metal' });
-      const w = 11 * ft.k;
-      D.poly([[ft.x - w * 0.8, ft.y - 10], [ft.x + w * 0.8, ft.y - 10], [ft.x + w * 1.1, ft.y + 3], [ft.x - w * 1.1, ft.y + 3]], { c: C.gun, k: 'metal' });
+      const sg = sd === 'L' ? -1 : 1, k = q['k' + sd], ft = q['f' + sd], hp = { x: h.x + sg * 11, y: h.y + 2, k: h.k };
+      if (D.on) D.curve([[hp.x - sg * 3, hp.y], [lerp(hp.x, k.x, 0.5) - sg * 4, lerp(hp.y, k.y, 0.5)], [k.x - sg * 2, k.y - 4]], 2.2, C.cable);
+      this.bone(D, hp, k, 4.3, sg, true);
+      D.ball(hp.x, hp.y, 6.4, M);
+      this.bone(D, k, ft, 3.5 * k.k, sg, true);
+      D.ball(k.x, k.y, 6.6 * k.k, M);
+      D.poly([[k.x - 5 * k.k, k.y - 7 * k.k], [k.x + 5 * k.k, k.y - 7 * k.k], [k.x + 4 * k.k, k.y + 2 * k.k], [k.x, k.y + 5 * k.k], [k.x - 4 * k.k, k.y + 2 * k.k]], GN, { lw: 0.8 });   // knee cap
+      D.ball(ft.x, ft.y - 6, 3.6 * ft.k, GN);
+      const w = 9 * ft.k;
+      D.poly([[ft.x - w * 0.55, ft.y - 7], [ft.x + w * 0.55, ft.y - 7], [ft.x + w * 0.95, ft.y + 1], [ft.x - w * 0.95, ft.y + 1]], M, { lw: 0.8 });
+      for (let i = -1; i <= 1; i++) D.stick({ x: ft.x + i * w * 0.55, y: ft.y }, { x: ft.x + i * w * 0.75, y: ft.y + 4 }, 1.5 * ft.k, M);
     }
-    // pelvis
-    D.poly([[h.x - 17, h.y - 8], [h.x + 17, h.y - 8], [h.x + 12, h.y + 10], [h.x, h.y + 15], [h.x - 12, h.y + 10]], M);
-    // torso: angular chrome cuirass over segmented abdomen
-    D.torso(q, { chestW: 23, waistW: 14, hipW: 15, pad: 8, round: false }, { c: C.gun, k: 'metal' });
-    for (let i = 0; i < 3; i++) { const y = lerp(c.y + 14, h.y - 8, i / 2.5); D.poly([[c.x - 13 + i, y - 4], [c.x + 13 - i, y - 4], [c.x + 12 - i, y + 4], [c.x - 12 + i, y + 4]], M, { lw: 0.8 }); }
-    D.poly([[q.sL.x - 2, q.sL.y - 4], [q.sR.x + 2, q.sR.y - 4], [c.x + 24, c.y + 2], [c.x + 14, c.y + 14], [c.x, c.y + 10], [c.x - 14, c.y + 14], [c.x - 24, c.y + 2]], M);
-    if (D.on) {
-      if (F) {
-        const pu = 0.75 + 0.25 * Math.sin(T * 0.25);
-        D.ball(c.x, c.y - 2, 6.5, { c: '#3a0a0e', k: 'flat' }, { lw: 1.2 }); D.glow(c.x, c.y - 2, 20 * pu, C.red, 0.95); D.glow(c.x, c.y - 2, 6, '#ffffff', 0.9);
-        for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; D.inkLine([[c.x + Math.cos(a) * 7, c.y - 2 + Math.sin(a) * 7], [c.x + Math.cos(a) * 10, c.y - 2 + Math.sin(a) * 10]], 1); }
-      } else {
-        for (let i = 0; i < 5; i++) D.poly([[c.x - 4, c.y - 16 + i * 9], [c.x + 4, c.y - 16 + i * 9], [c.x + 3, c.y - 10 + i * 9], [c.x - 3, c.y - 10 + i * 9]], M, { lw: 0.7 });
-        for (const sg of [-1, 1]) { for (let i = 0; i < 4; i++) D.line([[c.x + sg * 10, c.y - 12 + i * 5], [c.x + sg * 19, c.y - 12 + i * 5]], 2, C.gap); D.glow(c.x + sg * 14, c.y - 4, 12, C.red, 0.5 + 0.2 * Math.sin(T * 0.3 + sg)); }
+    // ---- pelvis frame
+    D.poly([[h.x - 16, h.y - 9], [h.x - 6, h.y - 4], [h.x + 6, h.y - 4], [h.x + 16, h.y - 9], [h.x + 13, h.y + 5], [h.x + 5, h.y + 13], [h.x - 5, h.y + 13], [h.x - 13, h.y + 5]], M);
+    if (D.on) for (const sg of [-1, 1]) D.flat([[h.x + sg * 6, h.y - 1], [h.x + sg * 12, h.y - 4], [h.x + sg * 10, h.y + 5], [h.x + sg * 5, h.y + 7]], C.gap);
+    // ---- torso: dark cavity, glowing reactor, spine, ribcage
+    D.smooth([[c.x - 13, c.y - 15], [c.x + 13, c.y - 15], [c.x + 20, c.y - 4], [c.x + 18, c.y + 14], [h.x + 9, lerp(c.y, h.y, 0.62)], [h.x + 8, h.y - 8], [h.x - 8, h.y - 8], [h.x - 9, lerp(c.y, h.y, 0.62)], [c.x - 18, c.y + 14], [c.x - 20, c.y - 4]], { c: '#141720', k: 'flat' }, { lw: 0.8 }, 2);
+    const spine = n => { for (let i = 0; i < n; i++) { const t = i / (n - 1), x = lerp(c.x, h.x, t), y = lerp(c.y - 6, h.y - 8, t); D.poly([[x - 4, y - 2.6], [x + 4, y - 2.6], [x + 5, y], [x + 4, y + 2.6], [x - 4, y + 2.6], [x - 5, y]], t > 0.4 ? M : GN, { lw: 0.7 }); if (!F && D.on) D.poly([[x - 1.6, y - 2], [x + 1.6, y - 2], [x, y + 4.5]], M, { lw: 0.6 }); } };
+    const core = () => { if (!D.on) return; const pu = (0.7 + 0.3 * Math.sin(T * 0.22)) * flick; D.glow(c.x, c.y + 2, (22 + rage * 10) * pu, C.red, 0.85); D.glow(c.x, c.y + 2, 7 * pu, C.hot, 0.9); };
+    if (F) {
+      spine(7); core();
+      // ribs: chrome bands sweeping out from the sternum and around the sides
+      for (let i = 0; i < 5; i++) {
+        const y = c.y - 9 + i * 5.2, w = 17 - Math.abs(i - 1.2) * 1.6, th = 2.4 - i * 0.18;
+        for (const sg of [-1, 1]) D.ribbon(spline([[c.x + sg * 2.5, y], [c.x + sg * w * 0.6, y - 1.5], [c.x + sg * w, y + 2.5], [c.x + sg * (w - 2), y + 7]], false, 3), th, th * 0.7, M, { lw: 0.6 });
       }
+      D.poly([[c.x - 3, c.y - 13], [c.x + 3, c.y - 13], [c.x + 2.5, c.y + 13], [c.x, c.y + 17], [c.x - 2.5, c.y + 13]], M, { lw: 0.8 });   // sternum
+      if (D.on) D.dot(c.x, c.y - 9, 1.6, C.red, 0.9);
+    } else {
+      spine(9);
+      if (D.on) for (const sg of [-1, 1]) D.glow(c.x + sg * 12, c.y + 4, 15 * flick, C.red, 0.45 + 0.15 * rage);   // reactor light leaking between the ribs
+      for (let i = 0; i < 5; i++) { const y = c.y - 8 + i * 5.2, w = 17 - Math.abs(i - 1.2) * 1.6; for (const sg of [-1, 1]) D.ribbon(spline([[c.x + sg * 4.5, y + 1], [c.x + sg * w * 0.7, y], [c.x + sg * w, y + 3.5]], false, 3), 2.2, 1.6, M, { lw: 0.6 }); }
+      for (const sg of [-1, 1]) D.poly([[c.x + sg * 6, c.y - 14], [c.x + sg * 19, c.y - 15], [c.x + sg * 15, c.y + 4], [c.x + sg * 8, c.y - 2]], M);   // scapula plates
     }
-    const shoulder = sd => { const s = q['s' + sd], sg = sd === 'L' ? -1 : 1; D.ell(s.x + sg * 4, s.y + 1, 15, 12, sg * 0.25, M); D.ell(s.x + sg * 7, s.y + 10, 11, 6, sg * 0.3, { c: C.gun, k: 'metal' }); if (D.on) for (let i = 0; i < 3; i++) D.dot(s.x + sg * (i * 5 - 2), s.y - 7 + i * 1.5, 1.2, '#2a2f3a'); };
+    // abdominal pistons: ribcage to pelvis
+    for (const sg of [-1, 1]) { const a = { x: c.x + sg * 11, y: c.y + 16 }, b = { x: h.x + sg * 10, y: h.y - 7 }; D.stick(a, lerpPt(a, b, 0.6), 2.4, GN); D.stick(lerpPt(a, b, 0.5), b, 1.3, { c: '#eef3fa', k: 'metal' }); }
+    // ---- arms
+    const shoulder = sd => {
+      const s = q['s' + sd], sg = sd === 'L' ? -1 : 1;
+      D.stick({ x: c.x + sg * 2.5, y: c.y - 12 }, { x: s.x - sg * 2, y: s.y - 2 }, 2.4, M);   // clavicle, rising from the sternum
+      if (D.on) D.curve([[q.neck.x + sg * 3, q.neck.y + 2], [lerp(q.neck.x, s.x, 0.55), s.y - 6], [s.x - sg * 3, s.y - 5]], 2.2, C.cable);   // trapezius cable
+      D.ball(s.x, s.y, 7.6, M);
+      D.poly([[s.x - sg * 3, s.y - 8], [s.x + sg * 9, s.y - 6], [s.x + sg * 12, s.y + 3], [s.x + sg * 5, s.y + 1]], GN, { lw: 0.8 });
+      if (D.on) for (let i = 0; i < 2; i++) D.dot(s.x + sg * (2 + i * 4), s.y - 5 + i, 0.9, '#c8d0dc');
+    };
     const arm = sd => {
       const s = q['s' + sd], e = q['e' + sd], hn = q['h' + sd], sg = sd === 'L' ? -1 : 1;
-      D.limb(s, e, 8, 6.5 * e.k, C.gun, 0.04);
-      D.stick(lerpPt(s, e, 0.15), lerpPt(s, e, 0.9), 2.2, { c: '#e8eef8', k: 'metal' });
-      D.ball(e.x, e.y, 7.5 * e.k, M);
-      D.limb(e, hn, 9 * e.k, 9 * hn.k, M, 0.12);
+      this.bone(D, s, e, 4, sg, true);
+      D.ball(e.x, e.y, 6 * e.k, M);
       if (sd === 'R') {
-        // arm cannon: barrel over the fist
-        const G = D.grip('R', { nat: 24 }), mz = G.at(16), bk = G.at(-14);
-        D.stick(bk, mz, 6 * hn.k, { c: C.gun, k: 'metal' });
-        D.ball(mz.x, mz.y, 5.5 * hn.k, { c: C.chrome, k: 'metal' });
-        D.dot(mz.x, mz.y, 3 * hn.k, '#120406');
-        D.glow(mz.x, mz.y, (6 + 10 * (p.glowR || 0) + 14 * (p.orb || 0)) * hn.k, C.red, 0.9);
+        // integrated coil railgun along the right forearm
+        this.bone(D, e, hn, 3.2 * hn.k, sg, false);
+        const G = D.grip('R', { nat: 24 }), mz = G.at(30), k = hn.k;
+        const nx = -G.u[1], ny = G.u[0], W = 4.6 * k, box = (t0, t1, w0, w1) => { const a = G.at(t0), b = G.at(t1); return [[a.x + nx * w0, a.y + ny * w0], [b.x + nx * w1, b.y + ny * w1], [b.x - nx * w1, b.y - ny * w1], [a.x - nx * w0, a.y - ny * w0]]; };
+        D.poly(box(-26, 26, W * 1.15, W * 0.8), GN);
+        D.poly(box(-26, -8, W * 1.35, W * 1.25), M, { lw: 0.8 });                                  // power cell housing
+        for (let i = 0; i < 4; i++) { const pt = G.at(-2 + i * 7); if (D.on) D.glow(pt.x, pt.y, 4.5 * k, C.red, 0.3 + 0.45 * rage); D.ell(pt.x, pt.y, 1.6 * k, W * 1.25, G.a, M, { lw: 0.6 }); }   // coil rings
+        D.poly(box(24, 30, W * 1.0, W * 1.1), M, { lw: 0.8 }); D.dot(mz.x, mz.y, 2.4 * k, C.gap);
+        if (D.on) D.glow(mz.x, mz.y, (6 + 12 * (p.glowR || 0) + 16 * (p.orb || 0)) * k, C.red, 0.95);
       } else {
-        D.fist(hn, 9 * hn.k, M, e);
-        if (D.on) for (let i = -1; i <= 1; i++) D.inkLine([[hn.x + i * 3 * hn.k, hn.y - 6 * hn.k], [hn.x + i * 3 * hn.k, hn.y + 2 * hn.k]], 0.8);
+        this.bone(D, e, hn, 3.2 * hn.k, sg, false);
+        this.claw(D, e, hn, atk ? 1 : 0.25);
       }
     };
+    // ---- skull
     const head = () => {
-      D.neck(q, 6, C.gun);
-      const r = 13 * hd.k;
-      if (D.on && !F) for (const sg of [-1, 1]) D.curve([[hd.x + sg * 4, hd.y + r * 0.6], [q.neck.x + sg * 8, q.neck.y + 4], [c.x + sg * 6, c.y - 18]], 2.4, '#20242c');
-      D.poly([[hd.x - r * 0.95, hd.y - r * 0.5], [hd.x - r * 0.5, hd.y - r * 1.12], [hd.x + r * 0.5, hd.y - r * 1.12], [hd.x + r * 0.95, hd.y - r * 0.5], [hd.x + r * 0.9, hd.y + r * 0.5], [hd.x + r * 0.45, hd.y + r * 1.02], [hd.x - r * 0.45, hd.y + r * 1.02], [hd.x - r * 0.9, hd.y + r * 0.5]], M);
-      for (const sg of [-1, 1]) D.poly([[hd.x + sg * r * 0.95, hd.y - r * 0.4], [hd.x + sg * r * 1.35, hd.y - r * 1.0], [hd.x + sg * r * 1.2, hd.y + r * 0.1]], { c: C.gun, k: 'metal' });
-      if (D.on && F) {
-        D.flat([[hd.x - r * 0.75, hd.y - r * 0.18], [hd.x + r * 0.75, hd.y - r * 0.18], [hd.x + r * 0.6, hd.y + r * 0.08], [hd.x - r * 0.6, hd.y + r * 0.08]], '#12040a');
-        D.neon([[hd.x - r * 0.6, hd.y - r * 0.05], [hd.x + r * 0.6, hd.y - r * 0.05]], 2.2 * hd.k, C.red, 1);
-        D.glow(hd.x, hd.y - r * 0.05, r * 1.2, C.red, 0.55);
-        D.flat([[hd.x - r * 0.42, hd.y + r * 0.42], [hd.x + r * 0.42, hd.y + r * 0.42], [hd.x + r * 0.32, hd.y + r * 0.86], [hd.x - r * 0.32, hd.y + r * 0.86]], '#20242c');
-        for (let i = -2; i <= 2; i++) D.line([[hd.x + i * r * 0.14, hd.y + r * 0.47], [hd.x + i * r * 0.12, hd.y + r * 0.8]], D.ink * 0.8, '#8a96a8');
-        D.inkLine([[hd.x, hd.y - r * 1.1], [hd.x, hd.y - r * 0.25]], 0.7);
-      } else if (D.on) { D.inkLine([[hd.x - r * 0.7, hd.y - r * 0.3], [hd.x + r * 0.7, hd.y - r * 0.3]], 0.8); D.inkLine([[hd.x, hd.y - r * 1.1], [hd.x, hd.y + r]], 0.8); }
+      const n = q.neck, r = 14 * hd.k, X = v => hd.x + v * r, Y = v => hd.y + v * r;
+      // cervical stack and cable bundles
+      for (let i = 0; i < 3; i++) { const pt = lerpPt(n, { x: c.x, y: c.y - 14 }, i / 3); D.ell(pt.x, pt.y, 4.2, 2.2, 0, i % 2 ? GN : M, { lw: 0.6 }); }
+      if (D.on) for (const sg of [-1, 1]) D.curve([[X(sg * 0.42), Y(0.75)], [n.x + sg * 5, n.y + 3], [c.x + sg * 7, c.y - 15]], 2.2, C.cable);
+      if (F) {
+        const jo = (atk ? 0.18 : 0.04) + (f.state === 'charge' ? 0.14 : 0) + 0.02 * Math.sin(T * 0.12);
+        // lower jaw: narrow, skeletal, hinged at the temples
+        D.poly([[X(-0.72), Y(0.2)], [X(-0.5), Y(0.36)], [X(0.5), Y(0.36)], [X(0.72), Y(0.2)], [X(0.56), Y(0.86 + jo)], [X(0.26), Y(1.1 + jo)], [X(-0.26), Y(1.1 + jo)], [X(-0.56), Y(0.86 + jo)]], M);
+        if (D.on) D.flat([[X(-0.46), Y(0.52)], [X(0.46), Y(0.52)], [X(0.4), Y(0.76 + jo)], [X(-0.4), Y(0.76 + jo)]], C.gap);
+        if (D.on && jo > 0.1) D.glow(hd.x, Y(0.64 + jo * 0.5), r * 0.5, C.red, 0.5);   // the furnace behind the teeth
+        // cranium: wide at the temples, pinched at the cheeks — a skull, not a helmet
+        D.poly([[X(-0.62), Y(0.4)], [X(-0.84), Y(0.12)], [X(-0.98), Y(-0.36)], [X(-0.78), Y(-0.92)], [X(-0.28), Y(-1.17)], [X(0.28), Y(-1.17)], [X(0.78), Y(-0.92)], [X(0.98), Y(-0.36)], [X(0.84), Y(0.12)], [X(0.62), Y(0.4)], [X(0.3), Y(0.5)], [X(-0.3), Y(0.5)]], M);
+        if (D.on) {
+          // plate seams and temple vents
+          D.line([[X(0), Y(-1.15)], [X(0.04), Y(-0.6)], [X(0), Y(-0.36)]], D.ink * 0.8, '#5a6474');
+          for (const sg of [-1, 1]) { D.line([[X(sg * 0.28), Y(-1.15)], [X(sg * 0.5), Y(-0.62)], [X(sg * 0.95), Y(-0.5)]], D.ink * 0.8, '#5a6474'); for (let i = 0; i < 3; i++) D.line([[X(sg * 0.82), Y(-0.78 + i * 0.13)], [X(sg * 0.94), Y(-0.72 + i * 0.13)]], D.ink * 1.3, C.gap); }
+          // hollow cheeks under the cheekbones
+          for (const sg of [-1, 1]) D.flat([[X(sg * 0.74), Y(0.12)], [X(sg * 0.5), Y(0.22)], [X(sg * 0.36), Y(0.44)], [X(sg * 0.6), Y(0.38)]], 'rgba(8,8,14,0.85)');
+        }
+        for (let i = -4; i <= 4; i++) { const x = X(i * 0.095), tl = 0.16 - Math.abs(i) * 0.012; D.poly([[x - r * 0.04, Y(0.42)], [x + r * 0.04, Y(0.42)], [x + r * 0.034, Y(0.42 + tl)], [x - r * 0.034, Y(0.42 + tl)]], { c: '#e6ecf4', k: 'metal' }, { lw: 0.4 }); }
+        for (let i = -4; i <= 4; i++) { const x = X(i * 0.09), tl = 0.14 - Math.abs(i) * 0.012; D.poly([[x - r * 0.038, Y(0.78 + jo)], [x + r * 0.038, Y(0.78 + jo)], [x + r * 0.032, Y(0.78 + jo - tl)], [x - r * 0.032, Y(0.78 + jo - tl)]], { c: '#e6ecf4', k: 'metal' }, { lw: 0.4 }); }
+        // deep sockets under a heavy, scowling brow
+        if (D.on) {
+          for (const sg of [-1, 1]) D.flat([[X(sg * 0.08), Y(-0.18)], [X(sg * 0.74), Y(-0.38)], [X(sg * 0.78), Y(0.1)], [X(sg * 0.46), Y(0.26)], [X(sg * 0.12), Y(0.12)]], C.gap);
+          D.flat([[X(-0.11), Y(0.18)], [X(0.11), Y(0.18)], [X(0.04), Y(0.4)], [X(-0.04), Y(0.4)]], C.gap);   // nasal cavity
+        }
+        D.poly([[X(-1.0), Y(-0.52)], [X(-0.12), Y(-0.2)], [X(0), Y(-0.3)], [X(0.12), Y(-0.2)], [X(1.0), Y(-0.52)], [X(0.96), Y(-0.32)], [X(0.12), Y(-0.04)], [X(-0.12), Y(-0.04)], [X(-0.96), Y(-0.32)]], { c: C.steel, k: 'metal' }, { lw: 0.8 });
+        // cheek pistons: jaw hinge to temple
+        for (const sg of [-1, 1]) { D.stick({ x: X(sg * 0.6), y: Y(0.8 + jo) }, { x: X(sg * 0.9), y: Y(0.05) }, 1.4 * hd.k, GN); D.stick({ x: X(sg * 0.64), y: Y(0.62 + jo * 0.6) }, { x: X(sg * 0.78), y: Y(0.3) }, 0.85 * hd.k, { c: '#eef3fa', k: 'metal' }); D.ball(X(sg * 0.9), Y(0.06), 2.4 * hd.k, GN); }
+        // the eyes: white-hot cores, red bloom and a horizontal flare
+        if (D.on) {
+          const I = (0.85 + rage * 0.35) * flick;
+          for (const sg of [-1, 1]) {
+            const ex = X(sg * 0.4), ey = Y(0.0);
+            D.glow(ex, ey, r * (0.85 + rage * 0.4), C.red, 0.95 * I);
+            D.flat([[X(sg * 0.12), Y(0.1)], [X(sg * 0.72), Y(-0.3)], [X(sg * 0.76), Y(0.08)], [X(sg * 0.46), Y(0.22)]], rgba(C.red, 0.22 * I));   // red light filling the socket
+            D.ell(ex, ey, r * 0.15, r * 0.11, sg * -0.25, { c: C.red, k: 'flat' }, { ink: false, noAO: true });
+            D.dot(ex, ey, r * 0.065, '#fff4f0', 1);
+            D.neon([[ex - r * 0.5 * I, ey], [ex + r * 0.5 * I, ey]], 0.7 * hd.k, C.red, 0.45 * I);
+          }
+        }
+      } else {
+        // back of the skull: armoured plates, cable ports, the crest running down to the neck
+        D.poly([[X(-0.88), Y(0.4)], [X(-0.92), Y(-0.3)], [X(-0.66), Y(-0.92)], [X(0), Y(-1.14)], [X(0.66), Y(-0.92)], [X(0.92), Y(-0.3)], [X(0.88), Y(0.4)], [X(0.45), Y(0.85)], [X(-0.45), Y(0.85)]], M);
+        D.poly([[X(-0.1), Y(-1.28)], [X(0.1), Y(-1.28)], [X(0.08), Y(0.7)], [X(-0.08), Y(0.7)]], GN, { lw: 0.6 });
+        if (D.on) for (const sg of [-1, 1]) {
+          D.line([[X(sg * 0.12), Y(-1.1)], [X(sg * 0.42), Y(-0.55)], [X(sg * 0.92), Y(-0.42)]], D.ink * 0.9, '#5a6474');
+          D.line([[X(sg * 0.42), Y(-0.55)], [X(sg * 0.5), Y(0.2)], [X(sg * 0.3), Y(0.7)]], D.ink * 0.9, '#5a6474');
+          for (let i = 0; i < 3; i++) D.line([[X(sg * 0.72), Y(-0.28 + i * 0.14)], [X(sg * 0.88), Y(-0.22 + i * 0.14)]], D.ink * 1.3, C.gap);   // vents
+          D.dot(X(sg * 0.3), Y(0.52), r * 0.12, C.gap); D.dot(X(sg * 0.3), Y(0.52), r * 0.05, C.red, 0.85);
+          D.curve([[X(sg * 0.3), Y(0.56)], [X(sg * 0.24), Y(1.0)], [n.x + sg * 3, n.y + 6]], 2, C.cable);   // cables plugged into the skull base
+        }
+        for (const sg of [-1, 1]) { D.stick({ x: X(sg * 0.7), y: Y(0.7) }, { x: X(sg * 0.95), y: Y(0.05) }, 1.4 * hd.k, GN); D.ball(X(sg * 0.95), Y(0.05), 2.4 * hd.k, GN); }   // jaw pistons seen from behind
+        if (D.on) D.glow(hd.x, Y(-0.1), r * 1.6, C.red, 0.12 * flick);
+      }
     };
-    if (F) { head(); arm('L'); arm('R'); shoulder('L'); shoulder('R'); }
-    else { arm('L'); arm('R'); shoulder('L'); shoulder('R'); head(); }
+    if (F) { head(); shoulder('L'); shoulder('R'); arm('L'); arm('R'); }
+    else { shoulder('L'); shoulder('R'); arm('L'); arm('R'); head(); }
   },
 };
 
@@ -5617,7 +5720,7 @@ ART.malakar = {
       this.horns(D, hd, r);
       if (D.on && (f.asc > 0 || f.state === 'charge')) for (let i = -2; i <= 2; i++) flameTongues(D, hd.x + i * r * 0.4, hd.y - r * 1.1, 6, C.molten, '#ffd23a', 2, i);
     };
-    if (F) { head(); arm('L'); arm('R'); this.trident(D, q); pauldron('L'); pauldron('R'); }
+    if (F) { head(); arm('L'); arm('R'); pauldron('L'); pauldron('R'); this.trident(D, q); }
     else { arm('L'); arm('R'); this.trident(D, q); pauldron('L'); pauldron('R'); this.wings(D, q, f); head(); }
   },
 };
@@ -5706,7 +5809,7 @@ ART.morvath = {
       } else if (D.on) D.inkLine([[hd.x - r * 0.2, hd.y + r * 0.9], [hd.x, hd.y + r * 0.6], [hd.x + r * 0.2, hd.y + r * 0.9]], 0.8);
       crown();
     };
-    if (F) { head(); arm('L'); arm('R'); this.scythe(D, q); pauldron('L'); pauldron('R'); }
+    if (F) { head(); arm('L'); arm('R'); pauldron('L'); pauldron('R'); this.scythe(D, q); }
     else { arm('L'); arm('R'); this.scythe(D, q); D.cape(q, { c: C.robe2, len: 96, w0: 26, w1: 52, rag: true }); pauldron('L'); pauldron('R'); head(); }
     // orbiting soul wisps
     if (D.on) for (let i = 0; i < 4; i++) { const a = T * 0.03 + i * TAU / 4, dep = Math.sin(a); if ((dep > 0) !== F) continue; const x = c.x + Math.cos(a) * 52, y = c.y - 10 + Math.sin(T * 0.04 + i) * 30; D.glow(x, y, 10 + dep * 3, C.soul, 0.7); D.dot(x, y, 1.6, '#ffffff'); }
@@ -5786,7 +5889,7 @@ ART.aldric = {
       const cr = [[-0.9, 0.5], [-0.45, 0.85], [0, 1.1], [0.45, 0.35], [0.9, 0.5]];
       D.poly([[hd.x - r * 0.98, hd.y - r * 0.92]].concat(cr.flatMap(([x, ht], i) => [[hd.x + (x - 0.2) * r, hd.y - r * 1.12], [hd.x + x * r, hd.y - r * (1.12 + ht)]])).concat([[hd.x + r * 0.98, hd.y - r * 1.12], [hd.x + r * 0.98, hd.y - r * 0.92]]), { c: C.gold, k: 'metal' }, { lw: 0.8 });
     };
-    if (F) { D.neck(q, 6, C.mail); helm(); arm('L'); arm('R'); this.sword(D, q); pauldron('L'); pauldron('R'); }
+    if (F) { D.neck(q, 6, C.mail); helm(); arm('L'); arm('R'); pauldron('L'); pauldron('R'); this.sword(D, q); }
     else {
       arm('L'); arm('R'); this.sword(D, q); pauldron('L'); pauldron('R');
       D.cape(q, { c: C.red, len: 76, w0: 25, w1: 46, trim: C.gold });
