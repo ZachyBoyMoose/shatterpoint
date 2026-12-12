@@ -570,26 +570,26 @@ const ROSTER = [
     ending: 'Cassian shoots the Architect at high noon in the middle of every reality at once. Then he rides west, into a sunset that will never quite finish setting, and every frontier in the multiverse tells a story about a pale rider with one burning eye.',
   },
   {
-    id: 'sangre', name: 'BARON SANGRE', short: 'SANGRE', title: 'Gilded Buccaneer', era: 'AGE OF PIRACY · 1715 AD', universe: 'tides',
-    colors: { main: '#a81e2a', aura: '#5affc8', aura2: '#ffd76a', dark: '#100406', beam: '#5affc8', beamCore: '#eafff6' },
+    id: 'sangre', name: 'BARON SANGRE', short: 'SANGRE', title: 'Stormcaller of the Seven Seas', era: 'AGE OF PIRACY · 1715 AD', universe: 'tides',
+    colors: { main: '#a81e2a', aura: '#3ad0ff', aura2: '#ffd76a', dark: '#06080e', beam: '#3ad0ff', beamCore: '#eaffff' },
     hp: 1060, power: 1.14, defense: 1.02, speed: 1.0, chargeRate: 1.05, projSpeed: 1.0,
     dodge: { side: [21, 2, 16], duck: [21, 2, 16], hop: [25, 3, 21] },
     display: { POW: 4, SPD: 3, RNG: 4, DEF: 3 },
-    bio: 'A cursed captain who sank the Spanish treasure fleet and then his own soul. Cutlass up close; at range, spectral cannonballs that bounce low and high, and an anchor that hooks in from the side.',
+    bio: 'He sailed into the eye of a hurricane to steal its heart, and came out with the sea in his veins. Cutlass and flintlock up close; at range he hurls cannon fire from his bare hands — LOW and HIGH — and drives a storm-water anchor in from the side.',
     moves: {
-      jab: { name: 'CUTLASS JAB' }, hookR: { name: 'CUTLASS ARC (R)' }, hookL: { name: 'GUARD HOOK (L)' },
-      slam: { name: 'MAST BREAKER' }, sweep: { name: 'PLANK SWEEP' },
-      shot: { name: 'FLINTLOCK', proj: { type: 'bullet', dmg: 26, col: '#5affc8', size: 0.1 } },
-      special: { name: 'CANNONBALL (LOW)', startup: 16, proj: { type: 'cannon', dmg: 62, lanes: 'NLRD', base: 16, per: 22, h: 0.3, bounce: 0.4, size: 0.42, col: '#5affc8', layer: 'low' } },
-      alt: { name: 'CANNONBALL (HIGH)', startup: 16, proj: { type: 'cannon', dmg: 62, lanes: 'NLRH', base: 16, per: 22, h: 1.55, bounce: 0.35, size: 0.42, col: '#5affc8' } },
-      alt2: { name: 'ANCHOR HOOK ◀', startup: 17, proj: { type: 'anchor', dmg: 56, lanes: 'NLH', curve: -1, amp: 1.6, base: 20, per: 24, h: 1.25, size: 0.42, col: '#ffd76a' } },
-      beam: { name: 'GHOST BROADSIDE' },
+      jab: { name: 'CUTLASS JAB' }, hookR: { name: 'CUTLASS ARC (R)' }, hookL: { name: 'PISTOL WHIP (L)' },
+      slam: { name: 'MAST BREAKER' }, sweep: { name: 'KEELHAUL SWEEP' },
+      shot: { name: 'FLINTLOCK', hand: 'L', proj: { type: 'bullet', dmg: 26, col: '#ffc070', size: 0.1 } },
+      special: { name: 'HAND CANNON (LOW)', startup: 16, proj: { type: 'cannon', dmg: 62, lanes: 'NLRD', base: 16, per: 22, h: 0.3, bounce: 0.4, size: 0.42, col: '#ff8a3a', layer: 'low' } },
+      alt: { name: 'HAND CANNON (HIGH)', startup: 16, proj: { type: 'cannon', dmg: 62, lanes: 'NLRH', base: 16, per: 22, h: 1.55, bounce: 0.35, size: 0.42, col: '#ff8a3a' } },
+      alt2: { name: 'STORM ANCHOR ◀', startup: 17, proj: { type: 'anchor', dmg: 56, lanes: 'NLH', curve: -1, amp: 1.6, base: 20, per: 24, h: 1.25, size: 0.42, col: '#3ad0ff' } },
+      beam: { name: 'TEMPEST BROADSIDE' },
     },
     ai: { pref: 0.45,
       close: [['jab', 'w10', 'hookR', 'w26'], ['feint-hookR', 'w3', 'slam', 'w34'], ['hookL', 'w22'], ['sweep', 'w30']],
       range: [['special', 'w30', 'alt', 'w40'], ['alt2', 'w36'], ['barrage', 'w26'], ['zdash', 'w4', 'hookR'], ['charge50']] },
-    quotes: ['Your reality looks seaworthy. I\'ll take it.', 'Dead men tell no tales. Neither will you.'],
-    ending: 'Baron Sangre plunders the Architect\'s vault of unmade worlds and loads every one of them into the hold of a ghost galleon. He sets sail across the multiverse with a crew of the drowned, and the stars learn to fear a crimson sail.',
+    quotes: ['Your reality looks seaworthy. I\'ll take it.', 'The sea answers to me. You answer to the sea.'],
+    ending: 'Baron Sangre plunders the Architect\'s vault of unmade worlds and loads every one of them into the hold of his flagship. He sets sail across the multiverse on a hurricane he keeps on a leash, and the stars learn to fear a crimson sail.',
   },
   {
     id: 'xolotl', name: 'XOLOTL', title: 'Sun-Priest of the Obsidian Jaguar', era: 'MESOAMERICAN MYTH · 1450 AD', universe: 'sunstone',
@@ -6145,6 +6145,8 @@ const FEM = {
       const hi = -sg * t, G = g.createLinearGradient(h.x + sg * 4, 0, h.x + sg * 19, 0); G.addColorStop(0, 'rgba(20,6,16,0)'); G.addColorStop(1, 'rgba(20,6,16,0.3)');
       g.fillStyle = G; g.beginPath(); g.moveTo(c.x + sg * 6, c.y + 14); g.quadraticCurveTo(h.x + sg * 7.5, lerp(c.y, h.y, 0.6), h.x + sg * 10, h.y + 6 + hi); g.lineTo(h.x + sg * 18.5, h.y + 4 + hi); g.quadraticCurveTo(h.x + sg * 7, lerp(c.y, h.y, 0.58), c.x + sg * 13, c.y + 12); g.closePath(); g.fill();
     }
+    // sheen on the curve of the hips
+    if (!D.lite) for (const sg of [-1, 1]) { const hi = -sg * t; D.curve([[h.x + sg * 12, lerp(c.y, h.y, 0.75)], [h.x + sg * 16, h.y + hi], [h.x + sg * 15, h.y + 7 + hi]], 1.8, 'rgba(255,245,235,0.3)'); }
     // collarbones: soft, short, they make the upper chest read as narrow and delicate
     if (D.front) for (const sg of [-1, 1]) { const s = q[sg < 0 ? 'sL' : 'sR']; D.curve([[c.x + sg * 2.5, q.neck.y + 7], [lerp(c.x, s.x, 0.5), q.neck.y + 6], [s.x - sg * 3, s.y - 1.5]], D.ink * 0.7, tone(skin, -0.4), 0.5); }
   },
@@ -6165,6 +6167,8 @@ const FEM = {
       if (bt > 0.02) { const kb = { x: lerp(k.x, ft.x, 1 - bt), y: lerp(k.y, ft.y, 1 - bt), k: k.k }; D.limb(kb, ft, (o.knee * 1.05 + 1) * lerp(k.k, ft.k, 0.5), o.ankle * 1.2 * ft.k, o.boot || o.c, 0.05); }
       const w = o.foot * ft.k;
       D.smooth([[ft.x - w * 0.7, ft.y - 7], [ft.x + w * 0.7, ft.y - 7], [ft.x + w * 0.95, ft.y + 1], [ft.x + w * 0.5, ft.y + 4], [ft.x - w * 0.5, ft.y + 4], [ft.x - w * 0.95, ft.y + 1]], o.boot || o.c);
+      // glossy highlight running down the outer thigh
+      if (D.on && !D.lite && typeof o.c === 'string') { const a = lerpPt(hp, k, 0.15), b2 = lerpPt(hp, k, 0.7), off = sg * D.lx > 0 ? 0 : 1; D.curve([[a.x + sg * 5 - off * sg * 8, a.y], [lerp(a.x, b2.x, 0.5) + sg * 6 - off * sg * 9, lerp(a.y, b2.y, 0.5)], [b2.x + sg * 3.5 - off * sg * 6, b2.y]], 2.2, 'rgba(255,245,235,0.35)'); }
       // inner-thigh / calf form shadow
       if (D.on && !D.lite) { const m = lerpPt(hp, k, 0.45); D.curve([[m.x - sg * 3, m.y - 10], [m.x - sg * 4.5, m.y + 2], [k.x - sg * 3, k.y - 6]], D.ink * 0.7, tone(typeof o.c === 'object' ? o.c.c : o.c, -0.38), 0.4); }
     }
@@ -6178,6 +6182,35 @@ const FEM = {
     const g = D.g, y = lerp(c.y, h.y, 0.62), G = g.createRadialGradient(c.x + D.lx * 3, y, 1, c.x, y, 13);
     G.addColorStop(0, 'rgba(255,245,235,0.18)'); G.addColorStop(1, 'rgba(255,245,235,0)'); g.fillStyle = G; g.beginPath(); g.ellipse(c.x, y, 12, 16, 0, 0, TAU); g.fill();
   },
+  /** a neck that grows out of the body: tapers under the jaw, flares into sloping trapezius
+   *  muscles over the torso's top edge and fades into the chest — no seam, no peg */
+  neck(D, q, skin, w = 4.1) {
+    const hd = q.head, n = q.neck, c = q.chest, sL = q.sL, sR = q.sR, top = hd.y + 6, base = Math.max(sL.y, sR.y) + 3;
+    const pts = spline([
+      [hd.x - w, top], [n.x - w * 0.92, n.y - 3], [n.x - w * 1.35, n.y + 3], [lerp(n.x, sL.x, 0.62), sL.y - 3.2], [sL.x + 2.5, sL.y + 1.5],
+      [lerp(sL.x, c.x, 0.45), base + 4], [c.x, base + 8], [lerp(sR.x, c.x, 0.45), base + 4],
+      [sR.x - 2.5, sR.y + 1.5], [lerp(n.x, sR.x, 0.62), sR.y - 3.2], [n.x + w * 1.35, n.y + 3], [n.x + w * 0.92, n.y - 3], [hd.x + w, top],
+    ], true, 3);
+    if (D.path) { polyPath(D.g, pts); return; }
+    const g = D.g;
+    // skin: shadowed under the jaw, full in the middle, fading out where it meets the chest
+    const G = g.createLinearGradient(0, top, 0, base + 8);
+    G.addColorStop(0, tone(skin, -0.3)); G.addColorStop(0.28, tone(skin, -0.06)); G.addColorStop(0.62, skin); G.addColorStop(0.82, rgba(skin, 0.85)); G.addColorStop(1, rgba(skin, 0));
+    g.fillStyle = G; g.beginPath(); polyPath(g, pts); g.fill();
+    // soft side light on the column of the neck
+    const H = g.createLinearGradient(n.x - w * 1.2, 0, n.x + w * 1.2, 0), lit = D.lx > 0;
+    H.addColorStop(0, lit ? 'rgba(255,245,235,0.18)' : 'rgba(30,8,18,0.2)'); H.addColorStop(0.5, 'rgba(0,0,0,0)'); H.addColorStop(1, lit ? 'rgba(30,8,18,0.2)' : 'rgba(255,245,235,0.18)');
+    g.fillStyle = H; g.fillRect(n.x - w * 1.3, top, w * 2.6, n.y - top + 4);
+    // ink only along the outer contour of neck and trapezius, tapering off before the shoulders
+    for (const sg of [-1, 1]) {
+      const s = sg < 0 ? sL : sR;
+      D.curve([[hd.x + sg * w, top], [n.x + sg * w * 0.92, n.y - 3], [n.x + sg * w * 1.35, n.y + 3], [lerp(n.x, s.x, 0.62), s.y - 3.2]], D.ink * 0.8, tone(skin, -0.66), 0.85);
+      if (D.front) D.curve([[n.x + sg * w * 0.75, n.y - 4], [n.x + sg * 1.6, n.y + 4], [n.x + sg * 0.8, n.y + 7]], D.ink * 0.6, tone(skin, -0.38), 0.45);   // neck tendons
+    }
+    if (D.front) { D.dot(n.x, n.y + 7.5, 1.3, tone(skin, -0.32), 0.45); }   // the hollow of the throat
+  },
+  /** a wet highlight on the lower lip */
+  gloss(D, hd, r) { if (D.on) D.dot(hd.x + r * 0.04, hd.y + r * 0.645, r * 0.04, '#ffffff', 0.8); },
   /** slimmer, softer arms */
   arm(D, q, sd, o) { D.arm(q, sd, Object.assign({ arm: 5.5, fore: 4.6, fist: 5.3, bul: 0.18 }, o)); },
 };
@@ -6349,7 +6382,7 @@ ART.rust = {
   S.stance = function (p, T, f, mix, w) {
     const dp = 3 * w;
     for (const k of ['hip', 'chest', 'neck', 'head', 'sL', 'sR', 'eL', 'eR', 'hL', 'hR']) p[k].y += dp;
-    p.htilt = 1.8 * w; p.hip.x += 1.5 * w; p.chest.x -= 0.6 * w; p.head.y -= 1 * w; p.head.x -= 0.8 * w;
+    p.htilt = (2.4 + Math.sin(T * 0.025) * 0.8) * w; p.hip.x += (1.8 + Math.sin(T * 0.025) * 1.2) * w; p.chest.x -= 0.6 * w; p.head.y -= 1 * w; p.head.x -= 0.8 * w;
     mix('fL', -28, 0, 0.1, w); mix('fR', 25, 0, -0.05, w); mix('kL', -22, -46, 0.2, w); mix('kR', 18, -49, 0.05, w);
     mix('hR', 25, -146 + dp, 0.15, w); mix('eR', 31, -128 + dp, 0.05, w);
     mix('hL', -16, -118 + dp, 0.45, w); mix('eL', -29, -124 + dp, 0.2, w);
@@ -6375,18 +6408,18 @@ ART.rust = {
     FEM.pelvis(D, q, () => D.smooth([[h.x - 8, h.y - 2], [h.x + 8, h.y - 2], [h.x + 9 + wave(D.T, 2, 0.08), h.y + 40], [h.x - 9 + wave(D.T, 2, 0.08), h.y + 40]], C.blue, null, 2));
     FEM.legs(D, q, { c: C.skin, boot: ST, bootTop: 1.0 });
     for (const sd of ['L', 'R']) { const k = q['k' + sd]; D.ell(k.x, k.y - 2, 6.8 * k.k, 6.3 * k.k, 0, GD); }
-    FEM.body(D, q, C.skin, { chestW: 13.5, bustW: 18.5, waistW: 8.4, hipW: 18.6 });
+    FEM.body(D, q, C.skin, { chestW: 13.5, bustW: 19.2, waistW: 9.2, hipW: 19.3 });
     FEM.midriff(D, q, C.skin);
     if (!F) FEM.hips(D, q, f, ST, { size: 0.95 });
     // armoured bikini bottom: V plate, gold belt, leather tassets
     FEM.pelvis(D, q, () => {
-      D.poly([[h.x - 18, h.y - 8], [h.x + 18, h.y - 8], [h.x + 8, h.y + 7], [h.x, h.y + 13], [h.x - 8, h.y + 7]], ST);
+      D.poly([[h.x - 18, h.y - 10], [h.x + 18, h.y - 10], [h.x + 7, h.y + 6], [h.x, h.y + 12], [h.x - 7, h.y + 6]], ST);
       D.poly([[h.x - 18.5, h.y - 11], [h.x + 18.5, h.y - 11], [h.x + 18.5, h.y - 7], [h.x - 18.5, h.y - 7]], GD, { lw: 0.8 });
       for (const sg of [-1, 1]) for (let i = 0; i < 2; i++) { const x = h.x + sg * (11 + i * 5); D.poly([[x - 2.5, h.y - 7], [x + 2.5, h.y - 7], [x + 2.8 + sg * 2, h.y + 14], [x - 2.2 + sg * 2, h.y + 14]], C.leather, { lw: 0.7 }); }
     });
     // war-bikini top: steel cups that wrap the form, gold rim along a plunging neckline
-    FEM.bust(D, q, f, { skin: C.skin, size: 1.5, cover(D, sg, B) {
-      const L = B.neck(0.05, -0.55, 0.1);
+    FEM.bust(D, q, f, { skin: C.skin, size: 1.58, cover(D, sg, B) {
+      const L = B.neck(0.2, -0.45, 0.12);
       B.cup(L, ST);
       if (D.on) D.line(L, D.ink * 2.2, C.gold);
     } });
@@ -6409,11 +6442,11 @@ ART.rust = {
       for (const sg of [-1, 1]) D.wing({ x: hd.x + sg * r * 0.95, y: hd.y - r * 0.55 }, sg, { span: r * 1.9, c: C.feather, c2: C.feather2, ang: 0.55 + wave(D.T, 0.05, 0.07), n: 5 });
     };
     const head = () => {
-      D.neck(q, 4.3, C.skin);
+      FEM.neck(D, q, C.skin, 4.1);
       if (F) {
         D.poly(HEAD.pts(hd, r, { jaw: 0.84, chin: 1.04, cheek: 0.95 }), C.skin);
         for (const sg of [-1, 1]) D.smooth([[hd.x + sg * r * 0.7, hd.y - r * 0.5], [hd.x + sg * r * 1.14, hd.y - r * 0.2], [hd.x + sg * r * 1.1, hd.y + r * 1.0], [hd.x + sg * r * 0.86, hd.y + r * 0.6], [hd.x + sg * r * 0.78, hd.y - r * 0.1]], C.hair, null, 2);
-        HEAD.face(D, hd, r, { iris: '#3aa8e0', tilt: 0.08, lash: 1.9, lips: '#d02a40', mouthW: 0.17, browCol: '#9a6a2a', browW: 0.7, browY: 0.08, browArc: -0.06 });
+        HEAD.face(D, hd, r, { iris: '#3aa8e0', tilt: 0.08, lash: 2.2, lips: '#d02a40', mouthW: 0.17, browCol: '#9a6a2a', browW: 0.7, browY: 0.08, browArc: -0.06 }); FEM.gloss(D, hd, r);
         helm();
       } else {
         D.poly(HEAD.pts(hd, r, { jaw: 0.9 }), C.hair);
@@ -6553,58 +6586,169 @@ ART.cassian = {
  *  BARON SANGRE — Gilded Buccaneer
  * ------------------------------------------------------------------------- */
 ART.sangre = {
-  sw: 27, hold: { hR: [3, -120, 0.2, 1], eR: [8, -134, 0.05, 1] },
-  C: { coat: '#a81e2a', gold: '#e8c050', skin: '#c8d0b8', hair: '#1a1416', shirt: '#e8e2d4', boot: '#1a1214', sea: '#5affc8', hat: '#1e1418', sash: '#2a6a5a' },
-  chains: [{ id: 'br', j: 'head', n: 6, len: 6, grav: 0.5, at: p => ({ x: p.head.x + 9, y: p.head.y + 4 }) }],
-  cutlass(D, q) {
-    const C = this.C, G = D.grip('R', { rest: -Math.PI / 2 + 0.4, nat: 24 }), h = G.h, n = [-G.u[1], G.u[0]];
-    const P = (t, s) => { const a = G.at(t); return [a.x + n[0] * s * h.k, a.y + n[1] * s * h.k]; };
-    D.stick({ x: P(-10, 0)[0], y: P(-10, 0)[1] }, { x: P(2, 0)[0], y: P(2, 0)[1] }, 2 * h.k, '#3a2414');
-    D.poly([P(1, -8), P(4, -9), P(5, 6), P(-6, 9), P(-8, 6), P(1, 3)], { c: C.gold, k: 'metal' }, { lw: 0.7 });
-    const blade = []; for (let i = 0; i <= 8; i++) { const t = i / 8; blade.push(P(4 + t * 62, -3 + t * t * 9)); } blade.push(P(68, 6)); for (let i = 8; i >= 0; i--) { const t = i / 8; blade.push(P(4 + t * 60, 2.5 + t * t * 8)); }
-    D.poly(blade, { c: '#d8dee8', k: 'metal' });
-    if (D.on) D.line(blade.slice(0, 9), D.ink * 0.8, '#ffffff', 0.7);
+  sw: 27, scale: 1.04,
+  hold: { hR: [3, -122, 0.25, 1], eR: [9, -132, 0.05, 1], hL: [-2, -102, -0.05, 1], eL: [8, -122, 0, 1] },
+  C: { coat: '#1e2846', lining: '#a81e2a', gold: '#e8c050', skin: '#b47a52', hair: '#16100e', shirt: '#ece4d2', vest: '#8a1a22',
+       breech: '#2c2428', boot: '#1a1214', leather: '#4a2c18', sash: '#b8242e', sea: '#3ad0ff', foam: '#eaffff', hat: '#18121a' },
+  chains: [
+    { id: 'b1', j: 'head', n: 5, len: 4.5, grav: 0.6, at: p => ({ x: p.head.x - 3.5, y: p.head.y + 15 }) },
+    { id: 'b2', j: 'head', n: 5, len: 4.5, grav: 0.6, ph: 1.3, at: p => ({ x: p.head.x + 3.5, y: p.head.y + 15 }) },
+    { id: 'pl', j: 'head', n: 7, len: 5.5, grav: 0.22, wind: -1.8, flut: 1.0, at: p => ({ x: p.head.x + 8, y: p.head.y - 21 }) },
+    { id: 'qu', j: 'head', n: 6, len: 6, grav: 0.55, at: p => ({ x: p.head.x, y: p.head.y + 6 }) },
+  ],
+  /** the swashbuckler: feet braced like on a rolling deck, cutlass up and forward, pistol low — he rides the swell */
+  stance(p, T, f, mix, w) {
+    const sw = Math.sin(T * 0.03);
+    p.hip.x += sw * 1.6 * w; p.chest.x -= sw * 0.8 * w; p.head.x -= sw * 0.6 * w; p.lean += sw * 0.02 * w; p.head.y -= 1 * w;
+    for (const k of ['hip', 'chest', 'neck', 'head', 'sL', 'sR']) p[k].y += 2 * w;
+    mix('fL', -25, 0, 0.25, w); mix('fR', 23, 0, -0.15, w); mix('kL', -20, -46, 0.3, w); mix('kR', 19, -48, -0.05, w);
+    mix('hR', 30, -140, 0.35, w); mix('eR', 37, -122, 0.1, w);
+    mix('hL', -33, -100, -0.1, w); mix('eL', -32, -123, -0.05, w);
   },
-  paint(D, q, f) {
-    const C = this.C, F = D.front, T = D.T, hd = q.head, r = 12.5 * hd.k, h = q.hip, c = q.chest, lat = -(f.vis.lat || 0) * 10;
-    const coatTails = () => { const pts = [[q.sL.x, q.sL.y], [q.sR.x, q.sR.y], [h.x + 24, h.y]]; for (let i = 0; i <= 6; i++) { const t = i / 6; pts.push([h.x + lerp(28, -28, t) + lat, h.y + 52 + (i % 2 ? -10 : 4) + wave(T, 3, 0.09, i)]); } pts.push([h.x - 24, h.y]); D.poly(pts, F ? tone(C.coat, -0.35) : C.coat); };
-    if (F) coatTails();
-    D.legs(q, { c: '#2a2026', boot: C.boot, bootTop: 0.95, thigh: 11, knee: 8.5, ankle: 6.5, foot: 9 });
-    for (const sd of ['L', 'R']) { const k = q['k' + sd]; D.ell(k.x, k.y + 2, 9 * k.k, 5 * k.k, 0, C.boot); }
-    D.torso(q, { chestW: 20, waistW: 15, hipW: 16, pad: 6 }, F ? C.shirt : C.coat);
-    if (F) {
-      if (D.on) for (let i = 0; i < 4; i++) D.curve([[c.x - 5, c.y - 12 + i * 5], [c.x, c.y - 10 + i * 5], [c.x + 5, c.y - 12 + i * 5]], D.ink * 1.1, '#bab2a4');
-      for (const sg of [-1, 1]) { const s = q['s' + (sg < 0 ? 'L' : 'R')]; D.smooth([[s.x - sg * 5, s.y - 5], [s.x + sg * 7, s.y + 3], [h.x + sg * 21, h.y + 2], [h.x + sg * 25 + lat, h.y + 46], [h.x + sg * 11, h.y + 36], [c.x + sg * 8, c.y - 4]], C.coat, null, 2); }
-      if (D.on) for (const sg of [-1, 1]) { D.line([[c.x + sg * 9, c.y - 4], [h.x + sg * 11, h.y + 36]], D.ink * 2, C.gold); for (let i = 0; i < 4; i++) D.dot(c.x + sg * 11, c.y + i * 8, 1.4, C.gold); }
-    }
-    D.poly([[h.x - 16, h.y - 12], [h.x + 16, h.y - 12], [h.x + 16, h.y - 5], [h.x - 16, h.y - 5]], C.sash);
-    if (F) { D.poly([[h.x - 6, h.y - 11], [h.x + 6, h.y - 11], [h.x + 6, h.y - 4], [h.x - 6, h.y - 4]], { c: C.gold, k: 'metal' }, { lw: 0.6 }); D.limb({ x: h.x - 14, y: h.y - 6 }, { x: h.x - 22, y: h.y + 12 }, 2.4, 1.8, '#3a2414'); }
-    if (!F) coatTails();
-    const arm = sd => {
-      D.arm(q, sd, { arm: 7.5, fore: 6.4, fist: 6.6, c: C.coat, cf: C.coat, hand: C.skin });
-      const e = q['e' + sd], hn = q['h' + sd], m = lerpPt(e, hn, 0.72); D.ell(m.x, m.y, 8.5 * m.k, 6 * m.k, Math.atan2(hn.y - e.y, hn.x - e.x) + Math.PI / 2, C.coat);
-      if (D.on) D.line([[m.x - 7, m.y], [m.x + 7, m.y]], D.ink * 1.8, C.gold);
-      if (sd === 'R') this.cutlass(D, q);
-    };
-    const pauldron = sd => { const s = q['s' + sd], sg = sd === 'L' ? -1 : 1; D.ell(s.x + sg * 3, s.y, 10, 6, sg * 0.3, C.coat); if (D.on) for (let i = 0; i < 5; i++) D.line([[s.x + sg * (i * 3), s.y + 4], [s.x + sg * (i * 3 + 1), s.y + 10]], 1.6, C.gold); };
-    const head = () => {
-      D.neck(q, 4.6, C.skin);
-      D.smooth([[hd.x - r * 1.0, hd.y - r * 0.4], [hd.x + r * 1.0, hd.y - r * 0.4], [hd.x + r * 1.3, hd.y + r * 1.8], [hd.x - r * 1.3, hd.y + r * 1.8]], C.hair, null, 2);
-      D.poly(HEAD.pts(hd, r, { jaw: 1.0, chin: 1.05 }), C.skin);
-      if (F) {
-        HEAD.face(D, hd, r, { glow: C.sea, tilt: 0.2, mouth: false, browW: 1.4 });
-        D.poly([[hd.x - r * 0.6, hd.y + r * 0.4], [hd.x + r * 0.6, hd.y + r * 0.4], [hd.x + r * 0.5, hd.y + r * 0.85], [hd.x + r * 0.12, hd.y + r * 1.6], [hd.x, hd.y + r * 1.8], [hd.x - r * 0.12, hd.y + r * 1.6], [hd.x - r * 0.5, hd.y + r * 0.85]], C.hair);
-        if (D.on) { D.curve([[hd.x - r * 0.55, hd.y + r * 0.42], [hd.x - r * 0.2, hd.y + r * 0.32], [hd.x, hd.y + r * 0.4], [hd.x + r * 0.2, hd.y + r * 0.32], [hd.x + r * 0.55, hd.y + r * 0.42]], 2.2 * hd.k, C.hair); D.ball(hd.x + r * 0.95, hd.y + r * 0.2, 1.8, { c: C.gold, k: 'metal' }, { lw: 0.4 }); D.dot(hd.x + r * 0.42, hd.y + r * 0.6, 1.4, C.gold); }
+  winPose(p, T, f, mix) {
+    mix('fL', -25, 0, 0.25, 1); mix('fR', 23, 0, -0.15, 1); mix('kL', -20, -46, 0.3, 1); mix('kR', 19, -48, -0.05, 1);
+    mix('hR', 10, -250, 0, 1); mix('eR', 24, -206, 0, 1); mix('hL', -26, -100, 0.05, 1); mix('eL', -36, -118, -0.05, 1); p.head.y -= 3;
+  },
+  /** living seawater spiralling around him: back half behind the body, front half in front */
+  swirl(D, q, behind, I) {
+    if (!D.on || D.lite && !behind) return;
+    const g = D.g, T = D.T, c = q.chest, h = q.hip, a0 = 0.18 + 0.55 * I;
+    for (let j = 0; j < 2; j++) {
+      let prev = null;
+      for (let i = 0; i <= 28; i++) {
+        const t = i / 28, ang = T * (0.05 + 0.03 * I) + t * TAU * 1.25 + j * Math.PI, rad = 28 + 8 * Math.sin(t * 3 + j) + 10 * I;
+        const pt = { x: c.x + Math.cos(ang) * rad, y: lerp(h.y + 44, c.y - 26, t) + Math.sin(ang) * 6, back: Math.sin(ang) < 0, w: (1.2 + 2.6 * Math.sin(t * Math.PI)) * (0.7 + 0.5 * I) };
+        if (prev && prev.back === behind && pt.back === behind) {
+          g.strokeStyle = rgba(this.C.sea, a0 * Math.sin(t * Math.PI)); g.lineWidth = pt.w * 2.2; g.lineCap = 'round'; g.beginPath(); g.moveTo(prev.x, prev.y); g.lineTo(pt.x, pt.y); g.stroke();
+          g.strokeStyle = rgba(this.C.foam, a0 * 0.8 * Math.sin(t * Math.PI)); g.lineWidth = pt.w * 0.6; g.stroke();
+        }
+        if (pt.back === behind && i % 7 === 3) D.dot(pt.x + Math.sin(T * 0.2 + i) * 4, pt.y - 5, 1.2 + I, rgba(this.C.foam, a0), 1);   // flung droplets
+        prev = pt;
       }
-      const br = D.chain('br'); if (br) D.ribbon(br, 2.2, 1, C.hair);
-      // tricorn
-      D.smooth([[hd.x - r * 1.9, hd.y - r * 0.55], [hd.x - r * 1.2, hd.y - r * 1.15], [hd.x, hd.y - r * 0.85], [hd.x + r * 1.2, hd.y - r * 1.15], [hd.x + r * 1.9, hd.y - r * 0.55], [hd.x, hd.y - r * 0.25]], C.hat, null, 2);
-      D.smooth([[hd.x - r * 0.9, hd.y - r * 0.75], [hd.x - r * 0.7, hd.y - r * 1.55], [hd.x, hd.y - r * 1.7], [hd.x + r * 0.7, hd.y - r * 1.55], [hd.x + r * 0.9, hd.y - r * 0.75]], C.hat, null, 2);
-      if (D.on) { D.curve([[hd.x - r * 1.85, hd.y - r * 0.58], [hd.x, hd.y - r * 0.3], [hd.x + r * 1.85, hd.y - r * 0.58]], 1.6 * hd.k, C.gold); if (F) { D.ball(hd.x, hd.y - r * 1.15, 2.6 * hd.k, '#f0ead8', { lw: 0.5 }); D.dot(hd.x - 0.8, hd.y - r * 1.2, 0.6, '#000'); D.dot(hd.x + 0.8, hd.y - r * 1.2, 0.6, '#000'); } }
+    }
+    if (!behind && I > 0.4) D.glow(c.x, c.y + 10, 40 * I, this.C.sea, 0.25 * I);
+  },
+  /** basket-hilted cutlass as a 3D mesh, blade curved and broad-faced to the viewer; lightning when he's powered */
+  cutlass(D, q, pw) {
+    const G = D.grip('R', { rest: -Math.PI / 2 + 0.45, nat: 24 }), hn = q.hR, k = hn.k || 1;
+    const M = Mesh3(D, hn, weaponFrame(D, 'R', G.a), [D.lx * 0.35, -0.3, 0.88], 1.08 * k), GD = '#e8c050';
+    M.cyl(-9, 1, 1.6, 1.9, 0, 0, '#3a2414', 'soft', { n: 8 });                      // grip
+    M.cyl(-11.5, -9, 2.5, 2.2, 0, 0, GD, 'metal', { n: 8 });                         // pommel
+    M.box(1, 3.2, -1.2, 1.2, -8, 8, GD);                                             // cross-guard
+    M.box(-9, 2, -0.9, 0.9, -8.6, -6.6, GD);                                         // knuckle bow
+    M.box(-1, 3, -3.6, 3.6, -7, 7, GD);                                              // basket shell
+    const W = t => 4.4 - t * 1.6, C0 = t => t * t * 7;                              // blade width and curve along its length
+    for (let i = 0; i < 9; i++) { const t0 = i / 9, t1 = (i + 1) / 9; M.box(3 + t0 * 62, 3 + t1 * 62, -0.5, 0.5, -W(t0) + C0(t0), W(t1) * 0.8 + C0(t1), '#d4dae4'); }
+    M.flush();
+    if (D.on) {
+      const edge = []; for (let i = 0; i <= 9; i++) { const t = i / 9, P3 = M.P(3 + t * 62, 0, -W(t) + C0(t)); edge.push([P3[0], P3[1]]); }
+      D.line(edge, D.ink * 0.7, '#ffffff', 0.75);
+      if (pw > 0.3) {
+        const bolt = []; for (let i = 0; i <= 12; i++) { const t = i / 12, P3 = M.P(3 + t * 64, Math.sin(D.T * 1.7 + i * 2.1) * 2.5, C0(t) + Math.cos(D.T * 1.3 + i * 1.7) * 3); bolt.push([P3[0], P3[1]]); }
+        D.neon(bolt, 1.1, '#bff4ff', Math.min(1, pw)); const tip = M.P(66, 0, C0(1)); D.glow(tip[0], tip[1], 10 * pw, this.C.sea, 0.7);
+      }
+    }
+  },
+  /** flintlock pistol as a 3D mesh: walnut stock, brass butt and furniture, lock plate, hammer and long barrel */
+  pistol(D, q, f) {
+    const G = D.grip('L', { rest: Math.PI * 0.74, nat: 24 }), hn = q.hL, k = hn.k || 1, p = D.p;
+    const M = Mesh3(D, hn, weaponFrame(D, 'L', G.a), [0, -0.75, 0.66], 1.45 * k), WD = '#5a3218', BR = '#d8a840';
+    M.box(-7, 0.5, -1.7, 1.7, -9, -1, WD, 'gloss');                                  // grip
+    M.box(-8.5, -4, -2.2, 2.2, -11.5, -8.5, BR);                                     // brass butt cap
+    M.box(-1, 8, -1.6, 1.6, -1.5, 2.6, WD, 'gloss');                                 // stock under the lock
+    M.box(0, 7, -2.1, 2.1, -0.6, 2.2, '#5a5e66');                                    // lock plate
+    M.box(-2.5, 0.5, -0.8, 0.8, 2.2, 5.2, '#2a2c32');                                // hammer
+    M.box(3, 6, -0.6, 0.6, -4.5, -1.5, BR);                                          // trigger guard
+    M.box(7, 22, -1.5, 1.5, -1.6, 0.6, WD, 'gloss');                                 // fore-stock
+    M.cyl(6, 27, 1.5, 1.35, 0, 1.6, '#6a6e78', 'metal', { n: 10, cap: '#08080c' }); // barrel
+    M.cyl(25, 27.5, 1.95, 1.95, 0, 1.6, BR, 'metal', { n: 10, cap: '#08080c' });    // muzzle ring
+    M.flush();
+    D.fist(hn, 6 * k, this.C.skin, q.eL);
+    if (D.on && f.state === 'attack' && f.move && f.move.anim === 'shot' && p.phase === 'h') { const m = M.P(29, 0, 1.6); D.glow(m[0], m[1], 22 * k, '#ffc070', 1); D.glow(m[0], m[1], 8 * k, '#ffffff', 1); }
+  },
+  paint(D, q, f, p) {
+    const C = this.C, F = D.front, T = D.T, hd = q.head, r = 12.6 * hd.k, h = q.hip, c = q.chest, lat = -(f.vis.lat || 0) * 10;
+    const pw = clamp((p.aura || 0) + (p.glowL || 0) + (p.glowR || 0) + (p.orb || 0) + (f.state === 'charge' ? 0.9 : 0) + (f.state === 'attack' && f.move && (f.move.kind === 'proj' || f.move.kind === 'beam') ? 0.7 : 0), 0, 1.5);
+    this.swirl(D, q, true, pw);
+    // frock-coat skirts: crimson lining seen between the legs from the front, navy outside from behind
+    const skirt = (col) => { const pts = [[h.x - 18, h.y - 4], [h.x + 18, h.y - 4], [h.x + 25 + lat * 0.5, h.y + 22]]; for (let i = 0; i <= 6; i++) { const t = i / 6; pts.push([h.x + lerp(29, -29, t) + lat, h.y + 54 + (i === 3 ? -14 : 0) + wave(T, 2.5, 0.08, i)]); } pts.push([h.x - 25 + lat * 0.5, h.y + 22]); D.smooth(pts, col, null, 2); };
+    if (F) skirt(C.lining);
+    D.legs(q, { c: C.breech, boot: C.boot, bootTop: 0.82, thigh: 11.5, knee: 8.6, ankle: 6.6, foot: 9.5 });
+    for (const sd of ['L', 'R']) { const k = q['k' + sd], ft = q['f' + sd], bt = lerpPt(k, ft, 0.12); D.poly([[bt.x - 10 * k.k, bt.y - 9], [bt.x + 10 * k.k, bt.y - 9], [bt.x + 8 * k.k, bt.y + 5], [bt.x - 8 * k.k, bt.y + 5]], { c: '#2a1e1a', k: 'soft' }, { lw: 0.8 }); if (D.on) D.dot(bt.x, bt.y + 9, 1.6, C.gold); }   // folded boot cuffs + buckle
+    D.torso(q, { chestW: 20, waistW: 15.5, hipW: 16.5, pad: 6 }, F ? C.shirt : C.coat);
+    if (F) {
+      // open shirt: sun-browned chest, a gold medallion
+      D.flat([[c.x - 6, q.neck.y + 5], [c.x + 6, q.neck.y + 5], [c.x + 2.5, c.y + 7], [c.x - 2.5, c.y + 7]], C.skin);
+      if (D.on) { D.curve([[c.x - 3, c.y - 6], [c.x, c.y - 3], [c.x + 3, c.y - 6]], D.ink * 0.7, tone(C.skin, -0.5), 0.5); D.line([[c.x - 4.5, q.neck.y + 6], [c.x, c.y - 1], [c.x + 4.5, q.neck.y + 6]], 0.9, C.gold, 0.9); }
+      D.ball(c.x, c.y, 2.6, { c: C.gold, k: 'metal' }, { lw: 0.5 });
+      if (D.on) for (const sg of [-1, 1]) for (let i = 0; i < 3; i++) D.curve([[c.x + sg * (6 + i * 1.5), q.neck.y + 6 + i * 5], [c.x + sg * (8.5 + i * 1.5), q.neck.y + 8 + i * 5], [c.x + sg * (6 + i * 1.5), q.neck.y + 10 + i * 5]], 0.9, '#b8b0a0', 0.8);   // ruffles
+      // crimson waistcoat with gold buttons
+      for (const sg of [-1, 1]) D.poly([[c.x + sg * 3, c.y + 7], [c.x + sg * 15, c.y - 2], [h.x + sg * 15, h.y - 10], [h.x + sg * 2, h.y - 8]], { c: C.vest, k: 'soft' }, { lw: 0.8 });
+      if (D.on) for (let i = 0; i < 4; i++) D.dot(c.x - 4.5, c.y + 10 + i * 6, 1.3, C.gold);
+      // navy coat fronts with gold brocade
+      for (const sg of [-1, 1]) { const s = q['s' + (sg < 0 ? 'L' : 'R')]; D.smooth([[s.x - sg * 5, s.y - 5], [s.x + sg * 7, s.y + 3], [h.x + sg * 21, h.y + 2], [h.x + sg * 25 + lat, h.y + 46], [h.x + sg * 13, h.y + 40], [h.x + sg * 13, h.y - 6], [c.x + sg * 13, c.y - 4], [c.x + sg * 8, q.neck.y + 6]], C.coat, null, 2); }
+      if (D.on) for (const sg of [-1, 1]) { D.line([[c.x + sg * 8.5, q.neck.y + 7], [c.x + sg * 13, c.y - 3], [h.x + sg * 13, h.y - 5], [h.x + sg * 13, h.y + 40]], D.ink * 2.2, C.gold); for (let i = 0; i < 6; i++) { const y = c.y + i * 9 - 2; D.curve([[c.x + sg * 15, y], [c.x + sg * 18, y + 2], [c.x + sg * 15.5, y + 4]], 1, C.gold, 0.8); } }
+      // leather baldric across the chest
+      const bA = { x: q.sR.x - 3, y: q.sR.y - 2 }, bB = { x: h.x - 15, y: h.y - 4 };
+      D.stick(bA, bB, 3.2, { c: C.leather, k: 'soft' });
+      const bm = lerpPt(bA, bB, 0.45); D.poly([[bm.x - 3.5, bm.y - 3.5], [bm.x + 3.5, bm.y - 3.5], [bm.x + 3.5, bm.y + 3.5], [bm.x - 3.5, bm.y + 3.5]], { c: C.gold, k: 'metal' }, { lw: 0.6 });
+    } else {
+      if (D.on) { D.line([[c.x, q.neck.y + 6], [h.x, h.y + 2]], D.ink * 0.9, tone(C.coat, -0.5)); for (const sg of [-1, 1]) D.line([[q['s' + (sg < 0 ? 'L' : 'R')].x - sg * 2, q.sL.y + 2], [h.x + sg * 14, h.y - 4]], D.ink * 1.6, C.gold, 0.7); }
+      D.stick({ x: q.sR.x - 3, y: q.sR.y - 2 }, { x: h.x - 15, y: h.y - 4 }, 3.2, { c: C.leather, k: 'soft' });
+    }
+    // crimson sash knotted at the hip, belt with a great buckle
+    D.poly([[h.x - 17, h.y - 13], [h.x + 17, h.y - 13], [h.x + 17, h.y - 5], [h.x - 17, h.y - 5]], { c: C.sash, k: 'soft' });
+    D.poly([[h.x + 12, h.y - 8], [h.x + 16, h.y - 8], [h.x + 18 + wave(T, 2, 0.1), h.y + 20], [h.x + 12 + wave(T, 2, 0.1), h.y + 18]], { c: C.sash, k: 'soft' }, { lw: 0.7 });
+    if (F) D.poly([[h.x - 5, h.y - 12], [h.x + 5, h.y - 12], [h.x + 5, h.y - 5], [h.x - 5, h.y - 5]], { c: C.gold, k: 'metal' }, { lw: 0.6 });
+    if (!F) { skirt(C.coat); if (D.on) { D.line([[h.x, h.y + 4], [h.x + lat, h.y + 40]], D.ink * 1.2, tone(C.coat, -0.55)); D.curve([[h.x - 27 + lat, h.y + 52], [h.x + lat, h.y + 56], [h.x + 27 + lat, h.y + 52]], D.ink * 2, C.gold, 0.8); } }
+    // arms: navy sleeves, huge crimson turn-back cuffs, lace at the wrists, ringed hands
+    const arm = sd => {
+      D.arm(q, sd, { arm: 7.6, fore: 6.6, fist: 6.4, c: C.coat, cf: C.coat, hand: C.skin });
+      const e = q['e' + sd], hn = q['h' + sd], m = lerpPt(e, hn, 0.7), ang = Math.atan2(hn.y - e.y, hn.x - e.x);
+      D.ell(m.x, m.y, 5.6 * m.k, 8.8 * m.k, ang, { c: C.lining, k: 'soft' });
+      if (D.on) { D.line([[m.x + Math.cos(ang + Math.PI / 2) * 8 * m.k, m.y + Math.sin(ang + Math.PI / 2) * 8 * m.k], [m.x - Math.cos(ang + Math.PI / 2) * 8 * m.k, m.y - Math.sin(ang + Math.PI / 2) * 8 * m.k]], D.ink * 1.8, C.gold);
+        const w = lerpPt(e, hn, 0.9); for (let i = -2; i <= 2; i++) D.dot(w.x + Math.cos(ang + Math.PI / 2) * i * 2.2, w.y + Math.sin(ang + Math.PI / 2) * i * 2.2, 1.6, C.shirt, 1); }
     };
-    if (F) { head(); arm('L'); arm('R'); pauldron('L'); pauldron('R'); }
-    else { arm('L'); arm('R'); pauldron('L'); pauldron('R'); head(); }
-    if (D.on) for (let i = 0; i < 3; i++) { const a = T * 0.03 + i * 2.1; D.glow(c.x + Math.cos(a) * 34, c.y + 20 + Math.sin(a * 1.3) * 30, 6, C.sea, 0.5); }
+    const epaulette = sd => {
+      const s = q['s' + sd], sg = sd === 'L' ? -1 : 1;
+      D.ell(s.x + sg * 2, s.y - 2, 9, 4, sg * 0.2, { c: C.gold, k: 'metal' }, { lw: 0.7 });
+      if (D.on) for (let i = 0; i < 6; i++) { const x = s.x + sg * (-4 + i * 2.6); D.line([[x, s.y + 1], [x + sg * 0.6 + wave(T, 0.8, 0.12, i), s.y + 7]], 1.3, C.gold, 0.9); }
+    };
+    const head = () => {
+      D.neck(q, 5, C.skin);
+      // long black hair behind, tied back
+      if (F) D.smooth([[hd.x - r * 1.05, hd.y - r * 0.5], [hd.x + r * 1.05, hd.y - r * 0.5], [hd.x + r * 1.15, hd.y + r * 1.25], [hd.x - r * 1.15, hd.y + r * 1.25]], C.hair, null, 2);
+      D.poly(HEAD.pts(hd, r, { jaw: 1.08, chin: 1.04, cheek: 1.02 }), C.skin);
+      if (F) {
+        HEAD.face(D, hd, r, { iris: pw > 0.3 ? C.sea : '#3a6a7a', tilt: 0.22, mouth: false, browW: 1.5, browY: 0.02 });
+        if (D.on && pw > 0.3) D.glow(hd.x + r * 0.38, hd.y + r * 0.05, r * 0.6 * pw, C.sea, 0.8);
+        // eyepatch and strap
+        if (D.on) D.line([[hd.x - r * 1.0, hd.y - r * 0.5], [hd.x + r * 1.0, hd.y + r * 0.15]], 1.3 * hd.k, '#0a0808');
+        D.smooth([[hd.x - r * 0.68, hd.y - r * 0.18], [hd.x - r * 0.12, hd.y - r * 0.12], [hd.x - r * 0.14, hd.y + r * 0.22], [hd.x - r * 0.4, hd.y + r * 0.34], [hd.x - r * 0.66, hd.y + r * 0.16]], '#0e0a0c', null, 2);
+        if (D.on) D.line([[hd.x + r * 0.55, hd.y + r * 0.2], [hd.x + r * 0.78, hd.y + r * 0.62]], D.ink, '#e0a888');   // scar on the cheek
+        // full beard and moustache
+        D.smooth([[hd.x - r * 0.82, hd.y + r * 0.22], [hd.x - r * 0.45, hd.y + r * 0.48], [hd.x + r * 0.45, hd.y + r * 0.48], [hd.x + r * 0.82, hd.y + r * 0.22], [hd.x + r * 0.78, hd.y + r * 0.85], [hd.x + r * 0.35, hd.y + r * 1.3], [hd.x, hd.y + r * 1.42], [hd.x - r * 0.35, hd.y + r * 1.3], [hd.x - r * 0.78, hd.y + r * 0.85]], C.hair, null, 2);
+        if (D.on) {
+          D.curve([[hd.x - r * 0.55, hd.y + r * 0.58], [hd.x - r * 0.2, hd.y + r * 0.46], [hd.x, hd.y + r * 0.52], [hd.x + r * 0.2, hd.y + r * 0.46], [hd.x + r * 0.55, hd.y + r * 0.58]], 2.4 * hd.k, '#2a1e1a');
+          D.line([[hd.x - r * 0.18, hd.y + r * 0.72], [hd.x + r * 0.18, hd.y + r * 0.72]], D.ink * 1.2, '#6a2a22');   // mouth in the beard
+          D.ell(hd.x + r * 1.0, hd.y + r * 0.35, r * 0.13, r * 0.2, 0, { c: C.gold, k: 'metal' }, { lw: 0.5 });   // gold hoop
+        }
+        for (const id of ['b1', 'b2']) { const br = D.chain(id); if (br) { D.ribbon(br, 2, 1, C.hair); if (D.on) { const a = br[2], b2 = br[br.length - 2]; D.dot(a[0], a[1], 1.4, C.gold); D.dot(b2[0], b2[1], 1.4, C.gold); } } }
+      } else {
+        D.smooth([[hd.x - r * 1.05, hd.y - r * 0.7], [hd.x + r * 1.05, hd.y - r * 0.7], [hd.x + r * 1.0, hd.y + r * 0.8], [hd.x - r * 1.0, hd.y + r * 0.8]], C.hair, null, 2);
+        const qu = D.chain('qu'); if (qu) { D.ribbon(qu, 3.4, 1.6, C.hair); if (D.on) D.dot(qu[1][0], qu[1][1], 2.4, C.sash); }   // tied queue with a red ribbon
+      }
+      // tricorn: three upturned corners, gold lace, a white plume
+      const H = hd.y - r * 0.55;
+      D.smooth([[hd.x - r * 1.85, H], [hd.x - r * 1.25, H - r * 0.7], [hd.x, H - r * 0.38], [hd.x + r * 1.25, H - r * 0.7], [hd.x + r * 1.85, H], [hd.x + r * 0.6, H + r * 0.35], [hd.x, H + r * 0.42], [hd.x - r * 0.6, H + r * 0.35]], { c: C.hat, k: 'soft' }, null, 2);
+      D.smooth([[hd.x - r * 0.88, H - r * 0.15], [hd.x - r * 0.72, H - r * 1.05], [hd.x, H - r * 1.22], [hd.x + r * 0.72, H - r * 1.05], [hd.x + r * 0.88, H - r * 0.15]], { c: C.hat, k: 'soft' }, null, 2);
+      if (D.on) D.curve([[hd.x - r * 1.82, H + 0.5], [hd.x - r * 0.6, H + r * 0.38], [hd.x, H + r * 0.44], [hd.x + r * 0.6, H + r * 0.38], [hd.x + r * 1.82, H + 0.5]], 1.8 * hd.k, C.gold);
+      const pl = D.chain('pl'); if (pl) { D.ribbon(pl, 5.2, 1.4, '#f2eee6', { wob: true }); if (D.on) for (let i = 1; i < pl.length - 1; i++) D.line([[pl[i][0], pl[i][1]], [pl[i][0] + 2.5, pl[i][1] + 3]], 0.8, '#c8c2b6', 0.8); }
+      if (F) { D.ball(hd.x, H - r * 0.62, 2.4 * hd.k, { c: C.gold, k: 'metal' }, { lw: 0.5 }); if (D.on) D.dot(hd.x, H - r * 0.62, 1, C.sea, 0.9); }   // compass-rose cockade
+    };
+    if (F) { head(); arm('L'); arm('R'); epaulette('L'); epaulette('R'); this.pistol(D, q, f); this.cutlass(D, q, pw); }
+    else { arm('L'); arm('R'); this.pistol(D, q, f); this.cutlass(D, q, pw); epaulette('L'); epaulette('R'); head(); }
+    this.swirl(D, q, false, pw);
   },
 };
 
@@ -6801,7 +6945,7 @@ ART.elektra = {
   sw: 20, hold: { hR: [4, -122, 0.15, 1], eR: [8, -134, 0.05, 1], hL: [-1, -100, 0.05, 1], eL: [9, -118, 0, 1] }, soft: { k: 0.3, d: 0.3, g: 0.4 },
   /** the champion: spear planted, hand on hip, weight thrown onto one leg — she bounces lightly on her toes */
   stance(p, T, f, mix, w) {
-    const b = Math.sin(T * 0.11) * 0.7, s = Math.sin(T * 0.02) * 0.6;
+    const b = Math.sin(T * 0.11) * 0.7, s = Math.sin(T * 0.03) * 1.4;
     p.htilt = 4.2 * w; p.hip.x += (4 + s) * w; p.chest.x += 1 * w; p.head.x -= 1.2 * w; p.neck.x -= 0.4 * w;
     p.sL.y -= 2 * w; p.sR.y += 1.6 * w; for (const k of ['chest', 'neck', 'head', 'sL', 'sR']) p[k].y += b * w;
     mix('kR', 14, -48, 0, w); mix('fR', 17, 0, 0, w); mix('kL', -5, -45, 0.35, w); mix('fL', -11, -1, 0.25, w);
@@ -6828,19 +6972,19 @@ ART.elektra = {
     if (F) { D.cape(q, { c: C.red, lining: '#6a0a14', len: 70, w0: 18, w1: 38 }); if (pony) D.ribbon(pony, 4, 1.4, C.hair); }
     FEM.legs(D, q, { c: C.skin, boot: GD, bootTop: 1.0 });
     for (const sd of ['L', 'R']) { const sg = sd === 'L' ? -1 : 1, k = q['k' + sd], hp = { x: h.x + sg * 10, y: h.y - sg * ((D.p && D.p.htilt) || 0) }; D.limb(lerpPt(hp, k, 0.5), k, 8.6 * k.k, 7.2 * k.k, GD, 0.05); D.ell(k.x, k.y - 1, 7.8 * k.k, 7 * k.k, 0, GD); if (D.on) D.line([[lerpPt(hp, k, 0.5).x - 9, lerpPt(hp, k, 0.5).y], [lerpPt(hp, k, 0.5).x + 9, lerpPt(hp, k, 0.5).y]], D.ink * 1.6, C.red); }
-    FEM.body(D, q, C.skin, { chestW: 13.5, bustW: 19.5, waistW: 8.6, hipW: 19 });
+    FEM.body(D, q, C.skin, { chestW: 13.5, bustW: 20.2, waistW: 9.4, hipW: 19.8 });
     FEM.midriff(D, q, C.skin);
     if (!F) FEM.hips(D, q, f, GD, { size: 1.08 });
     // high-cut gold briefs, leather strap belt with brass discs, crimson loin-flap
     FEM.pelvis(D, q, () => {
-      D.poly([[h.x - 18.5, h.y - 7], [h.x + 18.5, h.y - 7], [h.x + 6, h.y + 9], [h.x, h.y + 12], [h.x - 6, h.y + 9]], GD);
+      D.poly([[h.x - 18.5, h.y - 9.5], [h.x + 18.5, h.y - 9.5], [h.x + 5, h.y + 8], [h.x, h.y + 11], [h.x - 5, h.y + 8]], GD);
       D.poly([[h.x - 19, h.y - 11], [h.x + 19, h.y - 11], [h.x + 19, h.y - 7], [h.x - 19, h.y - 7]], C.leather, { lw: 0.7 });
       if (D.on) for (let i = -2; i <= 2; i++) D.dot(h.x + i * 7, h.y - 9, 1.5, '#d8a840');
       D.poly([[h.x - 5, h.y - 7], [h.x + 5, h.y - 7], [h.x + 6 + wave(T, 2, 0.1), h.y + 28], [h.x - 6 + wave(T, 2, 0.1), h.y + 28]], C.red);
     });
     // asymmetric gold wrap: the right cup rides higher under a single shoulder strap
-    FEM.bust(D, q, f, { skin: C.skin, size: 1.58, cover(D, sg, B) {
-      const L = sg > 0 ? B.neck(-0.1, -0.85, 0.05) : B.neck(0.15, -0.3, 0.18);
+    FEM.bust(D, q, f, { skin: C.skin, size: 1.66, cover(D, sg, B) {
+      const L = sg > 0 ? B.neck(0.02, -0.7, 0.05) : B.neck(0.28, -0.2, 0.18);
       B.cup(L, GD);
       if (D.on) D.line(L, D.ink * 1.6, tone(C.gold, -0.35));
     } });
@@ -6855,11 +6999,11 @@ ART.elektra = {
       this.spear(D, q);
     };
     const head = () => {
-      D.neck(q, 4.2, C.skin);
+      FEM.neck(D, q, C.skin, 4.0);
       if (F) {
         D.poly(HEAD.pts(hd, r, { jaw: 0.85, chin: 1.04, cheek: 0.95 }), C.skin);
         D.smooth([[hd.x - r * 1.1, hd.y + r * 0.3], [hd.x - r * 1.05, hd.y - r * 0.6], [hd.x, hd.y - r * 1.12], [hd.x + r * 1.05, hd.y - r * 0.6], [hd.x + r * 1.05, hd.y], [hd.x + r * 0.7, hd.y - r * 0.5], [hd.x - r * 0.2, hd.y - r * 0.65], [hd.x - r * 0.85, hd.y - r * 0.2], [hd.x - r * 0.95, hd.y + r * 0.5]], C.hair, null, 2);
-        HEAD.face(D, hd, r, { glow: '#bfe8ff', tilt: 0.12, lash: 1.8, lips: '#c82a3a', mouthW: 0.2, browW: 0.8, browY: 0.04 });
+        HEAD.face(D, hd, r, { glow: '#bfe8ff', tilt: 0.12, lash: 2.1, lips: '#c82a3a', mouthW: 0.2, browW: 0.8, browY: 0.04 }); FEM.gloss(D, hd, r);
         if (D.on) D.line([[hd.x + r * 0.05, hd.y + r * 0.62], [hd.x + r * 0.24, hd.y + r * 0.55]], D.ink * 1.1, INK);   // confident smirk
       } else D.poly(HEAD.pts(hd, r, { jaw: 0.9 }), C.hair);
       if (D.on) D.line([[hd.x - r * 1.0, hd.y - r * 0.5], [hd.x, hd.y - r * 0.72], [hd.x + r * 1.0, hd.y - r * 0.5]], 2.4 * hd.k, C.gold);
@@ -6877,7 +7021,7 @@ ART.lilitha = {
   /** the temptress: hand behind her head, the other on her hip, legs crossed, hips swaying in a slow figure-eight */
   stance(p, T, f, mix, w) {
     const s = Math.sin(T * 0.035), s2 = Math.sin(T * 0.07);
-    p.htilt = -(4 + 1.4 * s) * w; p.hip.x -= (4 + 2.6 * s) * w; p.hip.y += s2 * 0.8 * w;
+    p.htilt = -(4.4 + 1.8 * s) * w; p.hip.x -= (4.4 + 3.2 * s) * w; p.hip.y += s2 * 0.8 * w;
     p.chest.x += (1.4 + s * 1.1) * w; p.neck.x += (1.6 + s * 0.8) * w; p.head.x += (2.4 + s * 0.6) * w; p.head.y += 1 * w;
     p.sR.y -= 2.5 * w; p.sL.y += 1 * w;
     mix('kL', -13, -48, 0, w); mix('fL', -15, 0, 0, w); mix('kR', -1, -46, 0.4, w); mix('fR', -7, -1, 0.35, w);
@@ -6910,27 +7054,27 @@ ART.lilitha = {
       for (const sd of ['L', 'R']) { const sg = sd === 'L' ? -1 : 1, k = q['k' + sd], ft = q['f' + sd], hp = { x: h.x + sg * 11, y: h.y - sg * ((D.p && D.p.htilt) || 0) }, top = lerpPt(hp, k, 0.32); D.limb(top, k, 10.8, 7.1 * k.k, NY, 0.2, { noAO: true, lw: 0.6 }); D.limb(k, ft, 7.1 * k.k, 5 * ft.k, NY, 0.1, { noAO: true, lw: 0.6 }); }
       for (const sd of ['L', 'R']) { const sg = sd === 'L' ? -1 : 1, k = q['k' + sd], hp = { x: h.x + sg * 10, y: h.y - sg * ((D.p && D.p.htilt) || 0) }, top = lerpPt(hp, k, 0.32); D.line([[top.x - 9.6, top.y], [top.x + 9.6, top.y]], D.ink * 2.2, C.mag); const ft = q['f' + sd]; D.poly([[ft.x + 2, ft.y - 4], [ft.x + 3, ft.y + 8], [ft.x + 4.5, ft.y - 3]], '#2a1a2a', { lw: 0.5 }); for (let i = -1; i <= 1; i++) D.poly([[ft.x + i * 3 - 1, ft.y + 2], [ft.x + i * 3.5, ft.y + 6], [ft.x + i * 3 + 1, ft.y + 2]], '#d8c8d8', { lw: 0.4 }); }
     }
-    FEM.body(D, q, C.skin, { chestW: 13, bustW: 20, waistW: 8, hipW: 19.4 });
-    if (!F) FEM.hips(D, q, f, SU, { size: 1.12 });
+    FEM.body(D, q, C.skin, { chestW: 13, bustW: 20.6, waistW: 9, hipW: 20.2 });
+    if (!F) FEM.hips(D, q, f, { c: '#24122c', k: 'soft' }, { size: 1.16 });
     // corset-leotard: laced front, ultra-high-cut hips (the cups are drawn on the bust itself)
-    const J = f.jig || { x: 0, y: 0 }, k = c.k || 1, uy = c.y + (2.4 + 1.65 * 2.7) * k + 7.1 * 1.65 * k * 0.7 + J.y * 0.5;
+    const J = f.jig || { x: 0, y: 0 }, k = c.k || 1, uy = c.y + (2.4 + 1.72 * 2.7) * k + 7.1 * 1.72 * k * 0.7 + J.y * 0.5;
     if (F) FEM.pelvis(D, q, () => D.poly([[c.x - 13, uy], [c.x - 10, c.y + 16], [h.x - 9, h.y - 14], [h.x - 19.5, h.y - 10], [h.x - 7, h.y + 4], [h.x, h.y + 12], [h.x + 7, h.y + 4], [h.x + 19.5, h.y - 10], [h.x + 9, h.y - 14], [c.x + 10, c.y + 16], [c.x + 13, uy]], SU));
     if (D.on && F) { for (let i = 0; i < 5; i++) { const y = c.y + 16 + i * 6.5; D.line([[c.x - 3, y], [c.x + 3, y + 3]], 1, C.mag); D.line([[c.x + 3, y], [c.x - 3, y + 3]], 1, C.mag); } FEM.pelvis(D, q, () => D.line([[h.x - 19.5, h.y - 10], [h.x, h.y + 12], [h.x + 19.5, h.y - 10]], D.ink * 1.6, C.mag, 0.9)); }
     if (!F) { FEM.pelvis(D, q, () => D.poly([[c.x - 14, c.y - 4], [c.x + 14, c.y - 4], [h.x + 15, h.y - 12], [h.x - 15, h.y - 12]], SU)); if (D.on) for (let i = 0; i < 6; i++) D.line([[c.x - 3, c.y + i * 7], [c.x + 3, c.y + i * 7 + 3]], 1, C.mag); }
-    FEM.bust(D, q, f, { skin: C.skin, size: 1.65, cover(D, sg, B) {
-      const L = B.neck(0.38, 0.02, -0.3);                      // sweetheart: dips at the cleavage, arcs over each breast
+    FEM.bust(D, q, f, { skin: C.skin, size: 1.72, cover(D, sg, B) {
+      const L = B.neck(0.48, 0.1, -0.3);                      // sweetheart: dips at the cleavage, arcs over each breast
       B.cup(L, { c: '#24122c', k: 'soft' });
       if (D.on) D.line(L, D.ink * 1.9, C.mag);
     } });
     const arm = sd => { FEM.arm(D, q, sd, { c: C.skin, cf: C.suit, hand: C.suit }); const hn = q['h' + sd], e = q['e' + sd]; if (D.on) for (let i = -1; i <= 1; i++) { const a = Math.atan2(hn.y - e.y, hn.x - e.x) + i * 0.35; D.line([[hn.x + Math.cos(a) * 4 * hn.k, hn.y + Math.sin(a) * 4 * hn.k], [hn.x + Math.cos(a) * 9 * hn.k, hn.y + Math.sin(a) * 9 * hn.k]], 1.4 * hn.k, C.mag); } };
     const head = () => {
-      D.neck(q, 4, C.skin);
+      FEM.neck(D, q, C.skin, 3.9);
       if (D.on) D.line([[q.neck.x - 4.6, q.neck.y + 2], [q.neck.x + 4.6, q.neck.y + 2]], 1.6, C.mag);      // choker
       if (F) {
         if (h1) D.ribbon(h1, 3.5, 1.4, C.hair); if (h2) D.ribbon(h2, 3.5, 1.4, C.hair);    // side locks fall behind the face
         D.poly(HEAD.pts(hd, r, { jaw: 0.82, chin: 1.06, cheek: 0.95 }), C.skin);
         D.smooth([[hd.x - r * 1.15, hd.y + r * 0.9], [hd.x - r * 1.12, hd.y - r * 0.6], [hd.x, hd.y - r * 1.18], [hd.x + r * 1.12, hd.y - r * 0.6], [hd.x + r * 1.15, hd.y + r * 0.9], [hd.x + r * 0.82, hd.y + r * 0.2], [hd.x + r * 0.5, hd.y - r * 0.5], [hd.x - r * 0.3, hd.y - r * 0.62], [hd.x - r * 0.82, hd.y - r * 0.1], [hd.x - r * 0.88, hd.y + r * 0.8]], C.hair, null, 2);
-        HEAD.face(D, hd, r, { glow: C.eye, tilt: 0.22, lash: 2.0, lips: '#a0105a', mouthW: 0.16, browW: 0.8, browY: 0.06, browArc: 0.04 });
+        HEAD.face(D, hd, r, { glow: C.eye, tilt: 0.22, lash: 2.3, lips: '#a0105a', mouthW: 0.16, browW: 0.8, browY: 0.06, browArc: 0.04 }); FEM.gloss(D, hd, r);
         if (D.on) D.line([[hd.x + r * 0.02, hd.y + r * 0.62], [hd.x + r * 0.2, hd.y + r * 0.54]], D.ink * 1.1, INK);    // smirk
       } else { D.poly(HEAD.pts(hd, r, { jaw: 0.9 }), C.hair); hairBack(); }
       // small bat-like head-wings at the temples
@@ -7475,8 +7619,10 @@ const FXArt = {
         for (let i = 0; i < 10; i++) { const t = (T * 3.6 + i / 10) % 1, P = at(t); ctx.strokeStyle = rgba(i % 2 ? '#ffb04a' : '#fff0c8', 0.85 * a); ctx.lineWidth = Math.max(1.5, P.w * 0.08); ctx.beginPath(); ctx.ellipse(P.x, P.y, P.w * 0.9, P.w * 0.28, ang, 0, TAU); ctx.stroke(); }
         break;
       }
-      case 'sangre': { // Ghost Broadside: spectral cannonballs riding a seafoam torrent
-        for (let i = 0; i < 7; i++) { const t = (T * 1.4 + i / 7) % 1, P = at(t), o = Math.sin(i * 2.3) * P.w * 0.9; ctx.save(); ctx.globalCompositeOperation = 'source-over'; this.ball3(ctx, P.x + nx * o, P.y + ny * o, Math.max(2, P.w * 0.35), '#2a5a5a', 0.85 * a); ctx.restore(); glow(ctx, '#5affc8', P.x + nx * o, P.y + ny * o, Math.max(3, P.w * 0.7), 0.6 * a); }
+      case 'sangre': { // Tempest Broadside: a churning sea torrent carrying iron cannonballs, split by lightning
+        for (let k = 0; k < 3; k++) { ctx.strokeStyle = rgba(k === 1 ? '#eaffff' : '#3ad0ff', (k === 1 ? 0.55 : 0.4) * a); ctx.lineWidth = Math.max(1.5, Math.max(wA, wB) * (k === 1 ? 0.06 : 0.12)); ctx.beginPath(); for (let i = 0; i <= 30; i++) { const t = i / 30, P = at(t), o = Math.sin(t * 14 - T * 0.5 + k * 2.1) * P.w * 0.75; i ? ctx.lineTo(P.x + nx * o, P.y + ny * o) : ctx.moveTo(P.x + nx * o, P.y + ny * o); } ctx.stroke(); }
+        for (let i = 0; i < 6; i++) { const t = (T * 1.3 + i / 6) % 1, P = at(t), o = Math.sin(i * 2.3) * P.w * 0.55; ctx.save(); ctx.globalCompositeOperation = 'source-over'; this.ball3(ctx, P.x + nx * o, P.y + ny * o, Math.max(2, P.w * 0.32), '#2e3236', 0.95 * a); ctx.restore(); glow(ctx, '#ff8a3a', P.x + nx * o, P.y + ny * o, Math.max(3, P.w * 0.6), 0.65 * a); }
+        if ((T | 0) % 4 < 2) { ctx.strokeStyle = rgba('#ffffff', 0.85 * a); ctx.lineWidth = Math.max(1, Math.max(wA, wB) * 0.03); ctx.beginPath(); for (let i = 0; i <= 10; i++) { const t = i / 10, P = at(t), o = (Math.random() - 0.5) * P.w * 1.4; i ? ctx.lineTo(P.x + nx * o, P.y + ny * o) : ctx.moveTo(P.x + nx * o, P.y + ny * o); } ctx.stroke(); }
         break;
       }
       case 'xolotl': { // Zenith Sunbeam: golden rays and turning sun-disc glyphs
