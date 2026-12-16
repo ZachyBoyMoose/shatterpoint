@@ -2433,7 +2433,7 @@ const R = {
     const H = this.H, me = m.f[i], op = m.f[1 - i];
     const crouch = me.vis.crouch, hop = me.vis.hop;
     return {
-      i, x, w, h: H, cx: x + w / 2, me, op, m, uid: me.base.universe, U: UNIVERSES[me.base.universe],
+      i, x, w, h: H, cx: x + w / 2, me, op, m, uid: m.arena || me.base.universe, U: UNIVERSES[m.arena || me.base.universe],
       K: H * CFG.K, horizonY: H * CFG.HORIZON + crouch * H * 0.045 - hop * H * 0.05,
       camH: CFG.CAM_H - crouch * 0.38 + hop * 0.55, camX: me.vis.lat * 0.85, zoom: 1, st: vs || this.vs[i],
     };
@@ -2756,7 +2756,7 @@ const R = {
     const H = this.H, VW = this.vw, share = v.i === 0 ? this.divSmooth : 1 - this.divSmooth;
     const loss = clamp((0.5 - share) / 0.2, 0, 1), gain = clamp((share - 0.5) / 0.2, 0, 1);
     const op = v.op;
-    if (loss > 0.02) {
+    if (false && loss > 0.02) {   // disabled: nothing of the opponent's view ever shows on yours
       const w = loss * VW * 0.2 + 6, sky = this.sky(op.base.universe), dpr = this.sdpr;
       if (this.frame % 2 === 0 || !this._sb) { this._sb = []; const n = Math.ceil(H / 26) + 1; for (let i = 0; i <= n; i++) this._sb.push([vrand(-9, 9), i * H / n]); }
       ctx.save();
@@ -2828,7 +2828,7 @@ const R = {
       ctx.fillStyle = rgba('#ffffff', a * 0.5); ctx.fillRect(v.x - 20, -20, v.w + 40, H + 40);
     }
     // reality bleed: slices of the dominant universe tear into this half near the rift
-    if (st.bleed > 0.02 && st.bleedUid) {
+    if (false && st.bleed > 0.02 && st.bleedUid) {   // disabled: both fighters share one arena
       const sky = this.sky(st.bleedUid), dpr = this.sdpr, edgeX = v.i === 0 ? v.x + v.w : v.x;
       for (let s = 0; s < 6; s++) {
         const y = (Math.sin(this.time * 13 + s * 7.3) * 0.5 + 0.5) * H, hh = vrand(6, 30), ww = vrand(30, 160) * st.bleed;
@@ -8611,7 +8611,7 @@ const Game = {
     else if (s === 'fight' && this.match) {
       const boss = this.match.f.some(f => f.base.boss);
       if (boss) AE.music(this.match.f.some(f => f.phase2) ? 'boss2' : 'boss');
-      else AE.music('battle', UNIVERSES[this.match.f[0].base.universe].key);
+      else AE.music('battle', UNIVERSES[this.match.arena || this.match.f[0].base.universe].key);
     }
   },
   /* ---- simulation driver: fixed 60 Hz steps, hit-stop & slow-motion -------- */
@@ -8632,13 +8632,19 @@ const Game = {
     m.f[0].energy = m.f[1].energy = 60;
     this.demo = m; R.resetFX();
   },
+  /** one shared arena per match: arcade fights on the opponent's home turf; other modes pick either
+   *  fighter's realm from the match seed (identical on both peers online) */
+  pickArena(m, seed) {
+    if (this.mode === 'arcade' || this.arcade) return m.f[1].base.universe;
+    return m.f[((seed >>> 0) % 2)].base.universe;
+  },
   startMatch() {
     if (this.mode === 'online') {
       Input.twoPlayer = false;
       if (this.match) this.match.dispose();
       this.sel = Net.chars.slice();
       const m = new Match({ c1: this.sel[0], c2: this.sel[1], ctrl: Net.controllers(), mode: 'online', difficulty: 'normal', seed: Net.seed });
-      this.match = m; this.cpu = null; this.drillAI = null; this.paused = false; this.overT = 0; this.netSeen = Net.matchNo; this.escT = -9;
+      m.arena = this.pickArena(m, Net.seed); this.match = m; this.cpu = null; this.drillAI = null; this.paused = false; this.overT = 0; this.netSeen = Net.matchNo; this.escT = -9;
       R.resetFX(); Input.flushDevices(); Net.sampled = Net.delay;
       this.set('fight');
       return;
@@ -8652,7 +8658,7 @@ const Game = {
     const m = new Match({ c1: this.sel[0], c2: this.sel[1], ctrl: [c1, c2], mode: this.mode, difficulty: this.diff, seed: (Math.random() * 1e9) | 0 });
     if (!two) this.cpu = new CPU(m, m.f[1], this.diff, { stage: this.arcade ? this.arcade.stage : 0 });
     m.onPhase2 = () => AE.music('boss2');
-    this.match = m; this.drillAI = null; this.paused = false; this.overT = 0;
+    m.arena = this.pickArena(m, m.seed != null ? m.seed : (Math.random() * 1e9) | 0); this.match = m; this.drillAI = null; this.paused = false; this.overT = 0;
     R.resetFX(); Input.flushDevices();
     this.set('fight');
   },
