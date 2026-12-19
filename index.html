@@ -254,6 +254,11 @@ const UNIVERSES = {
     grid: '#ff4ab8', grid2: '#a84aff', fog: '#2a0a2a', ambient: 'petals', meter: 'DESIRE',
     hud: { a: '#ff4ab8', b: '#c08aff', bg: '#0a020c', txt: '#ffeaf6' }, key: -2,
   },
+  megadome: {
+    name: 'THE MEGADOME', sky: ['#020208', '#0a0a24', '#2a0a4a', '#3ad0ff'], floor: ['#0a0a18', '#1a1a3a'],
+    grid: '#3ad0ff', grid2: '#ff3ad8', fog: '#140a2a', ambient: 'sparks', meter: 'HYPE',
+    hud: { a: '#3ad0ff', b: '#ff3ad8', bg: '#05050e', txt: '#f0fbff' }, key: 3,
+  },
   void: {
     name: 'THE NULL ATRIUM', sky: ['#000000', '#06060b', '#17172a', '#ffffff'], floor: ['#020203', '#0b0b12'],
     grid: '#ffffff', grid2: '#9aa0ff', fog: '#1a1a2e', ambient: 'shards', meter: 'Ω',
@@ -326,7 +331,7 @@ const ROSTER = [
     ending: 'Kaelen drives her starblade through the Architect\'s core. The shattered realities drift back into their orbits, and for the first time in a thousand years the Astral Expanse sees a sunrise.',
   },
   {
-    id: 'vespera', name: 'VESPERA', title: 'Archmage of the Infinite Library', era: 'THE ARCANE AGE', universe: 'arcane',
+    id: 'vespera', name: 'VESPERA', title: 'Supreme Archmage of the Infinite Library', era: 'THE ARCANE AGE', universe: 'arcane',
     colors: { main: '#d08bff', aura: '#d08bff', aura2: '#ff7ad9', dark: '#1a0624', beam: '#d08bff', beamCore: '#ffffff' },
     hp: 940, power: 1.04, defense: 1.0, speed: 1.12, chargeRate: 1.2, projSpeed: 1.15,
     dodge: { side: [22, 2, 16], duck: [22, 2, 16], hop: [26, 3, 21] },
@@ -403,8 +408,8 @@ const ROSTER = [
       jab: { name: 'PIXEL JAB', startup: 5, dmg: 24, recovery: 9 },
       hookR: { name: 'VECTOR HOOK (R)', startup: 16, dmg: 60 }, hookL: { name: 'VECTOR HOOK (L)', startup: 16, dmg: 60 },
       slam: { name: 'BIT CRUSH', startup: 22, dmg: 76 }, sweep: { name: 'Y-AXIS SWEEP', startup: 16, dmg: 56 },
-      shot: { name: 'LASER NEEDLE', startup: 8, recovery: 13, proj: { type: 'needle', dmg: 16, base: 9, per: 16, size: 0.09, col: '#00f0ff' } },
-      special: { name: 'NEEDLE STORM', startup: 13, cost: 12, proj: { type: 'needle', dmg: 15, count: 3, gap: 7, base: 9, per: 16, size: 0.09, col: '#ff3df0' } },
+      shot: { name: 'LASER NEEDLE', startup: 8, recovery: 13, proj: { type: 'vneedle', dmg: 16, base: 9, per: 16, size: 0.09, col: '#00f0ff' } },
+      special: { name: 'NEEDLE STORM', startup: 13, cost: 12, proj: { type: 'vneedle', dmg: 15, count: 3, gap: 7, base: 9, per: 16, size: 0.09, col: '#ff3df0' } },
       alt: { name: 'CURVE VECTOR ◀', startup: 14, proj: { type: 'needleCurve', dmg: 42, lanes: 'NLD', curve: -1, amp: 1.7, base: 14, per: 20, h: 1.1, size: 0.14, col: '#00f0ff' } },
       alt2: { name: 'SCANLINE SWEEP', startup: 18, proj: { type: 'scan', dmg: 50, lanes: 'NLRH', base: 14, per: 18, h: 1.35, size: 1.2, col: '#ff3df0' } },
       beam: { name: 'CYBER-LASER' },
@@ -548,26 +553,26 @@ const ROSTER = [
     ending: 'Korrag picks up the Architect\'s glowing core, sniffs it, and smashes it on a rock. The multiverse is saved by accident. Korrag carries the warm pieces home to his cave, where they will keep his tribe warm for the next forty thousand years.',
   },
   {
-    id: 'cassian', name: 'THE PALE RIDER', short: 'CASSIAN', title: 'Ashen Gunslinger', era: 'WEIRD WEST · 1876', universe: 'frontier',
-    colors: { main: '#3a3634', aura: '#ffb04a', aura2: '#d8d0c0', dark: '#120c08', beam: '#ffb04a', beamCore: '#fff6e0' },
+    id: 'reyne', name: 'DR. AUGUST REYNE', short: 'REYNE', title: 'The Relic Breaker', era: 'LOST EMPIRES · 1931 AD', universe: 'frontier',
+    colors: { main: '#6a7a3a', aura: '#ffc23a', aura2: '#3ae0d0', dark: '#120c06', beam: '#ffc23a', beamCore: '#fff6d8' },
     hp: 920, power: 0.95, defense: 0.96, speed: 1.08, chargeRate: 1.0, projSpeed: 1.15,
     dodge: { side: [19, 2, 15], duck: [20, 2, 15], hop: [24, 3, 20] },
     display: { POW: 3, SPD: 4, RNG: 5, DEF: 2 },
-    bio: 'An outlaw who was hanged in 1876 and simply refused to stay dead. An ember burns where his left eye was; his twin revolvers were forged from a fallen star. Bullets ricochet in from either side.',
+    bio: 'A field archaeologist who pried a sun-disk out of a sealed temple wall and woke something inside it. He fights like he digs: a steel mattock up close, a grappling hook that swings in from either side, bundled dynamite for the stubborn ones — and the relic burns brighter every time he swings.',
     moves: {
-      jab: { name: 'PISTOL WHIP' }, hookR: { name: 'SPUR KICK (R)' }, hookL: { name: 'IRON HOOK (L)' },
-      slam: { name: 'GALLOWS DROP' }, sweep: { name: 'DUSTER SWEEP' },
-      shot: { name: 'FANNED SHOT', startup: 7, recovery: 12, proj: { type: 'bullet', dmg: 18, base: 7, per: 14, size: 0.08, col: '#ffb04a' } },
-      special: { name: 'RICOCHET ◀', startup: 14, proj: { type: 'bullet', dmg: 40, lanes: 'NLD', curve: -1, amp: 1.8, base: 12, per: 18, h: 1.2, size: 0.12, col: '#ffd08a' } },
-      alt: { name: 'RICOCHET ▶', startup: 14, proj: { type: 'bullet', dmg: 40, lanes: 'NRD', curve: 1, amp: 1.8, base: 12, per: 18, h: 1.2, size: 0.12, col: '#ffd08a' } },
-      alt2: { name: 'ASTRAL DYNAMITE', startup: 18, proj: { type: 'dynamite', dmg: 64, lanes: 'NLRD', base: 22, per: 22, h: 0.25, h0: 2.6, size: 0.3, col: '#ff6a2a', layer: 'low' } },
-      beam: { name: 'HIGH NOON', travelMul: 0.55 },
+      jab: { name: 'PICK JAB' }, hookR: { name: 'MATTOCK SWING (R)' }, hookL: { name: 'RELIC PUNCH (L)' },
+      slam: { name: 'CAVE-IN' }, sweep: { name: 'ROPE TRIP' },
+      shot: { name: 'FLARE PISTOL', startup: 7, recovery: 12, proj: { type: 'bullet', dmg: 18, base: 7, per: 14, size: 0.08, col: '#ff7a3a' } },
+      special: { name: 'GRAPPLE HOOK ◀', startup: 14, proj: { type: 'anchor', dmg: 40, lanes: 'NLD', curve: -1, amp: 1.8, base: 12, per: 18, h: 1.2, size: 0.14, col: '#3ae0d0' } },
+      alt: { name: 'GRAPPLE HOOK ▶', startup: 14, proj: { type: 'anchor', dmg: 40, lanes: 'NRD', curve: 1, amp: 1.8, base: 12, per: 18, h: 1.2, size: 0.14, col: '#3ae0d0' } },
+      alt2: { name: 'DYNAMITE BUNDLE', startup: 18, proj: { type: 'dynamite', dmg: 64, lanes: 'NLRD', base: 22, per: 22, h: 0.25, h0: 2.6, size: 0.3, col: '#ff6a2a', layer: 'low' } },
+      beam: { name: 'WRATH OF THE SUN DISK', travelMul: 0.55 },
     },
     ai: { pref: 0.7,
       close: [['jab', 'w10', 'back40'], ['hookL', 'w26', 'back30'], ['sweep', 'w22', 'back40']],
       range: [['barrage', 'w22'], ['special', 'w22', 'alt', 'w34'], ['alt2', 'w40'], ['shot', 'w14', 'shot', 'w14', 'alt', 'w30'], ['charge60']] },
-    quotes: ['Draw. I\'ll wait. I\'ve got eternity.', 'They hanged me once. Didn\'t take.'],
-    ending: 'Cassian shoots the Architect at high noon in the middle of every reality at once. Then he rides west, into a sunset that will never quite finish setting, and every frontier in the multiverse tells a story about a pale rider with one burning eye.',
+    quotes: ['That belongs in a museum. So do you, eventually.', 'I have read the curse. Twice. Footnotes too.'],
+    ending: 'Reyne catalogues the Architect\'s vault one relic at a time, returns every stolen world to the reality it was taken from, and keeps exactly one souvenir: a small, warm stone that hums whenever someone, somewhere, is lost.',
   },
   {
     id: 'sangre', name: 'BARON SANGRE', short: 'SANGRE', title: 'Stormcaller of the Seven Seas', era: 'AGE OF PIRACY · 1715 AD', universe: 'tides',
@@ -592,7 +597,7 @@ const ROSTER = [
     ending: 'Baron Sangre plunders the Architect\'s vault of unmade worlds and loads every one of them into the hold of his flagship. He sets sail across the multiverse on a hurricane he keeps on a leash, and the stars learn to fear a crimson sail.',
   },
   {
-    id: 'xolotl', name: 'XOLOTL', title: 'Sun-Priest of the Obsidian Jaguar', era: 'MESOAMERICAN MYTH · 1450 AD', universe: 'sunstone',
+    id: 'xolotl', name: 'XOLOTL', title: 'God of Lightning and the Underworld', era: 'MESOAMERICAN MYTH · 1450 AD', universe: 'sunstone',
     colors: { main: '#2ab8a8', aura: '#ffd23a', aura2: '#3ae0c8', dark: '#0a0806', beam: '#ffe07a', beamCore: '#ffffff' },
     hp: 1230, power: 1.27, defense: 1.08, speed: 1.04, chargeRate: 1.05, projSpeed: 1.05,
     dodge: { side: [22, 2, 16], duck: [22, 2, 16], hop: [26, 3, 21] },
@@ -700,6 +705,28 @@ const ROSTER = [
       range: [['special', 'w24', 'alt', 'w34'], ['alt2', 'w34'], ['barrage', 'w24'], ['charge60'], ['zdash', 'w3', 'jab', 'w6', 'hookR']] },
     quotes: ['Oh, you came all this way just for me?', 'Don\'t worry, darling. I only bite a little.'],
     ending: 'Lilitha defeats the Architect and, out of pure curiosity, keeps it as a pet. Nocturne Castle now appears in every reality after midnight, the parties never end, and the multiverse has never been so dangerous — or so much fun.',
+  },
+  {
+    id: 'thunderslam', name: 'MAXX THUNDERSLAM', short: 'THUNDERSLAM', title: 'The Undisputed Main Event', era: 'PRIME-TIME WRESTLING · 1987', universe: 'megadome',
+    colors: { main: '#19d6c8', aura: '#ff3ad8', aura2: '#19d6c8', dark: '#120618', beam: '#ff3ad8', beamCore: '#ffffff' },
+    hp: 1340, power: 1.17, defense: 1.06, speed: 0.9, chargeRate: 0.95, projSpeed: 0.95, fgScale: 1.14,
+    dodge: { side: [24, 2, 17], duck: [23, 2, 17], hop: [27, 3, 22] },
+    display: { POW: 5, SPD: 2, RNG: 2, DEF: 4 },
+    bio: 'Seven-foot, four hundred pounds of prime-time muscle and the reigning champion of a league that broadcasts across every reality. Thunderslam doesn\'t fight. He PERFORMS. Steel chairs fly low and high, the title belt spins in from the side, and the crowd\'s roar charges him up.',
+    moves: {
+      jab: { name: 'KNIFE-EDGE CHOP', startup: 8, dmg: 34 }, hookR: { name: 'THUNDER LARIAT (R)', startup: 20, dmg: 92, recovery: 22 }, hookL: { name: 'FOREARM SMASH (L)', startup: 18, dmg: 84 },
+      slam: { name: 'ATOMIC BODY SLAM', startup: 26, dmg: 110 }, sweep: { name: 'CHOP BLOCK', startup: 19, dmg: 72 },
+      shot: { name: 'BICEP FLEX BLAST', recovery: 17, proj: { type: 'rock', dmg: 30, col: '#3ad0ff', size: 0.2, base: 11, per: 22 } },
+      special: { name: 'STEEL CHAIR (LOW)', startup: 18, proj: { type: 'chair', dmg: 66, lanes: 'NLRD', base: 16, per: 26, h: 0.45, bounce: 0.15, size: 0.6, col: '#c8d0dc', layer: 'low' } },
+      alt: { name: 'TURNBUCKLE QUAKE', startup: 20, proj: { type: 'shock', dmg: 60, lanes: 'NLRD', base: 16, per: 20, h: 0.05, size: 1.1, col: '#ff3ad8', layer: 'low' } },
+      alt2: { name: 'TITLE BELT TOSS ▶', startup: 17, proj: { type: 'belt', dmg: 56, lanes: 'NRH', curve: 1, amp: 1.5, base: 18, per: 22, h: 1.3, size: 0.45, col: '#ffd040' } },
+      beam: { name: 'MAIN EVENT FINISHER' },
+    },
+    ai: { pref: 0.1,
+      close: [['hookR', 'w30'], ['hookL', 'w30'], ['jab', 'w12', 'slam', 'w40'], ['feint-hookR', 'w4', 'hookL', 'w28'], ['sweep', 'w34']],
+      range: [['special', 'w36'], ['fwd40'], ['zdash', 'w4', 'hookR'], ['alt', 'w40'], ['alt2', 'w36']] },
+    quotes: ['The ratings are IN, and you are CANCELLED!', 'Say your prayers, eat your protein, and STAY DOWN!'],
+    ending: 'Thunderslam pins the Architect for the three-count in front of every reality at once. He keeps the multiverse title, defends it every Saturday night for eternity, and never once loses the crowd.',
   },
   {
     id: 'architect', name: 'THE ARCHITECT', short: 'ARCHITECT', title: 'Shapeshifting Final Boss', era: 'BEYOND TIME', universe: 'void', boss: true,
@@ -912,7 +939,7 @@ const AE = (() => {
     sigrun: { f0: 370, wave: 'sawtooth', vowel: 'a' }, malakar: { f0: 68, wave: 'sawtooth', vowel: 'o', grit: true, choir: true },
     morvath: { f0: 96, wave: 'sawtooth', vowel: 'u', choir: true }, aldric: { f0: 122, wave: 'sawtooth', vowel: 'o' },
     kage: { f0: 235, wave: 'sawtooth', vowel: 'e' }, korrag: { f0: 98, wave: 'sawtooth', vowel: 'a', grit: true },
-    cassian: { f0: 108, wave: 'sawtooth', vowel: 'o', grit: true }, sangre: { f0: 118, wave: 'sawtooth', vowel: 'a', choir: true },
+    reyne: { f0: 112, wave: 'sawtooth', vowel: 'o', grit: true }, thunderslam: { f0: 82, wave: 'sawtooth', vowel: 'a', grit: true }, sangre: { f0: 118, wave: 'sawtooth', vowel: 'a', choir: true },
     xolotl: { f0: 112, wave: 'sawtooth', vowel: 'a' }, gravmaw: { f0: 48, wave: 'square', vowel: 'u', choir: true, grit: true },
     xeno: { f0: 300, wave: 'square', vowel: 'e', grit: true }, elektra: { f0: 330, wave: 'sawtooth', vowel: 'a' },
     lilitha: { f0: 350, wave: 'sawtooth', vowel: 'e', choir: true },
@@ -1494,7 +1521,7 @@ class Fighter {
     if (mv.kind === 'beam') {
       this.beamStartup = this.m.dist < CFG.CLOSE ? mv.closeStartup : mv.startup;
       this.m.emit({ t: 'beamStart', who: this.idx });
-      this.m.emit({ t: 'callout', who: 1 - this.idx, text: 'INCOMING BEAM!', col: this.form.colors.beam, sub: '◀ DODGE  /  DODGE ▶  ·  or BEAM to clash', small: true });
+      this.m.emit({ t: 'callout', who: 1 - this.idx, text: 'INCOMING BEAM!', col: this.form.colors.beam, sub: 'or BEAM to clash', small: true });
     } else if (mv.heavy && mv.startup >= 15) this.m.sfx(this.form.id === 'bastion' ? 'piston' : 'windup', this.idx);
     this.m.emit({ t: 'attackStart', who: this.idx, key });
     return true;
@@ -3484,6 +3511,30 @@ const Sky = {
         for (let i = 0; i < 18; i++) { const x = rnd() * W, y = rnd() * hy * 0.7; g.strokeStyle = rgba('#0e1a12', 0.9); g.lineWidth = 2; g.beginPath(); g.moveTo(x, 0); g.lineTo(x + rnd.range(-6, 6), y); g.stroke(); g.fillStyle = rgba('#7aff4a', 0.6); g.beginPath(); g.arc(x, y + 3, 2.2, 0, TAU); g.fill(); }
         break;
       }
+      case 'megadome': {
+        // a vast dark dome: rings of crowd flashbulbs, a jumbotron, and sweeping spotlights
+        g.fillStyle = '#04040e'; g.fillRect(0, 0, W, hy);
+        for (let t = 0; t < 6; t++) {
+          const y0 = hy - H * (0.04 + t * 0.06), y1 = y0 + H * 0.055;
+          g.fillStyle = mixHex('#0a0a1e', '#1a1030', t / 6); g.fillRect(0, y0, W, y1 - y0 + 1);
+          for (let i = 0; i < 220; i++) { g.fillStyle = rgba(rnd.pick(['#ffffff', '#ffffff', '#3ad0ff', '#ff3ad8', '#ffe14a']), rnd.range(0.2, 0.9)); g.fillRect(rnd() * W, y0 + rnd() * (y1 - y0), rnd.range(1, 2.5), rnd.range(1, 2.5)); }
+          g.fillStyle = rgba('#3ad0ff', 0.25); g.fillRect(0, y1 - 1.5, W, 1.5);
+        }
+        // jumbotron
+        const jw = H * 0.34, jh = H * 0.13, jx = W / 2 - jw / 2, jy = hy - H * 0.58;
+        g.fillStyle = '#05050a'; g.fillRect(jx - 6, jy - 6, jw + 12, jh + 12);
+        const jg = g.createLinearGradient(jx, jy, jx + jw, jy + jh); jg.addColorStop(0, '#1a0a3a'); jg.addColorStop(0.5, '#3a1a6a'); jg.addColorStop(1, '#0a2a4a'); g.fillStyle = jg; g.fillRect(jx, jy, jw, jh);
+        g.fillStyle = '#ffe14a'; g.font = `900 ${Math.round(jh * 0.36)}px ${FONT}`; g.textAlign = 'center'; g.fillText('MAIN EVENT', W / 2, jy + jh * 0.58);
+        g.fillStyle = 'rgba(58,208,255,0.6)'; g.fillRect(jx, jy + jh * 0.75, jw, 2);
+        g.strokeStyle = '#2a2a3a'; g.lineWidth = 3; g.beginPath(); g.moveTo(W / 2, 0); g.lineTo(W / 2, jy - 6); g.stroke();
+        // spotlight cones from the rafters
+        for (const [x, ang, c] of [[0.12, 0.4, '#3ad0ff'], [0.35, 0.15, '#ff3ad8'], [0.65, -0.15, '#ffe14a'], [0.88, -0.4, '#3ad0ff']]) {
+          const sx = W * x, sy = 0, ex = sx + Math.sin(ang) * hy * 1.2, ey = hy, wv = H * 0.06;
+          const sg2 = g.createLinearGradient(sx, sy, ex, ey); sg2.addColorStop(0, rgba(c, 0.35)); sg2.addColorStop(1, rgba(c, 0));
+          g.fillStyle = sg2; g.beginPath(); g.moveTo(sx - 4, sy); g.lineTo(sx + 4, sy); g.lineTo(ex + wv, ey); g.lineTo(ex - wv, ey); g.closePath(); g.fill();
+        }
+        break;
+      }
       case 'colosseum': {
         stars(140, ['#ffffff']);
         // tiered stands curving round the arena, alive with crowd lights
@@ -3762,6 +3813,14 @@ const World = {
       for (let j = 0; j < 8; j++) { g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillRect(0, j * S / 8, S, 6); }
       for (let i = 0; i < 30; i++) { g.fillStyle = rgba('#7aff4a', r.range(0.15, 0.5)); g.beginPath(); g.ellipse(r() * S, r() * S, r.range(3, 12), r.range(2, 6), 0, 0, TAU); g.fill(); }
     },
+    megadome(g, S, r) {
+      // ring canvas: pale blue apron, a star at centre, scuffs and sweat stains
+      g.fillStyle = '#c8d4e8'; g.fillRect(0, 0, S, S);
+      for (let i = 0; i < 1400; i++) { g.fillStyle = rgba(r.pick(['#b8c4d8', '#d8e2f2', '#a8b4cc']), 0.5); g.fillRect(r() * S, r() * S, 2, 2); }
+      for (let i = 0; i < 10; i++) { g.fillStyle = 'rgba(60,70,110,0.12)'; g.beginPath(); g.ellipse(r() * S, r() * S, r.range(8, 22), r.range(5, 12), r() * 3, 0, TAU); g.fill(); }
+      g.fillStyle = 'rgba(255,58,216,0.55)'; g.beginPath(); for (let i = 0; i <= 10; i++) { const a2 = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? S * 0.12 : S * 0.28; i ? g.lineTo(S / 2 + Math.cos(a2) * rr, S / 2 + Math.sin(a2) * rr) : g.moveTo(S / 2 + Math.cos(a2) * rr, S / 2 + Math.sin(a2) * rr); } g.fill();
+      g.strokeStyle = 'rgba(58,208,255,0.6)'; g.lineWidth = 3; g.strokeRect(4, 4, S - 8, S - 8);
+    },
     colosseum(g, S, r) {
       g.fillStyle = '#b8945a'; g.fillRect(0, 0, S, S);
       for (let i = 0; i < 1800; i++) { g.fillStyle = rgba(r.pick(['#c8a46a', '#a8844a', '#d8b47a', '#8a6a3a']), 0.55); g.fillRect(r() * S, r() * S, 2, 2); }
@@ -3896,6 +3955,11 @@ const World = {
     hive: [
       { id: 'ribpillar', hU: 4, w: 160, h: 400, paint(g, w, h) { g.fillStyle = World.cyl(g, 60, 100, '#1a221e', 0.4, -0.6); g.fillRect(64, 0, 32, h); for (let y = 20; y < h; y += 36) { g.strokeStyle = World.cyl(g, 10, 150, '#2a3830', 0.4, -0.6); g.lineWidth = 8; g.beginPath(); g.moveTo(80, y); g.quadraticCurveTo(10, y + 10, 30, y + 30); g.moveTo(80, y); g.quadraticCurveTo(150, y + 10, 130, y + 30); g.stroke(); } } },
       { id: 'pod', hU: 1.3, w: 110, h: 130, glow: [0.5, 0.35, '#7aff4a', 0.7], paint(g, w, h) { const G = g.createRadialGradient(44, 40, 6, 55, 60, 60); G.addColorStop(0, '#5a7a4a'); G.addColorStop(0.7, '#1e2a1a'); G.addColorStop(1, '#0a100a'); g.fillStyle = G; g.beginPath(); g.moveTo(15, h); g.quadraticCurveTo(0, 30, 55, 14); g.quadraticCurveTo(110, 30, 95, h); g.fill(); g.strokeStyle = '#7aff4a'; g.lineWidth = 2; g.beginPath(); g.moveTo(40, 22); g.lineTo(55, 34); g.lineTo(70, 22); g.stroke(); } },
+    ],
+    megadome: [
+      { id: 'ringpost', hU: 2.4, w: 120, h: 240, glow: [0.5, 0.06, '#3ad0ff', 0.7], paint(g, w, h) { g.fillStyle = World.cyl(g, 50, 70, '#c8ccd8'); g.fillRect(52, 10, 16, h - 10); for (let i = 0; i < 3; i++) { const y = 50 + i * 50; g.fillStyle = ['#ff3ad8', '#ffffff', '#3ad0ff'][i]; g.fillRect(0, y, w, 7); g.fillStyle = '#2a2a3a'; g.fillRect(46, y - 6, 28, 18); } } },
+      { id: 'speakers', hU: 2.0, w: 130, h: 200, paint(g, w, h) { g.fillStyle = World.cyl(g, 10, 120, '#1a1a24'); g.fillRect(10, 10, 110, h - 10); for (let j = 0; j < 3; j++) { g.fillStyle = '#05050a'; g.beginPath(); g.arc(65, 45 + j * 55, 22, 0, TAU); g.fill(); g.fillStyle = '#3a3a4a'; g.beginPath(); g.arc(65, 45 + j * 55, 9, 0, TAU); g.fill(); } } },
+      { id: 'entrance', hU: 3.4, w: 220, h: 340, glow: [0.5, 0.15, '#ff3ad8', 0.8], paint(g, w, h) { g.fillStyle = World.cyl(g, 10, 200, '#14142a'); g.fillRect(10, 40, 30, h - 40); g.fillRect(w - 40, 40, 30, h - 40); g.fillRect(10, 20, w - 20, 50); g.fillStyle = '#ff3ad8'; g.fillRect(16, 28, w - 32, 6); g.fillStyle = '#3ad0ff'; g.fillRect(16, 56, w - 32, 6); g.fillStyle = '#ffe14a'; for (let i = 0; i < 8; i++) g.fillRect(22 + i * 24, 40, 10, 10); } },
     ],
     colosseum: [
       { id: 'statue', hU: 3.8, w: 140, h: 380, glow: [0.5, 0.04, '#ffb347', 0.9], paint(g, w, h) { g.fillStyle = World.cyl(g, 20, 120, '#8a7a6a'); g.fillRect(24, h - 90, 92, 90); g.fillStyle = World.cyl(g, 40, 100, '#e8b84a'); g.beginPath(); g.moveTo(52, h - 90); g.lineTo(46, 140); g.lineTo(60, 80); g.lineTo(80, 80); g.lineTo(94, 140); g.lineTo(88, h - 90); g.fill(); g.beginPath(); g.arc(70, 62, 18, 0, TAU); g.fill(); g.fillRect(90, 20, 8, 110); g.fillStyle = '#ffb347'; g.beginPath(); g.moveTo(86, 22); g.quadraticCurveTo(94, -14, 102, 22); g.fill(); } },
@@ -4259,6 +4323,7 @@ const D = {
   legs(q, o) {
     const hw = o.hipW || 10;
     for (const sd of ['L', 'R']) {
+      if (o.only && o.only !== sd) continue;
       const sg = sd === 'L' ? -1 : 1, k = q['k' + sd], ft = q['f' + sd], hp = { x: q.hip.x + sg * hw, y: q.hip.y };
       this.limb(hp, k, o.thigh || 12, (o.knee || 9) * k.k, o.c, o.bul != null ? o.bul : 0.12);
       const bt = o.bootTop != null ? o.bootTop : 0.5;
@@ -4772,19 +4837,35 @@ const CharArt = {
     this.updateCloth(f, Math.min(2, k));
     this.updateJiggle(f, Math.min(2, k));
   },
-  /** soft-body springs driven by the torso's motion (bob, lean, hits): J.y/J.x bust, J.b hips */
+  /** Bust (and hip) secondary motion — damped springs driven by how the chest ACCELERATES, so every step,
+   *  lunge, hit and hip sway makes the soft tissue lag, overshoot and settle (same model as AFTER HOURS).
+   *  J.y bounce · J.x sway · J.r left/right phase offset · J.s stretch · J.b rear. Per-woman feel: art.soft, art.bust. */
   updateJiggle(f, k) {
     const art = ART[f.form.id]; if (!art || !art.soft || k <= 0) return;
-    const p = f.pose, c = p.chest;
-    const J = f.jig || (f.jig = { y: 0, vy: 0, x: 0, vx: 0, b: 0, vb: 0, py: c.y, px: c.x, pl: p.lean || 0 });
-    const dy = c.y - J.py, dx = c.x - J.px, dl = (p.lean || 0) - J.pl; J.py = c.y; J.px = c.x; J.pl = p.lean || 0;
-    const st = art.soft;
-    J.vy += (-st.k * J.y - st.d * J.vy) * k - dy * st.g; J.y += J.vy * k;
-    J.vx += (-st.k * 0.9 * J.x - st.d * J.vx) * k - dx * st.g * 0.6 - dl * 14; J.x += J.vx * k;
-    J.vb += (-st.k * 0.8 * J.b - st.d * J.vb) * k - dy * st.g * 0.7; J.b += J.vb * k;
-    if (f.state === 'hitstun' && f.t <= 1) { J.vy -= 2.6; J.vb += 1.6; }
-    if (f.state === 'dodge' && f.t <= 1) { J.vy += f.dodgeDir === 'H' ? -3 : 1.5; J.vx += f.dodgeDir === 'L' ? 2 : f.dodgeDir === 'R' ? -2 : 0; }
-    J.y = clamp(J.y, -5.5, 5.5); J.x = clamp(J.x, -4, 4); J.b = clamp(J.b, -4, 4);
+    const st = art.soft, p = f.pose, c = p.chest, sz = art.bust || 1.4;
+    const J = f.jig || (f.jig = { y: 0, vy: 0, x: 0, vx: 0, b: 0, vb: 0, r: 0, vr: 0, s: 0, py: c.y, px: c.x, pl: p.lean || 0, ph: p.hip.y, cvx: 0, cvy: 0, hvy: 0, psh: null });
+    if (J.r == null) Object.assign(J, { r: 0, vr: 0, s: 0, ph: p.hip.y, cvx: 0, cvy: 0, hvy: 0, psh: null });
+    const dt = k / 60;
+    const vx = (c.x - J.px) / dt, vy = (c.y - J.py) / dt, hv = (p.hip.y - J.ph) / dt, lv = ((p.lean || 0) - J.pl) / dt;
+    const ax = clamp((vx - J.cvx) / dt, -6000, 6000), ay = clamp((vy - J.cvy) / dt, -6000, 6000), ah = clamp((hv - J.hvy) / dt, -6000, 6000);
+    J.px = c.x; J.py = c.y; J.pl = p.lean || 0; J.ph = p.hip.y; J.cvx = vx; J.cvy = vy; J.hvy = hv;
+    const sh = p.sL.y - p.sR.y, shv = J.psh == null ? 0 : (sh - J.psh) / dt; J.psh = sh;
+    const heavy = Math.sqrt(sz / 1.2), w = Math.sqrt(st.k) * 34 / heavy, K = w * w, zeta = 0.1 + st.d * 0.42, C = 2 * zeta * w;
+    const G = 0.8 * (st.g / 0.32) * (0.7 + 0.5 * sz);
+    const n = dt > 0.02 ? 2 : 1, h = dt / n;
+    for (let i = 0; i < n; i++) {
+      J.vy += (-K * J.y - C * J.vy - ay * G) * h; J.y += J.vy * h;
+      J.vx += (-K * 0.8 * J.x - C * J.vx - ax * G * 0.8 - lv * w * 1.6) * h; J.x += J.vx * h;
+      J.vr += (-K * 0.9 * J.r - C * 0.9 * J.vr - shv * w * 0.14 * heavy - ax * G * 0.45 - lv * w * 0.9) * h; J.r += J.vr * h;
+      J.vb += (-K * 0.7 * J.b - C * J.vb - ah * G * 0.7) * h; J.b += J.vb * h;
+    }
+    // impacts kick the springs
+    if (f.state === 'hitstun' && f.t <= 1) { J.vy -= 160; J.vb += 90; J.vr += 60; }
+    if (f.state === 'dodge' && f.t <= 1) { J.vy += f.dodgeDir === 'H' ? -180 : 90; J.vx += f.dodgeDir === 'L' ? 120 : f.dodgeDir === 'R' ? -120 : 0; }
+    const wall = (key, vkey, L) => { if (J[key] > L) { J[key] = L; if (J[vkey] > 0) J[vkey] *= -0.35; } else if (J[key] < -L) { J[key] = -L; if (J[vkey] < 0) J[vkey] *= -0.35; } };
+    J.s = clamp(J.vy * 0.0022, -0.1, 0.1);
+    const g2 = 0.7 + 0.5 * sz;
+    wall('y', 'vy', 6.5 * g2); wall('x', 'vx', 4.5 * g2); wall('r', 'vr', 2.8 * g2); wall('b', 'vb', 3.5);
   },
   /** verlet cloth chains (hair, scarves, plumes, tails) simulated in pose space */
   updateCloth(f, k) {
@@ -5105,7 +5186,7 @@ const lerpPt = (a, b, t) => ({ x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), k: le
  *  KAELEN — Starblade Templar of the Galactic Era
  * ------------------------------------------------------------------------- */
 ART.kaelen = {
-  sw: 25, hold: { hR: [4, -120, 0.15, 1], eR: [9, -132, 0.05, 1] },
+  sw: 20, hold: { hR: [4, -120, 0.15, 1], eR: [9, -132, 0.05, 1] }, soft: { k: 0.28, d: 0.3, g: 0.32 }, bust: 1.5,
   C: { robe: '#eef0f8', gold: '#e8b84a', navy: '#1b2150', skin: '#e9b896', hair: '#2b1838', cyan: '#5ff3ff', boot: '#dfe3ee' },
   chains: [{ id: 'pony', j: 'head', n: 9, len: 8, grav: 0.5, wind: -0.35, at: p => ({ x: p.head.x + 2, y: p.head.y - 19 }) }],
   blade(D, q) {
@@ -5123,63 +5204,77 @@ ART.kaelen = {
       D.glow(tip.x, tip.y, 9 * h.k, '#ffffff', 0.6);
     }
   },
+  /** the duelist: weight on the back leg, hip popped, blade cocked back over her shoulder, free hand reaching forward */
+  stance(p, T, f, mix, w) {
+    const s = Math.sin(T * 0.028);
+    p.htilt = (3.6 + s * 0.9) * w; p.hip.x += (3.4 + s * 1.4) * w; p.chest.x += 0.8 * w; p.head.x -= 1 * w; p.head.y += 0.5 * w;
+    p.sL.y -= 1 * w; p.sR.y += 0.5 * w;
+    mix('kR', 13, -48, 0, w); mix('fR', 16, 0, 0, w); mix('kL', -6, -45, 0.4, w); mix('fL', -13, -1, 0.35, w);
+    mix('hR', 14, -168, -0.25, w); mix('eR', 30, -152, -0.1, w);
+    mix('hL', -24, -134, 0.55, w); mix('eL', -30, -126, 0.25, w);
+  },
+  winPose(p, T, f, mix) {
+    p.htilt = 4; p.hip.x += 4;
+    mix('kR', 13, -48, 0, 1); mix('fR', 16, 0, 0, 1); mix('kL', -6, -45, 0.4, 1); mix('fL', -13, -1, 0.35, 1);
+    mix('hR', 16, -250, 0, 1); mix('eR', 26, -208, 0, 1); mix('hL', -19, -100, 0.05, 1); mix('eL', -29, -116, -0.05, 1); p.head.y -= 2;
+  },
   paint(D, q, f) {
-    const C = this.C, T = D.T, F = D.front, hd = q.head, r = 12.5 * hd.k;
-    const pony = D.chain('pony');
-    if (F) { D.cape(q, { c: '#0b0628', lining: C.navy, len: 78, w0: 22, w1: 44 }); if (pony) D.ribbon(pony, 5, 1.5, C.hair); }
-    // legs: armoured greaves under the robe
-    D.legs(q, { c: '#2a2f5a', boot: C.boot, bootTop: 0.62, thigh: 11, knee: 8.5, ankle: 6.5, foot: 8 });
-    // robe skirt: white side panels + navy tabard flap that follow the knees
-    const h = q.hip, kL = q.kL, kR = q.kR;
-    D.smooth([[h.x - 14, h.y - 8], [h.x + 14, h.y - 8], [kR.x + 14, kR.y + 4], [kR.x + 4, kR.y + 12], [h.x, h.y + 20], [kL.x - 4, kL.y + 12], [kL.x - 14, kL.y + 4]], C.robe, null, 2);
-    const cx = (kL.x + kR.x) / 2;
-    D.poly([[h.x - 8, h.y - 6], [h.x + 8, h.y - 6], [cx + 9, (kL.y + kR.y) / 2 + 14], [cx, (kL.y + kR.y) / 2 + 20], [cx - 9, (kL.y + kR.y) / 2 + 14]], C.navy);
-    if (D.on) { D.line([[h.x - 7, h.y - 4], [cx - 8, (kL.y + kR.y) / 2 + 12]], D.ink * 1.4, C.gold); D.line([[h.x + 7, h.y - 4], [cx + 8, (kL.y + kR.y) / 2 + 12]], D.ink * 1.4, C.gold); }
-    // torso: white robe, gold breastplate, sash
-    D.torso(q, { chestW: 19, waistW: 13, hipW: 15, pad: 5 }, C.robe);
-    const c = q.chest;
-    D.smooth([[q.sL.x + 5, q.sL.y - 2], [q.sR.x - 5, q.sR.y - 2], [c.x + 17, c.y - 2], [c.x + 12, c.y + 12], [c.x, c.y + 17], [c.x - 12, c.y + 12], [c.x - 17, c.y - 2]], { c: C.gold, k: 'metal' }, null, 2);
-    if (D.on) {
-      if (F) { D.glow(c.x, c.y - 2, 9, C.cyan, 0.9); D.ball(c.x, c.y - 2, 3.2, { c: C.cyan, k: 'gem' }, { lw: 0.6 }); D.inkLine([[c.x, c.y - 14], [c.x, c.y + 13]], 0.7); }
-      else { D.inkLine([[c.x, c.y - 16], [c.x, h.y - 8]], 0.8); }
-    }
-    D.poly([[h.x - 15, h.y - 14], [h.x + 15, h.y - 14], [h.x + 15, h.y - 6], [h.x - 15, h.y - 6]], C.navy);
-    if (D.on) D.dot(h.x, h.y - 10, 3, C.gold);
+    const C = this.C, T = D.T, F = D.front, hd = q.head, r = 12 * hd.k, h = q.hip, c = q.chest, GD = { c: C.gold, k: 'metal' }, NV = { c: C.navy, k: 'gloss' };
+    const pony = D.chain('pony'), lat = -((f.vis && f.vis.lat) || 0) * 10;
+    // split starry cape: two narrow tails from the shoulders that leave her back bare
+    const capeTail = (sg, front) => {
+      const s = q[sg < 0 ? 'sL' : 'sR'], pts = [[s.x - sg * 3, s.y - 3], [s.x + sg * 7, s.y], [s.x + sg * 12 + lat * 0.5, h.y + 20 + wave(T, 3, 0.08, sg)], [s.x + sg * 4 + lat * 0.7, h.y + 34 + wave(T, 3, 0.1, sg + 2)], [s.x - sg * 4 + lat * 0.6, h.y + 18], [s.x - sg * 6, s.y + 14]];
+      D.smooth(pts, front ? { c: '#0b0628', k: 'soft' } : { c: '#160c3a', k: 'soft' }, null, 2);
+      if (D.on) { D.line([[s.x + sg * 12 + lat * 0.5, h.y + 20], [s.x + sg * 4 + lat * 0.7, h.y + 34], [s.x - sg * 4 + lat * 0.6, h.y + 18]], D.ink * 1.6, C.gold, 0.85); for (let i = 0; i < 4; i++) D.dot(s.x + sg * (4 + i * 1.5) + lat * 0.4, s.y + 22 + i * 14, 1.1, '#ffffff', 0.8); }
+    };
+    if (F) { capeTail(-1, true); capeTail(1, true); if (pony) D.ribbon(pony, 5, 1.5, C.hair); }
+    // long legs in white, gold-trimmed thigh-high armoured boots
+    FEM.legs(D, q, { c: C.skin, boot: { c: C.boot, k: 'metal' }, bootTop: 0.78 });
+    for (const sd of ['L', 'R']) { const k = q['k' + sd]; D.ell(k.x, k.y - 1, 6.6 * k.k, 6 * k.k, 0, GD); if (D.on) { const sg = sd === 'L' ? -1 : 1, hp = { x: h.x + sg * 11, y: h.y }, bt = lerpPt(hp, k, 0.78); D.line([[bt.x - 7, bt.y], [bt.x + 7, bt.y]], D.ink * 2, C.gold); D.dot(bt.x, bt.y, 1.6, C.cyan, 1); } }
+    FEM.sideBust(D, q, f, { skin: C.skin, size: 1.5, w: 18.4, cup: GD });
+    FEM.body(D, q, C.skin, { chestW: 13.3, bustW: 18.8, waistW: 9.1, hipW: 19.6 });
+    FEM.midriff(D, q, C.skin);
+    FEM.rear(D, q, f, { skin: C.skin, fabric: NV, trim: C.gold, size: 1.05, cut: 0.28 });
+    // high-cut navy briefs, gold belt with a cyan gem, a long tabard flap in front
+    FEM.pelvis(D, q, () => {
+      if (F) D.poly([[h.x - 18.5, h.y - 9.5], [h.x + 18.5, h.y - 9.5], [h.x + 5, h.y + 8], [h.x, h.y + 11], [h.x - 5, h.y + 8]], NV);
+      D.poly([[h.x - 19, h.y - 12], [h.x + 19, h.y - 12], [h.x + 19, h.y - 8], [h.x - 19, h.y - 8]], GD, { lw: 0.7 });
+      if (D.on) D.dot(h.x, h.y - 10, 2.2, C.cyan, 1);
+      if (F) { const fx = h.x + wave(T, 2.2, 0.08); D.poly([[h.x - 6, h.y - 8], [h.x + 6, h.y - 8], [fx + 7, h.y + 40], [fx, h.y + 46], [fx - 7, h.y + 40]], NV); if (D.on) { D.line([[h.x - 6, h.y - 8], [fx - 7, h.y + 40], [fx, h.y + 46], [fx + 7, h.y + 40], [h.x + 6, h.y - 8]], D.ink * 1.6, C.gold, 0.9); D.dot(fx, h.y + 14, 1.6, '#ffffff', 0.8); } }
+    });
+    // gold breastplate-top: two sculpted cups joined by a star gem, a slim gorget
+    FEM.bust(D, q, f, { skin: C.skin, size: 1.5, cover(D, sg, B) {
+      const L = B.neck(0.36, -0.3, -0.24);
+      B.cup(L, GD);
+      if (D.on) { D.line(L, D.ink * 1.5, tone(C.gold, -0.4)); D.neon(L.slice(1, 8), 0.5, C.cyan, 0.45); }
+    } });
+    if (F && D.on) { const J = f.jig || { x: 0, y: 0 }, k = c.k || 1; D.glow(c.x + J.x * 0.4, c.y + 9 * k + J.y * 0.55, 6, C.cyan, 0.8); D.ball(c.x + J.x * 0.4, c.y + 9 * k + J.y * 0.55, 2.2, { c: C.cyan, k: 'gem' }, { lw: 0.5 }); for (const sg of [-1, 1]) D.line([[c.x + sg * 10 * k + J.x * 0.4, c.y - 1 + J.y * 0.5], [q[sg < 0 ? 'sL' : 'sR'].x - sg * 3, q.sL.y - 2]], D.ink * 1.8, C.gold); }
+    if (!F && D.on) D.line([[q.sL.x + 6, c.y + 4], [q.sR.x - 6, c.y + 4]], D.ink * 2.4, C.gold);
     const head = () => {
-      D.neck(q, 5, C.skin);
+      FEM.neck(D, q, C.skin, 4.0);
+      if (D.on) D.curve([[q.neck.x - 5, q.neck.y + 3], [q.neck.x, q.neck.y + 5], [q.neck.x + 5, q.neck.y + 3]], 2, C.gold, 0.9);   // gorget
       if (F) {
-        D.poly(HEAD.pts(hd, r, { jaw: 0.92, chin: 1.02 }), C.skin);
-        // hair: crown with swept bangs and two locks framing the face
-        D.smooth([[hd.x - r * 1.1, hd.y + r * 0.6], [hd.x - r * 1.12, hd.y - r * 0.4], [hd.x - r * 0.6, hd.y - r * 1.1], [hd.x + r * 0.3, hd.y - r * 1.22], [hd.x + r * 1.08, hd.y - r * 0.6], [hd.x + r * 1.12, hd.y + r * 0.5],
-          [hd.x + r * 0.86, hd.y + r * 0.62], [hd.x + r * 0.82, hd.y - r * 0.2], [hd.x + r * 0.2, hd.y - r * 0.55], [hd.x - r * 0.3, hd.y - r * 0.3], [hd.x - r * 0.84, hd.y - r * 0.1], [hd.x - r * 0.9, hd.y + r * 0.66]], C.hair, null, 2);
-        HEAD.face(D, hd, r, { iris: '#1aa8c8', tilt: 0.12, lips: '#c8566a', mouthW: 0.18, browY: -0.02 });
-        if (D.on) { D.glow(hd.x - r * 0.37, hd.y, r * 0.35, C.cyan, 0.35); D.glow(hd.x + r * 0.37, hd.y, r * 0.35, C.cyan, 0.35); }
-      } else {
-        D.smooth([[hd.x - r * 1.05, hd.y + r * 0.7], [hd.x - r * 1.1, hd.y - r * 0.5], [hd.x, hd.y - r * 1.15], [hd.x + r * 1.1, hd.y - r * 0.5], [hd.x + r * 1.05, hd.y + r * 0.7], [hd.x, hd.y + r * 0.95]], C.hair, null, 2);
-      }
-      // circlet + topknot
+        D.poly(HEAD.pts(hd, r, { jaw: 0.86, chin: 1.03, cheek: 0.95 }), C.skin);
+        D.smooth([[hd.x - r * 1.1, hd.y + r * 0.9], [hd.x - r * 1.12, hd.y - r * 0.4], [hd.x - r * 0.6, hd.y - r * 1.1], [hd.x + r * 0.3, hd.y - r * 1.22], [hd.x + r * 1.08, hd.y - r * 0.6], [hd.x + r * 1.12, hd.y + r * 0.8],
+          [hd.x + r * 0.86, hd.y + r * 0.9], [hd.x + r * 0.82, hd.y - r * 0.2], [hd.x + r * 0.2, hd.y - r * 0.55], [hd.x - r * 0.3, hd.y - r * 0.3], [hd.x - r * 0.84, hd.y - r * 0.1], [hd.x - r * 0.9, hd.y + r * 0.95]], C.hair, null, 2);
+        HEAD.face(D, hd, r, { iris: '#1aa8c8', tilt: 0.14, lash: 2.1, lips: '#d04a62', mouthW: 0.17, browY: -0.02, browW: 0.75 }); FEM.gloss(D, hd, r);
+        if (D.on) { D.glow(hd.x - r * 0.37, hd.y, r * 0.32, C.cyan, 0.3); D.glow(hd.x + r * 0.37, hd.y, r * 0.32, C.cyan, 0.3); }
+      } else D.smooth([[hd.x - r * 1.05, hd.y + r * 0.9], [hd.x - r * 1.1, hd.y - r * 0.5], [hd.x, hd.y - r * 1.15], [hd.x + r * 1.1, hd.y - r * 0.5], [hd.x + r * 1.05, hd.y + r * 0.9], [hd.x, hd.y + r * 1.1]], C.hair, null, 2);
       if (D.on) D.line([[hd.x - r * 1.02, hd.y - r * 0.42], [hd.x, hd.y - r * 0.62], [hd.x + r * 1.02, hd.y - r * 0.42]], 2.2 * hd.k, C.gold);
       if (D.on && F) D.ball(hd.x, hd.y - r * 0.62, 2.4 * hd.k, { c: C.cyan, k: 'gem' }, { lw: 0.6 });
       D.ball(hd.x + 2, hd.y - r * 1.25, r * 0.42, C.hair);
       if (D.on) D.line([[hd.x + 2 - r * 0.4, hd.y - r * 1.02], [hd.x + 2 + r * 0.4, hd.y - r * 1.02]], 1.8 * hd.k, C.gold);
     };
-    const pauldron = sd => {
-      const s = q['s' + sd], sg = sd === 'L' ? -1 : 1;
-      D.ell(s.x + sg * 2, s.y + 2, 11, 8, sg * 0.3, { c: C.gold, k: 'metal' });
-      D.ell(s.x + sg * 4, s.y + 8, 9, 5.5, sg * 0.35, { c: C.robe });
-    };
     const arms = () => {
-      for (const sd of ['L', 'R']) { D.arm(q, sd, { arm: 7.5, fore: 6.2, fist: 6.6, c: C.navy, cf: C.navy, bracer: C.robe, hand: '#3a2f4a' }); pauldron(sd); }
+      for (const sd of ['L', 'R']) {
+        FEM.arm(D, q, sd, { c: C.skin, cf: { c: C.boot, k: 'metal' }, bracer: GD, hand: { c: C.boot, k: 'metal' } });   // long white gauntlet-gloves
+        const s = q['s' + sd], sg = sd === 'L' ? -1 : 1;
+        D.ell(s.x + sg * 1.5, s.y + 1.5, 7.2, 5.6, sg * 0.35, GD); if (D.on) D.dot(s.x + sg * 2, s.y, 1.4, C.cyan, 1);
+      }
       this.blade(D, q);
     };
     if (F) { head(); arms(); }
-    else {
-      arms();
-      const cp = D.cape(q, { c: '#0b0628', pat: starPattern(D.g), len: 78, w0: 22, w1: 44, trim: C.gold });
-      head();
-      if (pony) D.ribbon(pony, 5, 1.5, C.hair);
-      if (D.on) { D.glow(q.chest.x, cp.top + 20, 22, '#7a2cff', 0.25); }
-    }
+    else { arms(); capeTail(-1, false); capeTail(1, false); head(); if (pony) D.ribbon(pony, 5, 1.5, C.hair); }
   },
 };
 
@@ -5187,7 +5282,25 @@ ART.kaelen = {
  *  VESPERA — Archmage of the Infinite Library
  * ------------------------------------------------------------------------- */
 ART.vespera = {
-  sw: 23, float: true, hold: { hL: [6, -118, 0.1, 1], eL: [9, -132, 0, 1] }, wpnHand: 'L',
+  sw: 23, float: true, scale: 1.08, hold: { hL: [6, -118, 0.1, 1], eL: [9, -132, 0, 1] }, wpnHand: 'L',
+  /** the archmage: staff planted, her free hand raised mid-incantation, hovering on a turning sigil */
+  stance(p, T, f, mix, w) {
+    const b = Math.sin(T * 0.04);
+    p.head.y -= 1 * w; p.chest.z = (p.chest.z || 0) - 0.05 * w;
+    mix('hR', 30, -160 + b * 4, 0.45, w); mix('eR', 34, -136, 0.15, w);
+    mix('hL', -28, -126, 0.1, w); mix('eL', -32, -136, 0, w);
+  },
+  /** a rotating circle of runes beneath her, in perspective on the ground */
+  sigil(D, q, front) {
+    if (!D.on) return;
+    const C = this.C, h = q.hip, T = D.T, cx = h.x, cy = h.y + 100, rx = 58, ry = 14, g = D.g;
+    g.save(); g.globalCompositeOperation = 'lighter';
+    for (const [k, a] of [[1, 0.7], [0.78, 0.55], [0.5, 0.45]]) { g.strokeStyle = rgba(C.rune, a); g.lineWidth = 1.4; g.beginPath(); g.ellipse(cx, cy, rx * k, ry * k, 0, 0, TAU); g.stroke(); }
+    for (let i = 0; i < 6; i++) { const a0 = T * 0.01 + i / 6 * TAU, a1 = a0 + TAU / 3; g.strokeStyle = rgba(C.glow, 0.5); g.beginPath(); g.moveTo(cx + Math.cos(a0) * rx * 0.78, cy + Math.sin(a0) * ry * 0.78); g.lineTo(cx + Math.cos(a1) * rx * 0.78, cy + Math.sin(a1) * ry * 0.78); g.stroke(); }
+    g.fillStyle = rgba('#ffd8ff', 0.85); g.font = '700 7px ' + FONT; g.textAlign = 'center';
+    for (let i = 0; i < 16; i++) { const a = -T * 0.015 + i / 16 * TAU; g.fillText('ᚠᚱᛟᛉ✶⟁◬ᛝᚦᛗ'[i % 10], cx + Math.cos(a) * rx * 0.89, cy + Math.sin(a) * ry * 0.89 + 2); }
+    g.restore(); D.glow(cx, cy, rx * 0.8, C.rune, 0.25);
+  },
   C: { robe: '#3d145e', inner: '#9c2c7a', gold: '#f2c862', skin: '#f3dad2', hair: '#c4c8e4', rune: '#ff7ad9', glow: '#d08bff', staff: '#2a1a24' },
   footPoint(q) { return { x: q.hip.x, y: q.hip.y + 96, k: 1 }; },
   staff(D, q) {
@@ -5203,9 +5316,15 @@ ART.vespera = {
     D.poly(pts, { c: C.gold, k: 'metal' });
     D.ball(cc.x, cc.y, 6 * h.k, { c: C.glow, k: 'gem' }, { lw: 0.7 });
     D.glow(cc.x, cc.y, 22 * h.k, C.rune, 0.6 + 0.2 * Math.sin(D.T * 0.2));
+    // astrolabe: three gilded rings spinning on different axes round the crystal
+    if (D.on) for (let i = 0; i < 3; i++) { const g = D.g, rr = (10 + i * 3.5) * h.k, tilt = D.T * (0.03 + i * 0.017) + i, sq = Math.abs(Math.cos(tilt)) * 0.9 + 0.1; g.save(); g.translate(cc.x, cc.y); g.rotate(i * 1.05 + D.T * 0.005); g.strokeStyle = '#1a0a14'; g.lineWidth = 2.6 * h.k; g.beginPath(); g.ellipse(0, 0, rr, rr * sq, 0, 0, TAU); g.stroke(); g.strokeStyle = C.gold; g.lineWidth = 1.4 * h.k; g.stroke(); g.fillStyle = '#fff'; g.beginPath(); g.arc(rr * Math.cos(D.T * 0.06 + i * 2), rr * sq * Math.sin(D.T * 0.06 + i * 2), 1.4 * h.k, 0, TAU); g.fill(); g.restore(); }
+    for (let i = -1; i <= 1; i++) { const a = G.at(112 + Math.abs(i) * -3); D.poly([[a.x + n[0] * i * 4 * h.k, a.y + n[1] * i * 4 * h.k], [a.x + G.u[0] * 12 * h.k + n[0] * i * 6 * h.k, a.y + G.u[1] * 12 * h.k + n[1] * i * 6 * h.k], [a.x + n[0] * (i * 4 + 2) * h.k, a.y + n[1] * (i * 4 + 2) * h.k]], { c: '#e8d0ff', k: 'gem' }, { lw: 0.5 }); }
   },
   paint(D, q, f) {
     const C = this.C, T = D.T, F = D.front, hd = q.head, r = 12 * hd.k, h = q.hip, c = q.chest;
+    this.sigil(D, q, F);
+    // arcane motes and glyphs drifting upward around her
+    if (D.on) for (let i = 0; i < 10; i++) { const ph = (T * 0.006 + i / 10) % 1, a = i * 2.4 + T * 0.01, x = c.x + Math.cos(a) * (40 + (i % 3) * 12), y = h.y + 90 - ph * 230; D.glow(x, y, 4 + (i % 2) * 3, i % 2 ? C.rune : C.glow, 0.6 * Math.sin(ph * Math.PI)); }
     const hairBack = () => {
       const sw = wave(T, 5, 0.05), lat = -(f.vis.lat || 0) * 10;
       D.smooth([[hd.x - r * 1.0, hd.y - r * 0.6], [hd.x + r * 1.0, hd.y - r * 0.6], [hd.x + r * 1.15, hd.y + r * 1.0], [c.x + 9 + sw + lat * 0.6, c.y + 4], [c.x + 5 + sw * 1.4 + lat, h.y - 10], [c.x + sw * 1.6 + lat, h.y + 4],
@@ -5227,6 +5346,11 @@ ART.vespera = {
       D.smooth([[h.x - 4, h.y - 4], [h.x + 4, h.y - 4], [h.x + 15 + lat * 0.5, hem - 4], [h.x + lat * 0.6, hem + 8], [h.x - 15 + lat * 0.5, hem - 4]], C.inner, null, 2);
       if (D.on) for (let i = 0; i < 4; i++) { const y = lerp(h.y + 10, hem - 6, i / 3); D.glow(h.x + lat * 0.5 * (i / 3), y, 4, C.rune, 0.7); }
     }
+    if (D.on) {   // constellations embroidered in silver thread across the robe
+      const stars = [[-28, 30], [-20, 44], [-30, 58], [-14, 66], [22, 28], [30, 42], [18, 54], [28, 70], [-6, 82], [8, 76]];
+      for (let i = 0; i < stars.length; i++) { const [sx, sy] = stars[i], x = h.x + sx + lat * (sy / 96), y = h.y + sy; D.dot(x, y, 1.2, '#e8e0ff', 0.9); if (i % 4 !== 3 && i < stars.length - 1) { const [tx, ty] = stars[i + 1]; D.line([[x, y], [h.x + tx + lat * (ty / 96), h.y + ty]], 0.5, 'rgba(232,224,255,0.45)'); } }
+      for (let i = 0; i < 9; i++) { const tt = i / 8, x = h.x + lerp(38, -38, tt) + lat * (1 - Math.abs(tt - 0.5)), y = hem - 14 + Math.sin(T * 0.09 + tt * 9) * 5 + (i % 2) * 6; D.glow(x, y, 3.5, C.rune, 0.7); D.dot(x, y, 1, '#ffffff', 0.9); }
+    }
     if (D.on) { const t = []; for (let i = 0; i <= 8; i++) { const tt = i / 8; t.push([h.x + lerp(42, -42, tt) + lat * (1 - Math.abs(tt - 0.5)), hem - 5 + Math.sin(T * 0.09 + tt * 9) * 5 + (i % 2) * 6]); } D.line(t, D.ink * 2.4, C.gold); }
     // bodice + gold corset seams
     D.torso(q, { chestW: 17, waistW: 11, hipW: 16, pad: 4 }, C.robe);
@@ -5238,6 +5362,7 @@ ART.vespera = {
     // mantle over the shoulders
     D.smooth([[q.sL.x - 9, q.sL.y + 10], [q.sL.x - 4, q.sL.y - 6], [q.neck.x, q.neck.y + 2], [q.sR.x + 4, q.sR.y - 6], [q.sR.x + 9, q.sR.y + 10], [c.x + 10, c.y - 2], [c.x, c.y + 2], [c.x - 10, c.y - 2]], C.inner, null, 2);
     if (D.on) D.curve([[q.sL.x - 8, q.sL.y + 9], [c.x - 10, c.y - 1], [c.x, c.y + 2], [c.x + 10, c.y - 1], [q.sR.x + 8, q.sR.y + 9]], D.ink * 1.6, C.gold);
+    if (D.on && F) for (const sg of [-1, 1]) for (let i = 0; i < 2; i++) { const x = c.x + sg * (12 + i * 6), y0 = c.y + (i ? -1 : 1), y1 = y0 + 12 + i * 5 + Math.sin(T * 0.07 + i + sg) * 1.5; D.line([[x, y0], [x, y1]], 0.7, C.gold); D.poly([[x - 2, y1], [x + 2, y1], [x, y1 + 5]], { c: i ? C.glow : C.rune, k: 'gem' }, { lw: 0.4 }); }
     const arm = sd => {
       const s = q['s' + sd], e = q['e' + sd], hn = q['h' + sd];
       D.limb(s, e, 7, 6.5 * e.k, C.robe, 0.1);
@@ -5247,6 +5372,7 @@ ART.vespera = {
       if (D.on) D.line([[ex.x + nx * wB, ex.y + ny * wB + 5], [ex.x - nx * wB, ex.y - ny * wB + 5]], D.ink * 2, C.gold);
       D.ball(hn.x, hn.y, 5 * hn.k, C.skin);
       D.glow(hn.x, hn.y, 12 * hn.k, C.glow, 0.5);
+      if (sd === 'R' && D.on) { const g = D.g, R0 = 14 * hn.k; g.save(); g.translate(hn.x, hn.y); g.rotate(D.T * 0.04); g.globalCompositeOperation = 'lighter'; g.strokeStyle = rgba(C.rune, 0.8); g.lineWidth = 1.1; g.beginPath(); g.arc(0, 0, R0, 0, TAU); g.stroke(); g.beginPath(); g.arc(0, 0, R0 * 0.7, 0, TAU); g.stroke(); g.beginPath(); for (let i = 0; i <= 5; i++) { const a = i * TAU * 2 / 5 - Math.PI / 2; i ? g.lineTo(Math.cos(a) * R0 * 0.7, Math.sin(a) * R0 * 0.7) : g.moveTo(Math.cos(a) * R0 * 0.7, Math.sin(a) * R0 * 0.7); } g.stroke(); g.restore(); }
     };
     const head = () => {
       D.neck(q, 4.5, C.skin);
@@ -5254,11 +5380,15 @@ ART.vespera = {
         D.poly(HEAD.pts(hd, r, { jaw: 0.86, chin: 1.05 }), C.skin);
         D.smooth([[hd.x - r * 1.15, hd.y + r * 1.5], [hd.x - r * 1.15, hd.y - r * 0.6], [hd.x, hd.y - r * 1.18], [hd.x + r * 1.15, hd.y - r * 0.6], [hd.x + r * 1.15, hd.y + r * 1.5], [hd.x + r * 0.85, hd.y + r * 1.0],
           [hd.x + r * 0.8, hd.y - r * 0.35], [hd.x, hd.y - r * 0.7], [hd.x - r * 0.8, hd.y - r * 0.35], [hd.x - r * 0.85, hd.y + r * 1.0]], C.hair, null, 2);
-        HEAD.face(D, hd, r, { glow: C.glow, tilt: 0.2, lips: '#6a1a5a', browY: 0.02, browW: 0.8 });
+        HEAD.face(D, hd, r, { glow: C.glow, tilt: 0.2, lips: '#6a1a5a', browY: 0.02, browW: 0.8, lash: 1.8 });
+        if (D.on) for (let i = 0; i < 6; i++) { const x0 = hd.x + (i - 2.5) * r * 0.38, ph = T * 0.05 + i; D.curve([[x0, hd.y - r * 0.9], [x0 + Math.sin(ph) * r * 0.3, hd.y - r * 1.6], [x0 + Math.sin(ph + 1) * r * 0.5, hd.y - r * 2.1]], 1.6 * hd.k, C.hair, 0.8); }   // strands lifting in the updraft
         if (D.on) { D.ball(hd.x, hd.y - r * 0.6, 2.2, { c: C.rune, k: 'gem' }, { lw: 0.5 }); }
       } else {
         D.smooth([[hd.x - r * 1.1, hd.y + r * 0.8], [hd.x - r * 1.12, hd.y - r * 0.5], [hd.x, hd.y - r * 1.15], [hd.x + r * 1.12, hd.y - r * 0.5], [hd.x + r * 1.1, hd.y + r * 0.8], [hd.x, hd.y + r]], C.hair, null, 2);
       }
+      // a tall arcane crown: gold spires set with gems
+      for (let i = -2; i <= 2; i++) { const x = hd.x + i * r * 0.34, L = r * (1.55 - Math.abs(i) * 0.25); D.poly([[x - r * 0.13, hd.y - r * 0.72], [x, hd.y - r * 0.72 - L], [x + r * 0.13, hd.y - r * 0.72]], { c: C.gold, k: 'metal' }, { lw: 0.5 }); if (D.on) D.ball(x, hd.y - r * 0.72 - L * 0.45, r * 0.09, { c: i % 2 ? C.glow : C.rune, k: 'gem' }, { lw: 0.3 }); }
+      D.poly([[hd.x - r * 0.9, hd.y - r * 0.6], [hd.x + r * 0.9, hd.y - r * 0.6], [hd.x + r * 0.8, hd.y - r * 0.82], [hd.x - r * 0.8, hd.y - r * 0.82]], { c: C.gold, k: 'metal' }, { lw: 0.5 });
       // crown of orbiting runes
       if (D.on) for (let i = 0; i < 7; i++) {
         const a = T * 0.03 + i / 7 * TAU, dep = Math.sin(a), x = hd.x + Math.cos(a) * r * 1.9, y = hd.y - r * 1.75 + dep * r * 0.35, s = (2.6 + dep * 0.8) * hd.k;
@@ -5277,9 +5407,11 @@ ART.vespera = {
     if (D.on) {
       const a = T * 0.02, dep = Math.sin(a);
       if ((dep > 0) === F) {
-        const bx = h.x + Math.cos(a) * 46, by = h.y - 8 + Math.sin(T * 0.05) * 6, s = 1 + dep * 0.2;
+        const bx = h.x + Math.cos(a) * 50, by = h.y - 8 + Math.sin(T * 0.05) * 6, s = 1.35 + dep * 0.25;
+        for (let i = 0; i < 4; i++) { const ph = (T * 0.02 + i / 4) % 1; D.g.fillStyle = rgba('#ffd8ff', 1 - ph); D.g.font = '700 7px ' + FONT; D.g.fillText('ᚠᛟ✶ᛉ'[i], bx + Math.sin(T * 0.1 + i) * 6, by - 8 - ph * 26); }
         D.poly([[bx - 9 * s, by - 6 * s], [bx, by - 4 * s], [bx + 9 * s, by - 6 * s], [bx + 9 * s, by + 5 * s], [bx, by + 7 * s], [bx - 9 * s, by + 5 * s]], '#f4ead8');
         D.line([[bx, by - 4 * s], [bx, by + 7 * s]], D.ink, INK); D.glow(bx, by - 2, 14 * s, C.rune, 0.5);
+        for (let i = 0; i < 3; i++) { const fl = Math.sin(T * 0.3 + i * 1.3); D.line([[bx - 7 * s + i * 2, by - 3 * s + i * 2.5], [bx - 2 * s, by - 1 * s + i * 2.5 + fl]], 0.6, '#8a6a9a', 0.8); D.line([[bx + 2 * s, by - 1 * s + i * 2.5], [bx + 7 * s - i * 2, by - 3 * s + i * 2.5 + fl]], 0.6, '#8a6a9a', 0.8); }
       }
     }
   },
@@ -5527,56 +5659,84 @@ ART.vector = {
  *  THE ARCHITECT — obsidian, faceted, haloed; shapeshifts into the others
  * ------------------------------------------------------------------------- */
 ART.architect = {
-  sw: 27, float: true, scale: 1.16,
+  sw: 30, float: true, scale: 1.24,
   footPoint(q) { return { x: q.hip.x, y: q.hip.y + 100, k: 1 }; },
   blade(D, s, h, w, col) {
     const dx = h.x - s.x, dy = h.y - s.y, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
-    const tip = { x: h.x + dx / L * 14 * h.k, y: h.y + dy / L * 14 * h.k }, mid = lerpPt(s, h, 0.45);
-    D.poly([[s.x, s.y], [mid.x + nx * w, mid.y + ny * w], [tip.x, tip.y], [mid.x - nx * w, mid.y - ny * w]], { c: '#1c1c2a', k: 'metal' }, { inkCol: col, lw: 0.9 });
-    if (D.on) D.line([[s.x, s.y], [tip.x, tip.y]], D.ink * 0.8, col, 0.7);
+    const tip = { x: h.x + dx / L * 22 * h.k, y: h.y + dy / L * 22 * h.k }, mid = lerpPt(s, h, 0.45);
+    D.poly([[s.x, s.y], [mid.x + nx * w, mid.y + ny * w], [tip.x, tip.y], [mid.x - nx * w, mid.y - ny * w]], { c: '#141420', k: 'metal' }, { inkCol: col, lw: 0.9 });
+    if (D.on) { D.line([[s.x, s.y], [tip.x, tip.y]], D.ink * 0.9, col, 0.8); for (let i = 1; i < 4; i++) { const m = lerpPt(s, tip, i / 4); D.line([[m.x + nx * w * 0.5, m.y + ny * w * 0.5], [m.x + nx * w * 1.1 + dx / L * 6, m.y + ny * w * 1.1 + dy / L * 6]], 1.4, col, 0.7); } }
   },
-  rings(D, q, T, front, f) {
+  /** interlocking wheels covered in eyes — they turn, blink, and every pupil tracks the viewer */
+  wheels(D, q, T, front, f) {
     if (!D.on) return;
-    const g = D.g, c = q.chest, p2 = f.phase2;
-    g.save();
-    for (let i = 0; i < 3; i++) {
-      const rx = 64 + i * 22, ry = 14 + i * 4, rot = Math.sin(T * 0.01 * (i + 1) + i) * 0.35 + (i - 1) * 0.3;
+    const g = D.g, c = q.chest, p2 = f.phase2, glowC = p2 ? '#ff3355' : '#e8ecff';
+    for (let w = 0; w < 3; w++) {
+      const rx = 56 + w * 17, ry = 15 + w * 5, rot = (w - 1) * 0.55 + Math.sin(T * 0.008 * (w + 1)) * 0.2, cy = c.y - 4 + (w - 1) * 6;
       const a0 = front ? 0 : Math.PI, a1 = front ? Math.PI : TAU;
-      if (p2) g.setLineDash([18, 8 + i * 4]);
-      g.strokeStyle = '#08080c'; g.lineWidth = 5; g.beginPath(); g.ellipse(c.x, c.y + 4, rx, ry, rot, a0, a1); g.stroke();
-      g.strokeStyle = rgba(p2 ? '#ff3355' : '#ffffff', 0.85); g.lineWidth = 1.3; g.stroke();
-      g.setLineDash([]);
-    }
-    for (let i = 0; i < 6; i++) {
-      const a = T * (p2 ? 0.05 : 0.025) + i * TAU / 6, depth = Math.sin(a);
-      if ((depth > 0) !== front) continue;
-      const x = c.x + Math.cos(a) * (96 + (i % 2) * 18), y = c.y - 10 + depth * 22 + (i % 2) * 14, s = 7 * (1 + depth * 0.3);
-      g.save(); g.translate(x, y); g.rotate(a * 2);
-      g.fillStyle = '#050508'; g.strokeStyle = rgba(p2 ? '#ff3355' : '#ffffff', 0.9); g.lineWidth = 1.2;
-      g.beginPath(); g.moveTo(0, -s * 2.2); g.lineTo(s * 0.7, 0); g.lineTo(0, s * 2.2); g.lineTo(-s * 0.7, 0); g.closePath(); g.fill(); g.stroke();
+      g.save(); g.translate(c.x, cy); g.rotate(rot);
+      g.strokeStyle = '#06060a'; g.lineWidth = 6.5; g.beginPath(); g.ellipse(0, 0, rx, ry, 0, a0, a1); g.stroke();
+      g.strokeStyle = rgba(glowC, 0.7); g.lineWidth = 1.4; g.beginPath(); g.ellipse(0, 0, rx + 3, ry + 3, 0, a0, a1); g.stroke(); g.beginPath(); g.ellipse(0, 0, rx - 3, ry - 3, 0, a0, a1); g.stroke();
+      const n = 8 + w * 2;
+      for (let i = 0; i < n; i++) {
+        const a = i / n * TAU + T * 0.012 * (w % 2 ? -1 : 1), d = Math.sin(a);
+        if ((d > 0) !== front) continue;
+        const x = Math.cos(a) * rx, y = Math.sin(a) * ry, s = 3 * (1 + d * 0.35), bl = ((T + i * 37 + w * 91) % 211) < 8 ? 0.15 : 1;
+        g.fillStyle = '#f4f0e6'; g.beginPath(); g.ellipse(x, y, s * 1.5, s * bl, 0, 0, TAU); g.fill();
+        g.fillStyle = p2 ? '#ff2a3a' : '#c89a2a'; g.beginPath(); g.arc(x + Math.cos(a) * -0.6, y, s * 0.62 * bl, 0, TAU); g.fill();
+        g.fillStyle = '#000'; g.beginPath(); g.ellipse(x + Math.cos(a) * -0.6, y, s * 0.22, s * 0.55 * bl, 0, 0, TAU); g.fill();
+        g.strokeStyle = '#06060a'; g.lineWidth = 0.8; g.beginPath(); g.ellipse(x, y, s * 1.5, s * bl, 0, 0, TAU); g.stroke();
+      }
       g.restore();
     }
-    g.restore();
+  },
+  /** four spectral arms fanned out behind the body, each slowly grasping */
+  ghostArms(D, q, T, f) {
+    if (!D.on) return;
+    const c = q.chest, col = f.phase2 ? '#ff3355' : '#c8ccff';
+    for (let i = 0; i < 4; i++) {
+      const sg = i < 2 ? -1 : 1, up = i % 2 === 0, base = { x: c.x + sg * 16, y: c.y - 6 }, a = (up ? -0.55 : 0.35) + Math.sin(T * 0.03 + i) * 0.15, ang = sg < 0 ? Math.PI - a : a;
+      const e = { x: base.x + Math.cos(ang) * 46, y: base.y + Math.sin(ang) * 46 - (up ? 20 : 0) }, hn = { x: e.x + Math.cos(ang + sg * 0.6) * 40, y: e.y + Math.sin(ang + sg * 0.6) * 40 + (up ? -10 : 14) };
+      for (const [p0, p1, w] of [[base, e, 6], [e, hn, 4.5]]) { D.g.strokeStyle = rgba(col, 0.18); D.g.lineWidth = w * 2.2; D.g.lineCap = 'round'; D.g.beginPath(); D.g.moveTo(p0.x, p0.y); D.g.lineTo(p1.x, p1.y); D.g.stroke(); D.g.strokeStyle = rgba(col, 0.45); D.g.lineWidth = 1; D.g.stroke(); }
+      const gr = 0.5 + 0.5 * Math.sin(T * 0.05 + i * 1.7);
+      for (let j = -2; j <= 2; j++) { const fa = ang + sg * 0.6 + j * 0.28 * (0.4 + gr * 0.6); D.neon([[hn.x, hn.y], [hn.x + Math.cos(fa) * 16, hn.y + Math.sin(fa) * 16]], 0.8, col, 0.55); }
+    }
   },
   paint(D, q, f) {
-    const T = D.T, c = q.chest, h = q.hip, hd = q.head, p2 = f.phase2, edge = p2 ? '#ff7a8a' : '#ffffff', OB = { c: '#22222e', k: 'metal' };
-    this.rings(D, q, T, false, f);
-    const E = { inkCol: edge, lw: 0.8 };
-    D.poly([[c.x - 24, c.y + 8], [c.x + 24, c.y + 8], [h.x + 7, h.y + 78], [h.x, h.y + 104], [h.x - 7, h.y + 78]], OB, E);
-    D.poly([[c.x - 24, c.y + 8], [c.x, c.y + 4], [h.x, h.y + 104], [h.x - 7, h.y + 78]], { c: '#0a0a12', k: 'flat' }, E);
-    D.ball(c.x, c.y + 4, 20, { c: '#14141e', k: 'metal' }, E);
-    D.poly([[hd.x, hd.y - 36 * hd.k], [hd.x + 12 * hd.k, hd.y - 4], [hd.x, hd.y + 14], [hd.x - 12 * hd.k, hd.y - 4]], OB, E);
-    D.poly([[q.sL.x - 18, q.sL.y - 4], [q.sL.x, q.sL.y - 22], [q.sL.x + 10, q.sL.y + 6], [q.sL.x - 6, q.sL.y + 14]], OB, E);
-    D.poly([[q.sR.x + 18, q.sR.y - 4], [q.sR.x, q.sR.y - 22], [q.sR.x - 10, q.sR.y + 6], [q.sR.x + 6, q.sR.y + 14]], OB, E);
-    this.blade(D, q.sL, q.hL, 11 * q.hL.k, edge); this.blade(D, q.sR, q.hR, 11 * q.hR.k, edge);
-    if (D.on) {
-      const pul = 0.8 + 0.2 * Math.sin(T * (p2 ? 0.5 : 0.15));
-      D.glow(c.x, c.y + 4, (D.front ? 70 : 30) * pul, p2 ? '#ff3355' : '#c8ccff', D.front ? 0.9 : 0.55);
-      D.glow(c.x, c.y + 4, (D.front ? 22 : 12) * pul, '#ffffff', D.front ? 1 : 0.7);
-      if (D.front) { D.neon([[hd.x, hd.y - 20], [hd.x, hd.y - 4]], 2.4, '#ffffff', 1); }
-      for (let i = 0; i < 4; i++) D.line([[c.x + (i - 1.5) * 9, c.y + 22], [h.x + (i - 1.5) * 3, h.y + 70]], D.ink * 0.7, edge, 0.35);
+    const T = D.T, c = q.chest, h = q.hip, hd = q.head, p2 = f.phase2, edge = p2 ? '#ff7a8a' : '#ffffff', OB = { c: '#16161e', k: 'metal' }, LT = p2 ? '#ff3355' : '#e8ecff';
+    const E = { inkCol: edge, lw: 0.8 }, pul = 0.8 + 0.2 * Math.sin(T * (p2 ? 0.5 : 0.15));
+    this.wheels(D, q, T, false, f);
+    this.ghostArms(D, q, T, f);
+    // below the waist it unravels into a vortex of void tendrils
+    for (let i = 0; i < 9; i++) {
+      const sx = h.x + (i - 4) * 4.5, pts = []; let x = sx, y = h.y - 6, a = Math.PI / 2 + (i - 4) * 0.12;
+      for (let j = 0; j < 12; j++) { pts.push([x, y]); a += Math.sin(T * 0.04 + i * 1.3 + j * 0.5) * 0.18; x += Math.cos(a) * 9; y += Math.sin(a) * 9; }
+      D.ribbon(pts, 6.5 - Math.abs(i - 4) * 0.6, 0.6, { c: '#0c0c14', k: 'metal' }, { inkCol: edge, lw: 0.5 });
     }
-    this.rings(D, q, T, true, f);
+    // an elongated torso of cracked void-stone leaking light through the fissures
+    D.poly([[q.sL.x - 2, q.sL.y - 4], [q.sR.x + 2, q.sR.y - 4], [c.x + 26, c.y + 4], [c.x + 16, c.y + 28], [h.x + 10, h.y - 2], [h.x - 10, h.y - 2], [c.x - 16, c.y + 28], [c.x - 26, c.y + 4]], OB, E);
+    if (D.on) {
+      D.glow(c.x, c.y + 6, (D.front ? 60 : 30) * pul, LT, D.front ? 0.6 : 0.4);
+      const cracks = [[[c.x, c.y - 14], [c.x - 6, c.y], [c.x + 3, c.y + 12], [c.x - 4, c.y + 26], [h.x, h.y - 4]], [[c.x - 20, c.y + 2], [c.x - 10, c.y + 6], [c.x - 6, c.y]], [[c.x + 22, c.y + 4], [c.x + 10, c.y + 10], [c.x + 3, c.y + 12]], [[c.x - 14, c.y + 24], [c.x - 4, c.y + 26]]];
+      for (const cr of cracks) { D.neon(cr, 1.3, LT, 0.9 * pul); }
+      for (let i = 0; i < 5; i++) { const y = c.y - 8 + i * 7; for (const sg of [-1, 1]) D.line([[c.x + sg * 5, y], [c.x + sg * (20 - i * 1.5), y + 4]], 1.4, rgba(LT, 0.5)); }   // light-ribs
+    }
+    // jagged shoulder spires
+    for (const sd of ['L', 'R']) { const s = q['s' + sd], sg = sd === 'L' ? -1 : 1; D.poly([[s.x - sg * 6, s.y + 6], [s.x + sg * 10, s.y - 30], [s.x + sg * 16, s.y - 4], [s.x + sg * 24, s.y - 22], [s.x + sg * 20, s.y + 12]], OB, E); }
+    this.blade(D, q.sL, q.hL, 12 * q.hL.k, edge); this.blade(D, q.sR, q.hR, 12 * q.hR.k, edge);
+    // the head: a crown of black spires over a blank mask split by one vertical burning eye
+    const r = 14 * hd.k;
+    for (let i = -3; i <= 3; i++) { const a = -Math.PI / 2 + i * 0.28, L = r * (2.6 - Math.abs(i) * 0.3); D.poly([[hd.x + Math.cos(a - 0.08) * r * 0.8, hd.y + Math.sin(a - 0.08) * r * 0.8], [hd.x + Math.cos(a) * L, hd.y + Math.sin(a) * L], [hd.x + Math.cos(a + 0.08) * r * 0.8, hd.y + Math.sin(a + 0.08) * r * 0.8]], OB, E); }
+    D.poly([[hd.x - r * 0.8, hd.y - r * 0.7], [hd.x, hd.y - r * 1.1], [hd.x + r * 0.8, hd.y - r * 0.7], [hd.x + r * 0.7, hd.y + r * 0.6], [hd.x, hd.y + r * 1.4], [hd.x - r * 0.7, hd.y + r * 0.6]], { c: '#d8d4cc', k: 'metal' }, E);
+    if (D.on && D.front) {
+      const op = 0.35 + 0.65 * Math.max(0, Math.sin(T * 0.02)) + (p2 ? 0.3 : 0);
+      D.flat([[hd.x, hd.y - r * 0.95], [hd.x + r * 0.3 * op, hd.y], [hd.x, hd.y + r * 1.2], [hd.x - r * 0.3 * op, hd.y]], '#050508');
+      D.glow(hd.x, hd.y + r * 0.1, r * (1 + op), LT, 0.9);
+      D.ell(hd.x, hd.y + r * 0.1, r * 0.22 * op + 0.5, r * 0.5, 0, { c: p2 ? '#ff2a3a' : '#ffd86a', k: 'flat' }, { ink: false, noAO: true });
+      D.ell(hd.x, hd.y + r * 0.1, r * 0.06 + 0.3, r * 0.38, 0, { c: '#000', k: 'flat' }, { ink: false, noAO: true });
+      for (const sg of [-1, 1]) D.line([[hd.x + sg * r * 0.2, hd.y + r * 0.7], [hd.x + sg * r * 0.25, hd.y + r * 1.3]], 1.2, rgba(LT, 0.7));   // tears of light
+    }
+    this.wheels(D, q, T, true, f);
   },
   mimic(ctx, q, T) {
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
@@ -6110,7 +6270,17 @@ ART.kage = {
  *  KORRAG — The First Fist (Primeval Earth, 40,000 BC)
  * ------------------------------------------------------------------------- */
 ART.korrag = {
-  sw: 35, scale: 1.06, hold: { hR: [2, -116, 0.15, 1], eR: [8, -130, 0.05, 1] },
+  sw: 37, scale: 1.1,
+  /** the brute: an apelike hunch, head thrust forward and low, arms hanging long, chest heaving, sniffing the air */
+  stance(p, T, f, mix, w) {
+    const br = Math.sin(T * 0.045), sniff = (T % 140) < 18 ? Math.sin(T * 1.4) * 1.5 : 0;
+    for (const k of ['chest', 'neck', 'sL', 'sR']) p[k].y += (8 - br * 2) * w;
+    p.head.y += 18 * w; p.head.z = (p.head.z || 0) + 0.5 * w; p.neck.z = (p.neck.z || 0) + 0.35 * w; p.chest.z = (p.chest.z || 0) + 0.25 * w;
+    p.head.x += sniff * w; p.hip.y += 4 * w; p.sL.x -= 3 * w; p.sR.x += 3 * w;
+    mix('fL', -30, 0, 0, w); mix('fR', 30, 0, 0, w); mix('kL', -28, -44, 0.2, w); mix('kR', 28, -44, 0.2, w);
+    mix('hL', -40, -78 + br * 2, 0.3, w); mix('eL', -46, -114, 0.15, w); mix('hR', 40, -90, 0.3, w); mix('eR', 48, -118, 0.15, w);
+  },
+  hold: { hR: [2, -116, 0.15, 1], eR: [8, -130, 0.05, 1] },
   C: { skin: '#c28456', hair: '#2b1a10', fur: '#9a6634', spot: '#4a2a12', bone: '#eee2c6', paint: '#c8281a', wood: '#6e4626', stone: '#8a8478', leather: '#5a3a20' },
   jag(cx, cy, rx, ry, n, amp, a0 = 0, a1 = TAU, seed = 0) {
     const pts = [];
@@ -6146,6 +6316,7 @@ ART.korrag = {
     if (D.on) {
       if (F) {
         MUSC.front(D, q, C.skin, { w: 1.12 });
+        if (D.on) for (let i = 0; i < 46; i++) { const t = (i * 0.618) % 1, u = (i * 0.383) % 1, hx = c.x + (t - 0.5) * 40, hy = c.y - 14 + u * 36 - Math.abs(t - 0.5) * 8; D.line([[hx, hy], [hx + Math.sin(i) * 1.5, hy + 3.2]], 0.9, '#2b1a10', 0.55); }   // matted chest hair
         for (let i = 0; i < 3; i++) D.line([[c.x - 22 + i * 4, c.y - 2 + i * 5], [c.x - 10 + i * 4, c.y + 2 + i * 5]], 3, C.paint, 0.85);
       } else {
         MUSC.back(D, q, C.skin, { w: 1.12 });
@@ -6163,25 +6334,133 @@ ART.korrag = {
     if (F) for (let i = 0; i < 9; i++) { const a = Math.PI * (0.18 + i * 0.08), x = c.x + Math.cos(a) * 15, y = q.neck.y + 2 + Math.sin(a) * 9; D.poly([[x - 1.6, y - 1], [x + 1.6, y - 1], [x, y + (i % 2 ? 7 : 4)]], C.bone, { lw: 0.6 }); }
     const arm = sd => {
       D.arm(q, sd, { arm: 11, fore: 9.5, fist: 9.5, c: C.skin, cf: C.skin, bracer: C.leather, hand: C.skin, bul: 0.24 });
-      MUSC.arm(D, q, sd, C.skin, { w: 1.2 });
+      MUSC.arm(D, q, sd, C.skin, { w: 1.25 });
+      if (D.on) { const s = q['s' + sd], e = q['e' + sd], hn = q['h' + sd]; for (let i = 0; i < 14; i++) { const t = (i * 0.137) % 1, P2 = i % 2 ? lerpPt(s, e, t) : lerpPt(e, hn, t * 0.8), o = Math.sin(i * 7.3) * 5; D.line([[P2.x + o, P2.y], [P2.x + o + 1.5, P2.y + 3]], 0.8, '#2b1a10', 0.6); } }
       if (D.on) { const s = q['s' + sd], e = q['e' + sd], m = lerpPt(s, e, 0.45); D.line([[m.x - 8, m.y - 2], [m.x + 8, m.y + 2]], 2.6, C.paint, 0.85); }
     };
     const head = () => {
       D.neck(q, 8, C.skin);
       if (F) {
-        D.poly(HEAD.pts(hd, r, { jaw: 1.16, chin: 1.02, cheek: 1.04 }), C.skin);
-        // heavy brow ridge
-        D.smooth([[hd.x - r * 0.9, hd.y - r * 0.4], [hd.x, hd.y - r * 0.48], [hd.x + r * 0.9, hd.y - r * 0.4], [hd.x + r * 0.8, hd.y - r * 0.18], [hd.x, hd.y - r * 0.12], [hd.x - r * 0.8, hd.y - r * 0.18]], tone(C.skin, -0.12), { lw: 0.8 }, 2);
-        HEAD.face(D, hd, r, { iris: '#c87a1a', tilt: 0.3, eyeY: 0.04, eyeH: 0.09, brow: false, mouth: false });
-        if (D.on) { D.line([[hd.x - r * 0.15, hd.y + r * 0.3], [hd.x, hd.y + r * 0.42], [hd.x + r * 0.15, hd.y + r * 0.3]], D.ink * 1.3, INK); for (const sg of [-1, 1]) D.line([[hd.x + sg * r * 0.55, hd.y + r * 0.2], [hd.x + sg * r * 0.85, hd.y + r * 0.35]], 2.2, C.paint, 0.85); }
-        // shaggy beard with a snarl
-        D.poly([[hd.x - r * 0.95, hd.y + r * 0.2], [hd.x - r * 0.5, hd.y + r * 0.45], [hd.x + r * 0.5, hd.y + r * 0.45], [hd.x + r * 0.95, hd.y + r * 0.2]].concat(this.jag(hd.x, hd.y + r * 0.9, r * 0.95, r * 0.95, 12, 0.3, 0, Math.PI, 5)), C.hair);
-        if (D.on) D.flat([[hd.x - r * 0.3, hd.y + r * 0.62], [hd.x + r * 0.3, hd.y + r * 0.62], [hd.x + r * 0.22, hd.y + r * 0.78], [hd.x - r * 0.22, hd.y + r * 0.78]], '#f4ecd8');
-        D.poly(this.jag(hd.x, hd.y - r * 0.55, r * 0.95, r * 0.5, 12, 0.3, Math.PI, TAU, 7).concat([[hd.x + r * 0.9, hd.y - r * 0.4], [hd.x, hd.y - r * 0.6], [hd.x - r * 0.9, hd.y - r * 0.4]]), C.hair, { lw: 0.8 });
+        // neanderthal skull: low sloping cranium, wide cheekbones, a jutting muzzle of a jaw
+        D.poly([[hd.x - r * 1.08, hd.y + r * 0.1], [hd.x - r * 1.0, hd.y - r * 0.5], [hd.x - r * 0.5, hd.y - r * 0.85], [hd.x + r * 0.5, hd.y - r * 0.85], [hd.x + r * 1.0, hd.y - r * 0.5], [hd.x + r * 1.08, hd.y + r * 0.1], [hd.x + r * 0.95, hd.y + r * 0.7], [hd.x + r * 0.55, hd.y + r * 1.1], [hd.x, hd.y + r * 1.2], [hd.x - r * 0.55, hd.y + r * 1.1], [hd.x - r * 0.95, hd.y + r * 0.7]], C.skin);
+        // the massive overhanging brow ridge, shadowing deep-set eyes
+        if (D.on) D.flat([[hd.x - r * 0.85, hd.y - r * 0.15], [hd.x + r * 0.85, hd.y - r * 0.15], [hd.x + r * 0.75, hd.y + r * 0.18], [hd.x - r * 0.75, hd.y + r * 0.18]], rgba('#1a0a04', 0.55));
+        HEAD.face(D, hd, r, { iris: '#d8901a', tilt: 0.38, eyeY: 0.06, eyeH: 0.07, brow: false, mouth: false });
+        D.smooth([[hd.x - r * 1.02, hd.y - r * 0.2], [hd.x - r * 0.5, hd.y - r * 0.42], [hd.x, hd.y - r * 0.36], [hd.x + r * 0.5, hd.y - r * 0.42], [hd.x + r * 1.02, hd.y - r * 0.2], [hd.x + r * 0.9, hd.y - r * 0.02], [hd.x + r * 0.3, hd.y - r * 0.08], [hd.x, hd.y - r * 0.02], [hd.x - r * 0.3, hd.y - r * 0.08], [hd.x - r * 0.9, hd.y - r * 0.02]], tone(C.skin, -0.08), { lw: 0.9 }, 2);
+        // broad, flat nose
+        D.smooth([[hd.x - r * 0.12, hd.y + r * 0.02], [hd.x + r * 0.12, hd.y + r * 0.02], [hd.x + r * 0.34, hd.y + r * 0.38], [hd.x + r * 0.2, hd.y + r * 0.46], [hd.x - r * 0.2, hd.y + r * 0.46], [hd.x - r * 0.34, hd.y + r * 0.38]], tone(C.skin, 0.04), { lw: 0.7 }, 2);
+        if (D.on) { D.dot(hd.x - r * 0.15, hd.y + r * 0.4, r * 0.07, '#1a0a04'); D.dot(hd.x + r * 0.15, hd.y + r * 0.4, r * 0.07, '#1a0a04'); for (const sg of [-1, 1]) D.line([[hd.x + sg * r * 0.62, hd.y + r * 0.28], [hd.x + sg * r * 0.95, hd.y + r * 0.42]], 2.4, C.paint, 0.85); }
+        // matted beard around a snarling, jutting mouth with tusk-like canines
+        D.poly([[hd.x - r * 0.98, hd.y + r * 0.3], [hd.x - r * 0.45, hd.y + r * 0.55], [hd.x + r * 0.45, hd.y + r * 0.55], [hd.x + r * 0.98, hd.y + r * 0.3]].concat(this.jag(hd.x, hd.y + r * 1.0, r * 1.0, r * 1.05, 14, 0.35, 0, Math.PI, 5)), C.hair);
+        if (D.on) {
+          D.flat([[hd.x - r * 0.36, hd.y + r * 0.6], [hd.x + r * 0.36, hd.y + r * 0.6], [hd.x + r * 0.28, hd.y + r * 0.84], [hd.x - r * 0.28, hd.y + r * 0.84]], '#3a0a06');
+          for (const sg of [-1, 1]) D.poly([[hd.x + sg * r * 0.22, hd.y + r * 0.6], [hd.x + sg * r * 0.3, hd.y + r * 0.6], [hd.x + sg * r * 0.25, hd.y + r * 0.78]], '#f4ecd8', { lw: 0.4 });
+          D.line([[hd.x - r * 0.2, hd.y + r * 0.62], [hd.x + r * 0.2, hd.y + r * 0.62]], r * 0.06, '#e8dcc0');
+        }
+        // wild matted mane low on the sloping skull
+        D.poly(this.jag(hd.x, hd.y - r * 0.5, r * 1.1, r * 0.55, 14, 0.35, Math.PI, TAU, 7).concat([[hd.x + r * 1.0, hd.y - r * 0.3], [hd.x, hd.y - r * 0.55], [hd.x - r * 1.0, hd.y - r * 0.3]]), C.hair, { lw: 0.8 });
       } else { D.poly(HEAD.pts(hd, r, { jaw: 1.1 }), C.hair); this.mane(D, hd, r, false); }
     };
     if (F) { head(); arm('L'); arm('R'); this.club(D, q); }
     else { arm('L'); arm('R'); this.club(D, q); head(); }
+  },
+};
+
+/* ---------------------------------------------------------------------------
+ *  MAXX THUNDERSLAM — the undisputed main event: a colossal prime-time
+ *  wrestler in electric blue, lightning tattoo, star shades, gold title belt
+ * ------------------------------------------------------------------------- */
+ART.thunderslam = {
+  sw: 40, scale: 1.18,
+  C: { skin: '#d08a5a', blue: '#19d6c8', blue2: '#0e7a8a', pink: '#ff3ad8', gold: '#ffd040', white: '#dfe6f0', tape: '#e8e8e0', hair: '#e8208a', hair2: '#7a2ad8' },
+  chains: [-2, -1, 1, 2].map(i => ({ id: 'mh' + i, j: 'head', n: 8, len: 8, grav: 0.5, wind: -0.6, flut: 1.3, ph: i, at: p => ({ x: p.head.x + Math.sign(i) * (11 + Math.abs(i) * 4), y: p.head.y - 2 + Math.abs(i) * 3 }) })),
+  /** the champion: double-biceps flex, chest puffed, rocking to the crowd's rhythm */
+  stance(p, T, f, mix, w) {
+    const b = Math.sin(T * 0.07), pump = Math.max(0, Math.sin(T * 0.035));
+    p.chest.z = (p.chest.z || 0) - 0.06 * w; p.head.y -= 1 * w; p.chest.y -= pump * 2 * w;
+    mix('fL', -30, 0, 0, w); mix('fR', 30, 0, 0, w); mix('kL', -26, -46, 0.1, w); mix('kR', 26, -46, 0.1, w);
+    mix('eL', -56, -150 + pump * 3, 0.05, w); mix('hL', -40, -186 + b * 2 - pump * 6, 0.15, w);
+    mix('eR', 56, -150 + pump * 3, 0.05, w); mix('hR', 40, -186 - b * 2 - pump * 6, 0.15, w);
+  },
+  winPose(p, T, f, mix) {
+    mix('fL', -30, 0, 0, 1); mix('fR', 30, 0, 0, 1); mix('kL', -26, -46, 0.1, 1); mix('kR', 26, -46, 0.1, 1);
+    mix('hL', -22, -262, 0, 1); mix('eL', -40, -220, 0, 1); mix('hR', 22, -262, 0, 1); mix('eR', 40, -220, 0, 1); p.head.y -= 4; p.head.z = -0.25;
+  },
+  /** zig-zag lightning bolt polygon from a to b */
+  bolt(D, a, b, w, col) {
+    const dx = b.x - a.x, dy = b.y - a.y, nx = -dy, ny = dx, L = Math.hypot(dx, dy) || 1, k = w / L;
+    D.poly([[a.x, a.y], [a.x + dx * 0.45 + nx * k, a.y + dy * 0.45 + ny * k], [a.x + dx * 0.4 - nx * k * 0.3, a.y + dy * 0.4 - ny * k * 0.3], [b.x, b.y], [a.x + dx * 0.55 - nx * k, a.y + dy * 0.55 - ny * k], [a.x + dx * 0.6 + nx * k * 0.3, a.y + dy * 0.6 + ny * k * 0.3]], { c: col, k: 'metal' }, { lw: 0.5 });
+  },
+  paint(D, q, f, p) {
+    const C = this.C, F = D.front, T = D.T, hd = q.head, r = 15 * hd.k, h = q.hip, c = q.chest, GD = { c: C.gold, k: 'metal' };
+    const hype = clamp((p.aura || 0) + (p.orb || 0) + (f.state === 'charge' ? 0.8 : 0), 0, 1.5);
+    // tree-trunk legs: white boots with blue lightning, knee pads
+    for (const sd of ['L', 'R']) { const sg = sd === 'L' ? -1 : 1; D.legs(q, { c: { c: sd === 'L' ? C.blue : C.pink, k: 'gloss' }, boot: { c: C.white, k: 'metal' }, bootTop: 0.5, thigh: 16, knee: 11, ankle: 8.5, foot: 12, bul: 0.3, only: sd }); }
+    for (const sd of ['L', 'R']) {
+      const k = q['k' + sd], ft = q['f' + sd], sg = sd === 'L' ? -1 : 1;
+      D.ell(k.x, k.y - 1, 10 * k.k, 8.5 * k.k, 0, { c: C.blue, k: 'gloss' }, { lw: 0.8 });
+      const hp = { x: h.x + sg * 12, y: h.y };
+      if (D.on) { D.line([[k.x - 7 * k.k, k.y - 1], [k.x + 7 * k.k, k.y - 1]], 1.4, C.gold, 0.9); this.bolt(D, lerpPt(hp, k, 0.15), lerpPt(hp, k, 0.85), 9, '#e8ecf4'); this.bolt(D, lerpPt(k, ft, 0.55), lerpPt(k, ft, 0.95), 6, sd === 'L' ? C.pink : C.blue); }
+    }
+    // an enormous V-taper torso
+    D.torso(q, { chestW: 30, waistW: 19, hipW: 19, pad: 10, trap: 13, neck: 10 }, C.skin);
+    MUSC.front(D, q, C.skin, { w: 1.32 }); MUSC.back(D, q, C.skin, { w: 1.32 });
+    if (D.on) { const g = D.g, G = g.createRadialGradient(c.x + D.lx * 8, c.y - 6, 2, c.x, c.y, 40); G.addColorStop(0, 'rgba(255,255,255,0.16)'); G.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = G; g.beginPath(); g.ellipse(c.x, c.y + 4, 36, 32, 0, 0, TAU); g.fill(); }   // baby-oil sheen
+    // cropped metallic sequin jacket: huge padded shoulders, a towering popped collar, open over the chest
+    for (const sg of [-1, 1]) {
+      const s = q[sg < 0 ? 'sL' : 'sR'], pts = F ? [[s.x - sg * 8, s.y - 8], [s.x + sg * 14, s.y - 4], [s.x + sg * 16, s.y + 14], [c.x + sg * 30, c.y + 10], [c.x + sg * 24, c.y + 14], [c.x + sg * 20, c.y - 12]] : [[s.x - sg * 10, s.y - 8], [s.x + sg * 14, s.y - 4], [s.x + sg * 16, s.y + 14], [c.x + sg * 30, c.y + 12], [c.x + sg * 2, c.y + 14], [c.x + sg * 2, c.y - 18]];
+      D.smooth(pts, { c: C.blue, k: 'metal' }, null, 2);
+      D.smooth([[s.x - sg * 6, s.y - 10], [s.x + sg * 16, s.y - 8], [s.x + sg * 20, s.y + 6], [s.x + sg * 8, s.y + 6]], { c: '#e8ecf4', k: 'metal' }, null, 2);   // padded shoulder
+      if (D.on) for (let i = 0; i < 18; i++) { const t = (i * 0.37) % 1, u = (i * 0.61) % 1, x = lerp(lerp(pts[0][0], pts[2][0], t), lerp(pts[5][0], pts[3][0], t), u), y = lerp(lerp(pts[0][1], pts[3][1], t), lerp(pts[5][1], pts[2][1], t), u); D.dot(x, y, 1.1, (T * 0.3 + i) % 6 < 1 ? '#ffffff' : '#9afff0', 0.95); }
+      if (D.on) D.line([pts[5], pts[4], pts[3]], D.ink * 1.8, C.pink, 0.95);
+      // the popped collar standing up behind the neck
+      D.poly([[q.neck.x + sg * 4, q.neck.y + 8], [q.neck.x + sg * 22, q.neck.y - 18], [q.neck.x + sg * 26, q.neck.y - 4], [q.neck.x + sg * 14, q.neck.y + 10]], { c: C.pink, k: 'metal' }, { lw: 0.7 });
+    }
+    if (!F && D.on) { D.g.save(); D.g.translate(c.x, c.y + 8); D.g.fillStyle = C.gold; D.g.font = '900 10px ' + FONT; D.g.textAlign = 'center'; D.g.fillText('THUNDER', 0, 0); D.g.restore(); this.bolt(D, { x: c.x - 10, y: c.y + 12 }, { x: c.x + 10, y: c.y + 30 }, 7, C.pink); }
+    // lightning trunks and the colossal gold championship belt
+    for (const sg of [-1, 1]) D.poly([[h.x, h.y - 12], [h.x + sg * 20, h.y - 12], [h.x + sg * 18, h.y + 12], [h.x, h.y + 16]], { c: sg < 0 ? C.blue : C.pink, k: 'gloss' });
+    D.poly([[h.x - 22, h.y - 18], [h.x + 22, h.y - 18], [h.x + 22, h.y - 9], [h.x - 22, h.y - 9]], { c: '#2a1a10', k: 'soft' });
+    if (F) {
+      D.poly([[h.x - 15, h.y - 25], [h.x - 6, h.y - 29], [h.x + 6, h.y - 29], [h.x + 15, h.y - 25], [h.x + 16, h.y - 6], [h.x + 6, h.y - 1], [h.x - 6, h.y - 1], [h.x - 16, h.y - 6]], GD, { lw: 0.9 });
+      for (const sg of [-1, 1]) D.ell(h.x + sg * 19, h.y - 14, 4.5, 6, 0, GD, { lw: 0.6 });
+      D.ball(h.x, h.y - 15, 5, { c: C.pink, k: 'gem' }, { lw: 0.6 });
+      if (D.on) { D.glow(h.x, h.y - 15, 12, C.gold, 0.5); D.g.save(); D.g.translate(h.x, h.y - 5); if (D.front) D.g.scale(-1, 1); D.g.fillStyle = '#4a2a08'; D.g.font = '900 4.6px ' + FONT; D.g.textAlign = 'center'; D.g.fillText('WORLD CHAMPION', 0, 0); D.g.restore(); for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; D.dot(h.x + Math.cos(a) * 9, h.y - 15 + Math.sin(a) * 7, 1, '#fff6c8'); } }
+    }
+    // gigantic arms: taped wrists, veins, a fist the size of a head
+    const arm = sd => {
+      D.arm(q, sd, { arm: 13, fore: 11, fist: 11, c: C.skin, cf: C.skin, bracer: { c: C.tape, k: 'soft' }, hand: C.skin, bul: 0.34 });
+      MUSC.arm(D, q, sd, C.skin, { w: 1.55 });
+      if (D.on) { const s = q['s' + sd], e = q['e' + sd], m = lerpPt(s, e, 0.55); D.curve([[m.x - 4, m.y - 6], [m.x - 1, m.y], [m.x - 3, m.y + 6]], 1.1, tone(C.skin, -0.35), 0.7); }
+    };
+    const strands = () => { for (const i of [-2, -1, 1, 2]) { const ch = D.chain('mh' + i); if (ch) { D.ribbon(ch, 8, 3, { c: Math.abs(i) > 1 ? C.hair2 : C.hair, k: 'gloss' }); if (D.on) for (let k2 = 1; k2 < ch.length - 1; k2++) D.line([[ch[k2][0] - 3, ch[k2][1]], [ch[k2][0] + 3, ch[k2][1] + 2]], 0.8, '#ffb8f0', 0.6); } } };   // crimped waves
+    const head = () => {
+      if (F) strands();
+      D.neck(q, 11, C.skin);
+      D.poly(HEAD.pts(hd, r, { jaw: 1.18, chin: 1.08, cheek: 1.05 }), C.skin);
+      if (F) {
+        HEAD.face(D, hd, r, { iris: '#3a6a9a', tilt: 0.1, mouthW: 0.3, browW: 1.8, browY: 0.02 });
+        // star-shaped shades
+        for (const sg of [-1, 1]) { const x = hd.x + sg * r * 0.4, y = hd.y + r * 0.02, pts = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.16 : r * 0.34; pts.push([x + Math.cos(a) * rr, y + Math.sin(a) * rr]); } D.poly(pts, { c: '#14102a', k: 'gloss' }, { lw: 0.6 }); if (D.on) D.dot(x - r * 0.1, y - r * 0.1, r * 0.05, C.pink, 0.9); }
+        if (D.on) D.line([[hd.x - r * 0.08, hd.y], [hd.x + r * 0.08, hd.y]], 1.2, C.gold);
+        // huge open-mouthed roar and a braided black goatee
+        if (D.on) { D.flat([[hd.x - r * 0.28, hd.y + r * 0.52], [hd.x + r * 0.28, hd.y + r * 0.52], [hd.x + r * 0.2, hd.y + r * 0.78], [hd.x - r * 0.2, hd.y + r * 0.78]], '#3a0a0a'); D.line([[hd.x - r * 0.24, hd.y + r * 0.55], [hd.x + r * 0.24, hd.y + r * 0.55]], r * 0.06, '#f4f0e8'); }
+        if (D.on) D.poly([[hd.x + r * 0.55, hd.y + r * 0.38], [hd.x + r * 0.62, hd.y + r * 0.5], [hd.x + r * 0.7, hd.y + r * 0.38], [hd.x + r * 0.62, hd.y + r * 0.26]], { c: '#ffe8ff', k: 'gem' }, { lw: 0.3 });   // a glitter star on the cheek
+      }
+      // a huge crimped mane: teased high on top, cascading past the shoulders, magenta fading to violet
+      // a huge teased, crimped mane: spiky volume on top, thick curtains falling past the shoulders
+      const mp = [];
+      for (let i = 0; i <= 22; i++) { const t = i / 22, a = Math.PI * (0.92 + 1.16 * t), rr = r * (1.55 + 0.45 * (i % 2) + 0.15 * Math.sin(T * 0.08 + i)); mp.push([hd.x + Math.cos(a) * rr * 1.08, hd.y - r * 0.35 + Math.sin(a) * rr]); }
+      const side = sg => [[hd.x + sg * r * 1.6, hd.y + r * 0.2], [hd.x + sg * r * 1.85, hd.y + r * 1.2], [hd.x + sg * r * 1.55, hd.y + r * 2.4], [hd.x + sg * r * 1.2, hd.y + r * 1.9], [hd.x + sg * r * 1.05, hd.y + r * 0.6]];
+      if (F) { D.poly(side(-1).reverse().concat(mp).concat(side(1)).concat([[hd.x + r * 0.95, hd.y - r * 0.35], [hd.x + r * 0.5, hd.y - r * 0.62], [hd.x + r * 0.2, hd.y - r * 0.45], [hd.x - r * 0.1, hd.y - r * 0.68], [hd.x - r * 0.5, hd.y - r * 0.5], [hd.x - r * 0.95, hd.y - r * 0.35]]), { c: C.hair, k: 'gloss' }, { lw: 0.9 }); }
+      else D.poly(mp.concat([[hd.x + r * 1.6, hd.y + r * 2.4], [hd.x, hd.y + r * 2.7], [hd.x - r * 1.6, hd.y + r * 2.4]]), { c: C.hair, k: 'gloss' }, { lw: 0.9 });
+      if (D.on) { const gg = D.g, G = gg.createLinearGradient(0, hd.y - r * 2, 0, hd.y + r * 2.6); G.addColorStop(0, 'rgba(122,42,216,0)'); G.addColorStop(1, 'rgba(122,42,216,0.75)'); gg.fillStyle = G; gg.beginPath(); for (let k2 = 0; k2 < mp.length; k2++) k2 ? gg.lineTo(mp[k2][0], mp[k2][1]) : gg.moveTo(mp[k2][0], mp[k2][1]); gg.lineTo(hd.x + r * 1.6, hd.y + r * 2.4); gg.lineTo(hd.x - r * 1.6, hd.y + r * 2.4); gg.closePath(); if (!F) gg.fill();
+        for (let k2 = 0; k2 < 12; k2++) { const t = k2 / 11, a = Math.PI * (0.95 + 1.1 * t), rr = r * 1.3; D.curve([[hd.x + Math.cos(a) * rr * 0.6, hd.y - r * 0.35 + Math.sin(a) * rr * 0.6], [hd.x + Math.cos(a) * rr + 2, hd.y - r * 0.35 + Math.sin(a) * rr + 2], [hd.x + Math.cos(a) * rr * 1.3, hd.y - r * 0.35 + Math.sin(a) * rr * 1.3]], 0.9, '#ffb8f0', 0.55); } }
+      if (!F) strands();
+      if (D.on) D.glow(hd.x, hd.y - r * 1.2, r * 0.8, C.pink, 0.2 + 0.4 * hype);
+    };
+    if (F) { head(); arm('L'); arm('R'); }
+    else { arm('L'); arm('R'); head(); }
+    if (D.on && hype > 0.2) for (let i = 0; i < 6; i++) { const a = T * 0.05 + i, x = c.x + Math.cos(a) * 50, y = c.y - 20 + Math.sin(a * 1.3) * 60; D.dot(x, y, 2, ['#ff3ad8', '#ffe14a', '#3ad0ff'][i % 3], 0.9 * hype); }   // hype confetti
   },
 };
 
@@ -6198,7 +6477,7 @@ const FEM = {
   /** smooth closed outline of one breast: the upper slope rises out of the chest wall, the weight sits low */
   breastPts(c, sg, o, J) {
     const rx = o.rx, ry = o.ry, cx = c.x + sg * (rx + o.gap), cy = o.cy;
-    const jx = J.x * 0.4, jy = J.y * 0.55;
+    const jx = J.x * 0.55, jy = J.y * 0.75;
     const P = (x, y, w) => [x + jx * w, y + jy * w];   // w: how much of the soft tissue follows the spring
     return spline([
       P(c.x + sg * rx * 0.55, cy - ry * 1.85, 0),          // high on the chest: where the slope begins
@@ -6218,7 +6497,7 @@ const FEM = {
     if (!D.front) return;
     const J = f.jig || { x: 0, y: 0 }, c = q.chest, sz = o.size || 1, k = c.k || 1;
     const S = { rx: 6.5 * sz * k, ry: 7.1 * sz * k, gap: -0.35 * k, cy: c.y + (2.2 + sz * 2.6) * k };
-    const shapes = [-1, 1].map(sg => ({ sg, pts: FEM.breastPts(c, sg, S, J), cx: c.x + sg * (S.rx + S.gap) + J.x * 0.4, cy: S.cy + J.y * 0.55 }));
+    const shapes = [-1, 1].map(sg => { const Js = { x: J.x, y: J.y + sg * (J.r || 0) }, Ss = Object.assign({}, S, { ry: S.ry * (1 + (J.s || 0)) }); return { sg, pts: FEM.breastPts(c, sg, Ss, Js), cx: c.x + sg * (S.rx + S.gap) + Js.x * 0.4, cy: S.cy + Js.y * 0.55 }; });
     if (D.path) { for (const b of shapes) polyPath(D.g, b.pts); return; }
     const g = D.g, sk = o.skin, rx = S.rx, ry = S.ry, lx = D.lx;
     // soft cast shadow of the bust on the ribs and the shadowed cleavage valley
@@ -6424,7 +6703,7 @@ const FEM = {
  *  plate, hubcap buckler and a sawed-off double-barrel carried on the shoulder
  * ------------------------------------------------------------------------- */
 ART.rust = {
-  sw: 30, scale: 1.05,
+  sw: 34, scale: 1.12,
   hold: { hR: [3, -146, 0.1, 1], eR: [14, -124, 0.05, 1] },
   C: { skin: '#b67f58', cloth: '#bba882', vest: '#34302d', tread: '#1d1b1a', plate: '#9a4a22', plateHi: '#d0773a', pants: '#5e5640', boot: '#2a1e16',
        scarf: '#a8241a', metal: '#8e949e', brass: '#c8a050', hair: '#241812', shell: '#b8321e', gun: '#3c4048', wood: '#5a3418' },
@@ -6475,6 +6754,7 @@ ART.rust = {
     D.ell(cx, cy, r * 0.72, r * 0.62, a, { c: '#8a929e', k: 'metal' }, { lw: 0.6 });
     if (D.on) for (let i = 0; i < 6; i++) { const b = a + i / 6 * TAU; D.line([[cx + Math.cos(b) * r * 0.2, cy + Math.sin(b) * r * 0.18], [cx + Math.cos(b) * r * 0.68, cy + Math.sin(b) * r * 0.58]], 1.4 * m.k, '#5a606a', 0.9); }
     D.ball(cx, cy, r * 0.2, { c: '#d8dce4', k: 'metal' }, { lw: 0.6 });
+    for (let i = 0; i < 8; i++) { const b = a + i / 8 * TAU, ex = Math.cos(b), ey = Math.sin(b) * 0.86; D.poly([[cx + ex * r * 0.92 - ey * 2, cy + ey * r * 0.92 + ex * 2], [cx + ex * r * 1.45, cy + ey * r * 1.45], [cx + ex * r * 0.92 + ey * 2, cy + ey * r * 0.92 - ex * 2]], { c: '#c8ccd4', k: 'metal' }, { lw: 0.5 }); }
     if (D.on) { D.dot(cx + r * 0.4, cy - r * 0.3, 1.6 * m.k, '#9a4a22', 0.8); D.dot(cx - r * 0.5, cy + r * 0.2, 1.2 * m.k, '#9a4a22', 0.7); }
   },
   pipes(D, q, F) {
@@ -6490,88 +6770,91 @@ ART.rust = {
     }
   },
   paint(D, q, f, p) {
-    const C = this.C, T = D.T, F = D.front, hd = q.head, r = 12.4 * hd.k, h = q.hip, c = q.chest, M = { c: C.metal, k: 'metal' };
-    const s1 = D.chain('s1'), s2 = D.chain('s2');
-    if (F && s1) D.ribbon(s1, 4, 1.5, C.scarf, { wob: true });
-    // dusty cargo trousers, scrap knee plates, heavy boots, shell pouch on the thigh
-    D.legs(q, { c: C.pants, boot: C.boot, bootTop: 0.5, thigh: 12.5, knee: 9.4, ankle: 7, foot: 10 });
+    const C = this.C, T = D.T, F = D.front, hd = q.head, r = 13 * hd.k, h = q.hip, c = q.chest, M = { c: C.metal, k: 'metal' }, RU = { c: C.plate, k: 'metal' };
+    const s1 = D.chain('s1'), s2 = D.chain('s2'), BLOOD = '#7a0a0a';
+    if (F && s1) D.ribbon(s1, 4.5, 1.6, C.scarf, { wob: true });
+    // massive legs: cargo trousers, nail-studded tire greaves, steel-capped boots
+    D.legs(q, { c: C.pants, boot: C.boot, bootTop: 0.55, thigh: 14.5, knee: 10.5, ankle: 8, foot: 11.5, bul: 0.25 });
     for (const sd of ['L', 'R']) {
-      const sg = sd === 'L' ? -1 : 1, k = q['k' + sd];
-      D.poly([[k.x - 7 * k.k, k.y - 9 * k.k], [k.x + 7 * k.k, k.y - 9 * k.k], [k.x + 8 * k.k, k.y + 3 * k.k], [k.x, k.y + 7 * k.k], [k.x - 8 * k.k, k.y + 3 * k.k]], { c: C.plate, k: 'metal' }, { lw: 0.8 });
-      if (D.on) { D.dot(k.x - 4 * k.k, k.y - 5 * k.k, 1.2, '#2a2a2a'); D.dot(k.x + 4 * k.k, k.y - 5 * k.k, 1.2, '#2a2a2a'); D.line([[k.x - 6 * k.k, k.y - 7 * k.k], [k.x - 6 * k.k, k.y + 4 * k.k]], 1.6 * k.k, '#2a1e16'); }
-      if (sd === 'R') { const hp = { x: h.x + 12, y: h.y }, t = lerpPt(hp, k, 0.35); D.poly([[t.x - 6, t.y - 6], [t.x + 6, t.y - 6], [t.x + 6, t.y + 7], [t.x - 6, t.y + 7]], { c: '#4a3424', k: 'soft' }, { lw: 0.8 }); if (D.on) for (let i = 0; i < 3; i++) D.poly([[t.x - 4.5 + i * 3.2, t.y - 9], [t.x - 2.5 + i * 3.2, t.y - 9], [t.x - 2.5 + i * 3.2, t.y - 5], [t.x - 4.5 + i * 3.2, t.y - 5]], { c: C.shell, k: 'flat' }, { lw: 0.5 }); }
+      const k = q['k' + sd], ft = q['f' + sd], g0 = lerpPt(k, ft, 0.18), g1 = lerpPt(k, ft, 0.6);
+      D.poly([[g0.x - 10 * k.k, g0.y - 4], [g0.x + 10 * k.k, g0.y - 4], [g1.x + 9 * k.k, g1.y], [g1.x - 9 * k.k, g1.y]], { c: C.vest, k: 'soft' }, { lw: 0.8 });
+      if (D.on) for (let i = 0; i < 4; i++) { const m = lerpPt(g0, g1, (i + 0.5) / 4); for (const sg of [-1, 1]) D.poly([[m.x + sg * 5 - 1.3, m.y], [m.x + sg * 5, m.y - 4], [m.x + sg * 5 + 1.3, m.y]], { c: '#c8ccd4', k: 'metal' }, { lw: 0.3 }); }
+      D.poly([[k.x - 9 * k.k, k.y - 10 * k.k], [k.x + 9 * k.k, k.y - 10 * k.k], [k.x + 10 * k.k, k.y + 3 * k.k], [k.x, k.y + 8 * k.k], [k.x - 10 * k.k, k.y + 3 * k.k]], RU, { lw: 0.8 });
+      D.poly([[k.x - 2 * k.k, k.y - 2 * k.k], [k.x, k.y - 12 * k.k], [k.x + 2 * k.k, k.y - 2 * k.k]], M, { lw: 0.4 });                       // knee spike
+      D.poly([[ft.x - 9, ft.y - 7], [ft.x + 9, ft.y - 7], [ft.x + 11, ft.y + 3], [ft.x - 11, ft.y + 3]], M, { lw: 0.7 });                     // steel toecaps
     }
-    // body: sweat-stained undershirt under a tire-tread vest
-    D.torso(q, { chestW: 21, waistW: 15, hipW: 16, pad: 6 }, C.cloth);
-    const tread = pts => { D.smooth(pts, C.vest, null, 2); };
+    // a hulking scarred torso under the armour
+    D.torso(q, { chestW: 25, waistW: 19, hipW: 18, pad: 8, trap: 10, neck: 8 }, C.skin);
+    MUSC.front(D, q, C.skin, { w: 1.12 }); MUSC.back(D, q, C.skin, { w: 1.12 });
+    if (D.on) {
+      // old stitched gashes and a bloody handprint
+      const sc = F ? [[c.x - 18, c.y + 18, c.x - 4, c.y + 30], [c.x + 6, c.y + 22, c.x + 18, c.y + 12]] : [[c.x - 16, c.y - 6, c.x + 4, c.y + 14], [c.x + 8, c.y + 18, c.x + 20, c.y + 4]];
+      for (const [x0, y0, x1, y1] of sc) { D.line([[x0, y0], [x1, y1]], 1.6, '#7a3a2a', 0.9); for (let i = 1; i < 6; i++) { const t = i / 6, x = lerp(x0, x1, t), y = lerp(y0, y1, t), nx = -(y1 - y0) / 30, ny = (x1 - x0) / 30; D.line([[x - nx * 3, y - ny * 3], [x + nx * 3, y + ny * 3]], 0.9, '#2a1a14', 0.9); } }
+      const hx = F ? c.x + 8 : c.x - 10, hy = F ? h.y - 20 : c.y + 6;
+      D.ell(hx, hy, 5, 6, 0.2, { c: BLOOD, k: 'flat' }, { ink: false, noAO: true }); for (let i = -2; i <= 2; i++) D.line([[hx + i * 2.4, hy - 4], [hx + i * 3, hy - 12 + Math.abs(i)]], 2.2, BLOOD, 0.85);
+    }
+    // spiked car-bumper breastplate on chains and a tire-tread pauldron harness
     if (F) {
-      for (const sg of [-1, 1]) {
-        const s = q[sg < 0 ? 'sL' : 'sR'];
-        tread([[s.x - sg * 5, s.y - 5], [c.x + sg * 7, c.y - 15], [c.x + sg * 8, h.y - 6], [h.x + sg * 17, h.y - 2], [c.x + sg * 22, c.y + 6], [s.x + sg * 6, s.y + 4]]);
-        if (D.on) for (let i = 0; i < 6; i++) { const y = c.y - 10 + i * 7.5, x0 = c.x + sg * 10, x1 = c.x + sg * 19; D.line([[x0, y], [lerp(x0, x1, 0.5), y + 3], [x1, y]], 1.6, C.tread, 0.9); }
-      }
-      // rusted car-door chest plate with a faded racing stripe and bolts
-      D.poly([[c.x + 2, c.y - 13], [c.x + 19, c.y - 10], [c.x + 18, c.y + 10], [c.x + 3, c.y + 12]], { c: C.plate, k: 'metal' }, { lw: 0.9 });
-      if (D.on) {
-        D.flat([[c.x + 4, c.y - 4], [c.x + 18.5, c.y - 2], [c.x + 18.3, c.y + 1.5], [c.x + 3.6, c.y - 0.5]], rgba('#e8d8b0', 0.55));
-        for (const [x, y] of [[4, -10], [16, -8], [16, 8], [5, 9]]) D.dot(c.x + x, c.y + y, 1.2, '#2a2420');
-        D.dot(c.x + 12, c.y + 5, 2.2, rgba('#5a2a10', 0.8)); D.dot(c.x + 8, c.y - 7, 1.6, rgba('#d0773a', 0.6));
-      }
+      D.poly([[c.x - 22, c.y - 8], [c.x + 22, c.y - 8], [c.x + 24, c.y + 2], [c.x + 18, c.y + 8], [c.x - 18, c.y + 8], [c.x - 24, c.y + 2]], { c: '#b8bec8', k: 'metal' });
+      if (D.on) { D.line([[c.x - 22, c.y - 3], [c.x + 22, c.y - 3]], 1.4, '#5a606a', 0.9); D.flat([[c.x - 6, c.y - 6], [c.x + 6, c.y - 6], [c.x + 5, c.y + 6], [c.x - 5, c.y + 6]], rgba('#6a3010', 0.6)); for (const sg of [-1, 1]) D.line([[c.x + sg * 22, c.y - 6], [q[sg < 0 ? 'sL' : 'sR'].x - sg * 2, q.sL.y - 4]], 2.4, '#5a5e66', 1); }
+      for (let i = -3; i <= 3; i++) { const x = c.x + i * 7; D.poly([[x - 2.2, c.y - 8], [x, c.y - 17 - (i % 2 ? 0 : 3)], [x + 2.2, c.y - 8]], { c: '#d8dce4', k: 'metal' }, { lw: 0.5 }); }
     } else {
-      D.torso(q, { chestW: 22, waistW: 16, hipW: 17, pad: 6 }, C.vest);
-      if (D.on) for (let i = 0; i < 8; i++) { const y = c.y - 14 + i * 7; D.line([[c.x - 18, y], [c.x, y + 4], [c.x + 18, y]], 1.6, C.tread, 0.85); }
-      // a bolted licence plate guards the spine
-      D.poly([[c.x - 11, c.y - 2], [c.x + 11, c.y - 2], [c.x + 11, c.y + 10], [c.x - 11, c.y + 10]], { c: '#c8b878', k: 'metal' }, { lw: 0.9 });
-      if (D.on) { D.g.save(); D.g.translate(c.x, c.y + 6.5); D.g.fillStyle = '#5a2a14'; D.g.font = '800 8px ' + FONT; D.g.textAlign = 'center'; D.g.fillText('RUST', 0, 0); D.g.restore(); }
+      D.poly([[c.x - 20, c.y - 16], [c.x + 20, c.y - 16], [c.x + 16, c.y + 12], [c.x - 16, c.y + 12]], { c: C.vest, k: 'soft' });
+      if (D.on) for (let i = 0; i < 5; i++) { const y = c.y - 12 + i * 6; D.line([[c.x - 16, y], [c.x, y + 3], [c.x + 16, y]], 1.6, C.tread, 0.9); }
+      for (let i = 0; i < 5; i++) { const y = c.y - 14 + i * 7; D.poly([[c.x - 2, y], [c.x, y - 7], [c.x + 2, y]], { c: '#d8dce4', k: 'metal' }, { lw: 0.4 }); }   // spine spikes
+      if (D.on) { D.g.save(); D.g.translate(c.x, c.y + 20); D.g.fillStyle = BLOOD; D.g.font = '900 9px ' + FONT; D.g.textAlign = 'center'; D.g.fillText('NO MERCY', 0, 0); D.g.restore(); }
     }
-    // shell bandolier: left shoulder to right hip
-    const bA = { x: q.sL.x + 3, y: q.sL.y - 2 }, bB = { x: h.x + 15, y: h.y - 4 };
-    D.stick(bA, bB, 3.6, { c: '#4a3424', k: 'soft' });
-    if (D.on) for (let i = 1; i < 8; i++) { const t = lerpPt(bA, bB, i / 8.5); D.poly([[t.x - 1.7, t.y - 4.5], [t.x + 1.7, t.y - 4.5], [t.x + 1.7, t.y + 0.5], [t.x - 1.7, t.y + 0.5]], { c: C.shell, k: 'flat' }, { lw: 0.6 }); D.poly([[t.x - 1.7, t.y + 0.5], [t.x + 1.7, t.y + 0.5], [t.x + 1.7, t.y + 2.2], [t.x - 1.7, t.y + 2.2]], { c: C.brass, k: 'flat' }, { lw: 0.4 }); }
-    // belt and buckle
-    D.poly([[h.x - 17, h.y - 12], [h.x + 17, h.y - 12], [h.x + 17, h.y - 5], [h.x - 17, h.y - 5]], { c: '#3a2618', k: 'soft' });
-    if (F) { D.poly([[h.x - 5, h.y - 13], [h.x + 5, h.y - 13], [h.x + 5, h.y - 4], [h.x - 5, h.y - 4]], { c: C.brass, k: 'metal' }, { lw: 0.8 }); }
+    // shell bandolier and a trophy chain of dog tags and keys
+    const bA = { x: q.sL.x + 3, y: q.sL.y - 2 }, bB = { x: h.x + 16, y: h.y - 4 };
+    D.stick(bA, bB, 3.8, { c: '#4a3424', k: 'soft' });
+    if (D.on) for (let i = 1; i < 8; i++) { const t = lerpPt(bA, bB, i / 8.5); D.poly([[t.x - 1.8, t.y - 4.6], [t.x + 1.8, t.y - 4.6], [t.x + 1.8, t.y + 0.6], [t.x - 1.8, t.y + 0.6]], { c: C.shell, k: 'flat' }, { lw: 0.5 }); }
+    if (F && D.on) for (let i = 0; i < 7; i++) { const a = Math.PI * (0.2 + i * 0.1), x = c.x + Math.cos(a) * 15, y = q.neck.y + 4 + Math.sin(a) * 10; D.dot(x, y, 1, '#8a8e96'); D.poly([[x - 1.6, y + 1], [x + 1.6, y + 1], [x + 1.6, y + 5], [x - 1.6, y + 5]], { c: i % 3 ? '#b8bcc4' : C.brass, k: 'metal' }, { lw: 0.3 }); }
+    // belt with a skull buckle, hanging chain
+    D.poly([[h.x - 18, h.y - 13], [h.x + 18, h.y - 13], [h.x + 18, h.y - 5], [h.x - 18, h.y - 5]], { c: '#3a2618', k: 'soft' });
+    if (F) { D.ball(h.x, h.y - 9, 5, { c: '#d8d0bc', k: 'metal' }, { lw: 0.6 }); if (D.on) { D.dot(h.x - 1.8, h.y - 10, 1.2, '#1a0a0a'); D.dot(h.x + 1.8, h.y - 10, 1.2, '#1a0a0a'); D.line([[h.x - 2, h.y - 6.5], [h.x + 2, h.y - 6.5]], 0.8, '#1a0a0a'); } }
+    if (D.on) D.curve([[h.x - 16, h.y - 6], [h.x - 10, h.y + 6], [h.x - 2, h.y - 4]], 1.6, '#8a8e96');
     if (!F) this.pipes(D, q, F);
-    // tire-chunk shoulder pads (both sides)
+    // spiked tire-chunk shoulder armour
     const pad = sd => {
       const s = q['s' + sd], sg = sd === 'L' ? -1 : 1;
-      D.smooth([[s.x - sg * 6, s.y - 8], [s.x + sg * 8, s.y - 9], [s.x + sg * 15, s.y - 1], [s.x + sg * 14, s.y + 9], [s.x + sg * 4, s.y + 6], [s.x - sg * 5, s.y + 1]], { c: C.vest, k: 'soft' }, null, 2);
-      if (D.on) for (let i = 0; i < 4; i++) D.line([[s.x - sg * 2 + sg * i * 4, s.y - 7], [s.x + sg * i * 4 + sg * 1, s.y + 4]], 1.8, C.tread, 0.9);
-      D.ball(s.x + sg * 5, s.y - 2, 1.8, M, { lw: 0.5 });
+      D.smooth([[s.x - sg * 7, s.y - 10], [s.x + sg * 10, s.y - 11], [s.x + sg * 18, s.y - 1], [s.x + sg * 16, s.y + 11], [s.x + sg * 4, s.y + 8], [s.x - sg * 6, s.y + 1]], { c: C.vest, k: 'soft' }, null, 2);
+      if (D.on) for (let i = 0; i < 4; i++) D.line([[s.x - sg * 3 + sg * i * 5, s.y - 9], [s.x + sg * i * 5 + sg * 1, s.y + 5]], 2, C.tread, 0.9);
+      for (let i = 0; i < 3; i++) { const bx = s.x + sg * (2 + i * 6), by = s.y - 10 + i * 2; D.poly([[bx - 2.2, by + 1], [bx + sg * 2, by - 11 + i], [bx + 2.2, by + 1]], { c: '#d8dce4', k: 'metal' }, { lw: 0.5 }); }
     };
     const arm = sd => {
-      D.arm(q, sd, { arm: 8.6, fore: 7.2, fist: 7.6, c: C.skin, cf: C.skin, bracer: sd === 'R' ? { c: C.cloth, k: 'soft' } : { c: '#4a3424', k: 'soft' }, hand: '#4a3a2a' });
-      const e = q['e' + sd], s = q['s' + sd];
-      if (D.on) { const m = lerpPt(s, e, 0.5); D.curve([[m.x - 4, m.y - 4], [m.x, m.y], [m.x + 3, m.y + 5]], 0.9, '#7a4a32', 0.6); }   // old scar
+      D.arm(q, sd, { arm: 10.5, fore: 9, fist: 9, c: C.skin, cf: C.skin, bracer: sd === 'R' ? { c: C.cloth, k: 'soft' } : { c: '#4a3424', k: 'soft' }, hand: '#4a3a2a', bul: 0.26 });
+      MUSC.arm(D, q, sd, C.skin, { w: 1.2 });
+      const s = q['s' + sd], e = q['e' + sd];
+      if (sd === 'R' && D.on) {   // barbed wire coiled round the upper arm
+        for (let i = 0; i < 5; i++) { const m = lerpPt(s, e, 0.25 + i * 0.12), a = Math.atan2(e.y - s.y, e.x - s.x) + Math.PI / 2; D.line([[m.x + Math.cos(a) * 9, m.y + Math.sin(a) * 9 - 2], [m.x - Math.cos(a) * 9, m.y - Math.sin(a) * 9 + 2]], 1, '#8a8e96'); D.line([[m.x - 1.5, m.y - 2], [m.x + 1.5, m.y + 2]], 0.9, '#c8ccd4'); }
+      }
       if (sd === 'L') this.hubcap(D, q);
     };
     const head = () => {
-      D.neck(q, 6, C.skin);
+      D.neck(q, 9, C.skin);
       if (F) {
-        D.poly(HEAD.pts(hd, r, { jaw: 1.1, chin: 1.0, cheek: 1.02 }), C.skin);
-        // stubble shadow over the jaw
-        if (D.on) D.flat(HEAD.pts(hd, r, { jaw: 1.1, chin: 1.0 }).filter(pt => pt[1] > hd.y + r * 0.25), rgba('#2a1810', 0.5));
-        HEAD.face(D, hd, r, { iris: '#7a8a5a', tilt: 0.3, browW: 1.7, browY: 0.02, mouthW: 0.22 });
+        D.poly(HEAD.pts(hd, r, { jaw: 1.16, chin: 1.02, cheek: 1.05 }), C.skin);
+        // burn scar over half the face
+        if (D.on) D.flat([[hd.x + r * 0.15, hd.y - r * 0.8], [hd.x + r * 0.95, hd.y - r * 0.5], [hd.x + r * 0.9, hd.y + r * 0.5], [hd.x + r * 0.4, hd.y + r * 0.8], [hd.x + r * 0.2, hd.y + r * 0.2]], rgba('#9a4a3a', 0.45));
+        D.flat(HEAD.pts(hd, r, { jaw: 1.16, chin: 1.02 }).filter(pt => pt[1] > hd.y + r * 0.3), rgba('#2a1810', 0.55));   // heavy stubble
+        HEAD.face(D, hd, r, { iris: '#c8a04a', tilt: 0.42, browW: 2.0, browY: 0.06, mouthW: 0.24 });
         if (D.on) {
-          D.line([[hd.x - r * 0.62, hd.y - r * 0.55], [hd.x - r * 0.28, hd.y + r * 0.42]], D.ink * 1.1, '#e8c0a0', 0.9);   // scar through the brow
-          D.line([[hd.x + r * 0.1, hd.y + r * 0.62], [hd.x + r * 0.32, hd.y + r * 0.6]], D.ink, '#3a1a10');               // grim set mouth
-          D.flat([[hd.x + r * 0.55, hd.y + r * 0.15], [hd.x + r * 0.85, hd.y + r * 0.05], [hd.x + r * 0.8, hd.y + r * 0.35]], rgba('#6a3a2a', 0.35));   // grime
+          D.flat([[hd.x - r * 0.62, hd.y - r * 0.22], [hd.x - r * 0.15, hd.y - r * 0.1], [hd.x - r * 0.2, hd.y + r * 0.2], [hd.x - r * 0.62, hd.y + r * 0.15]], rgba('#0a0606', 0.75));   // blacked-out war paint across the eyes
+          D.dot(hd.x - r * 0.38, hd.y + r * 0.03, r * 0.07, '#ffd890', 1);
+          D.line([[hd.x - r * 0.3, hd.y + r * 0.62], [hd.x + r * 0.3, hd.y + r * 0.6]], D.ink * 1.4, '#2a0a0a');   // snarl
+          for (let i = -2; i <= 2; i++) D.poly([[hd.x + i * r * 0.11 - r * 0.04, hd.y + r * 0.6], [hd.x + i * r * 0.11 + r * 0.04, hd.y + r * 0.6], [hd.x + i * r * 0.11, hd.y + r * 0.68]], '#e8e0c8', { lw: 0.3 });
+          for (const sg of [-1, 1]) D.line([[hd.x + sg * r * 0.1, hd.y - r * 0.95], [hd.x + sg * r * 0.15, hd.y - r * 0.6]], 1.2, '#7a3a2a');   // staples
+          for (let i = 0; i < 4; i++) D.line([[hd.x - r * 0.04, hd.y - r * (0.95 - i * 0.1)], [hd.x + r * 0.2, hd.y - r * (0.95 - i * 0.1)]], 0.8, '#c8ccd4');
         }
-        // close-cropped hair
-        D.smooth([[hd.x - r * 0.98, hd.y - r * 0.15], [hd.x - r * 0.9, hd.y - r * 0.78], [hd.x - r * 0.3, hd.y - r * 1.12], [hd.x + r * 0.4, hd.y - r * 1.1], [hd.x + r * 0.95, hd.y - r * 0.7], [hd.x + r * 0.98, hd.y - r * 0.15], [hd.x + r * 0.8, hd.y - r * 0.55], [hd.x, hd.y - r * 0.72], [hd.x - r * 0.8, hd.y - r * 0.55]], C.hair, null, 2);
-      } else {
-        D.poly(HEAD.pts(hd, r, { jaw: 1.06 }), C.skin);
-        D.smooth([[hd.x - r * 1.0, hd.y + r * 0.2], [hd.x - r * 0.95, hd.y - r * 0.75], [hd.x, hd.y - r * 1.12], [hd.x + r * 0.95, hd.y - r * 0.75], [hd.x + r * 1.0, hd.y + r * 0.2], [hd.x + r * 0.6, hd.y + r * 0.7], [hd.x - r * 0.6, hd.y + r * 0.7]], C.hair, null, 2);
-      }
-      // brass driving goggles pushed up on the forehead
-      const gy = hd.y - r * (F ? 0.66 : 0.45);
-      if (D.on) D.line([[hd.x - r * 1.02, gy + 1], [hd.x + r * 1.02, gy + 1]], 2.6 * hd.k, '#2a2420');
-      if (F) for (const sg of [-1, 1]) { D.ball(hd.x + sg * r * 0.4, gy, r * 0.3, { c: C.brass, k: 'metal' }); D.ball(hd.x + sg * r * 0.4, gy, r * 0.19, { c: '#e8a040', k: 'gem' }, { lw: 0.6 }); }
-      // the scarf wrapped at the throat
-      D.smooth([[q.neck.x - 8, q.neck.y - 2], [q.neck.x + 8, q.neck.y - 2], [q.neck.x + 10, q.neck.y + 7], [q.neck.x, q.neck.y + 10], [q.neck.x - 10, q.neck.y + 7]], C.scarf, null, 2);
+      } else D.poly(HEAD.pts(hd, r, { jaw: 1.12 }), C.skin);
+      // shaved skull with iron bolts and a crude crest of nails
+      for (const sg of [-1, 1]) D.ball(hd.x + sg * r * 0.72, hd.y - r * 0.5, r * 0.13, { c: '#9aa0aa', k: 'metal' }, { lw: 0.5 });
+      for (let i = -3; i <= 3; i++) { const x = hd.x + i * r * 0.12, y = hd.y - r * (1.02 - Math.abs(i) * 0.03); D.poly([[x - 1, y + 1], [x, y - r * 0.32], [x + 1, y + 1]], { c: '#a8aeb8', k: 'metal' }, { lw: 0.3 }); }
+      // the scarf, now a ragged blood-red rag
+      D.smooth([[q.neck.x - 9, q.neck.y - 2], [q.neck.x + 9, q.neck.y - 2], [q.neck.x + 11, q.neck.y + 7], [q.neck.x, q.neck.y + 10], [q.neck.x - 11, q.neck.y + 7]], C.scarf, null, 2);
     };
     if (F) { head(); pad('L'); pad('R'); arm('L'); arm('R'); this.shotgun(D, q, f); if (s2) D.ribbon(s2, 3.5, 1.2, tone(C.scarf, -0.15), { wob: true }); }
-    else { arm('L'); arm('R'); this.shotgun(D, q, f); pad('L'); pad('R'); head(); if (s1) D.ribbon(s1, 4, 1.5, C.scarf, { wob: true }); if (s2) D.ribbon(s2, 3.5, 1.2, tone(C.scarf, -0.15), { wob: true }); }
+    else { arm('L'); arm('R'); this.shotgun(D, q, f); pad('L'); pad('R'); head(); if (s1) D.ribbon(s1, 4.5, 1.6, C.scarf, { wob: true }); if (s2) D.ribbon(s2, 3.5, 1.2, tone(C.scarf, -0.15), { wob: true }); }
   },
 };
 
@@ -6580,7 +6863,7 @@ ART.rust = {
  * ------------------------------------------------------------------------- */
 {
   const S = ART.sigrun;
-  S.soft = { k: 0.3, d: 0.3, g: 0.4 };
+  S.soft = { k: 0.32, d: 0.32, g: 0.3 }; S.bust = 1.4;
   S.sw = 20;
   /** the valkyrie: a wide, grounded war-stance — spear raised high, shield forward, chin up, wings breathing */
   S.stance = function (p, T, f, mix, w) {
@@ -6612,8 +6895,8 @@ ART.rust = {
     if (F) FEM.pelvis(D, q, () => D.smooth([[h.x - 8, h.y - 2], [h.x + 8, h.y - 2], [h.x + 9 + wave(D.T, 2, 0.08), h.y + 40], [h.x - 9 + wave(D.T, 2, 0.08), h.y + 40]], C.blue, null, 2));
     FEM.legs(D, q, { c: C.skin, boot: ST, bootTop: 1.0 });
     for (const sd of ['L', 'R']) { const k = q['k' + sd]; D.ell(k.x, k.y - 2, 6.8 * k.k, 6.3 * k.k, 0, GD); }
-    FEM.sideBust(D, q, f, { skin: C.skin, size: 1.58, w: 18.6, cup: ST });
-    FEM.body(D, q, C.skin, { chestW: 13.5, bustW: 19.2, waistW: 9.2, hipW: 19.3 });
+    FEM.sideBust(D, q, f, { skin: C.skin, size: 1.4, w: 17.8, cup: ST });
+    FEM.body(D, q, C.skin, { chestW: 13.5, bustW: 18.2, waistW: 9.2, hipW: 19.3 });
     FEM.midriff(D, q, C.skin);
     FEM.rear(D, q, f, { skin: C.skin, fabric: ST, trim: C.gold, size: 1.02, cut: 0.3 });
     // armoured bikini bottom: V plate, gold belt, leather tassets
@@ -6623,7 +6906,7 @@ ART.rust = {
       for (const sg of [-1, 1]) for (let i = 0; i < 2; i++) { if (!F && i === 0) continue; const x = h.x + sg * (11 + i * 5 + (F ? 0 : 3)); D.poly([[x - 2.5, h.y - 7], [x + 2.5, h.y - 7], [x + 2.8 + sg * 2, h.y + 14], [x - 2.2 + sg * 2, h.y + 14]], C.leather, { lw: 0.7 }); }
     });
     // war-bikini top: steel cups that wrap the form, gold rim along a plunging neckline
-    FEM.bust(D, q, f, { skin: C.skin, size: 1.58, cover(D, sg, B) {
+    FEM.bust(D, q, f, { skin: C.skin, size: 1.4, cover(D, sg, B) {
       const L = B.neck(0.38, -0.28, -0.24);
       B.cup(L, ST);
       if (D.on) D.line(L, D.ink * 2.2, C.gold);
@@ -6721,8 +7004,29 @@ ART.vector.paint = function (D, q, f) {
     g.fillStyle = rgba(fc.hue ? mg : cy, lit * 0.35); g.fill();
     g.strokeStyle = rgba(fc.hue ? mg : cy, facing ? 0.55 + 0.45 * k : 0.18); g.lineWidth = (facing ? 1.4 : 0.8) / D.s * 1.6; g.stroke();
   }
+  // glowing vertices with a chromatic split on every visible edge
+  for (const fc of faces) { const p = fc.p; let ax = p[1][0] - p[0][0], ay = p[1][1] - p[0][1], bx = p[2][0] - p[0][0], by = p[2][1] - p[0][1]; if ((ax * by - ay * bx) * (F ? -1 : 1) <= 0) continue;
+    for (const [cc, off] of [['#ff3df0', -1.1], ['#00f0ff', 1.1]]) { g.strokeStyle = rgba(cc, 0.28); g.lineWidth = 0.8; g.beginPath(); g.moveTo(p[0][0] + off, p[0][1]); for (let i = 1; i < p.length; i++) g.lineTo(p[i][0] + off, p[i][1]); g.closePath(); g.stroke(); }
+    for (const v of p) { g.fillStyle = 'rgba(255,255,255,0.75)'; g.fillRect(v[0] - 0.9, v[1] - 0.9, 1.8, 1.8); } }
+  // a glowing core polyhedron spinning inside the chest
+  { const cc = { x: c.x, y: c.y - 2 }, R = 9, a0 = T * 0.06, pts = []; for (let i = 0; i < 6; i++) { const a2 = a0 + i / 6 * TAU; pts.push([cc.x + Math.cos(a2) * R, cc.y + Math.sin(a2) * R * 0.55 + (i % 2 ? -4 : 4)]); }
+    D.glow(cc.x, cc.y, 24, mg, 0.55); g.strokeStyle = '#ffffff'; g.lineWidth = 1; g.beginPath(); for (let i = 0; i < 6; i++) { g.moveTo(cc.x, cc.y - R * 1.2); g.lineTo(pts[i][0], pts[i][1]); g.lineTo(cc.x, cc.y + R * 1.2); g.lineTo(pts[(i + 1) % 6][0], pts[(i + 1) % 6][1]); } g.stroke(); }
+  // rotating wireframe cage around the whole body
+  { const cx0 = c.x, cy0 = (q.head.y + h.y) / 2, Rx = 52, Ry = 120, a0 = T * 0.008;
+    g.strokeStyle = rgba(cy, 0.22); g.lineWidth = 0.8; g.beginPath();
+    for (let m2 = 0; m2 < 6; m2++) { const a2 = a0 + m2 / 6 * Math.PI, sx = Math.cos(a2); for (let i = 0; i <= 16; i++) { const t = i / 16 * Math.PI, x = cx0 + Math.sin(t) * Rx * sx, y = cy0 - Math.cos(t) * Ry; i ? g.lineTo(x, y) : g.moveTo(x, y); } }
+    for (let l = 1; l < 5; l++) { const t = l / 5 * Math.PI, rr = Math.sin(t) * Rx, y = cy0 - Math.cos(t) * Ry; g.moveTo(cx0 + rr, y); g.ellipse(cx0, y, rr, rr * 0.18, 0, 0, TAU); }
+    g.stroke(); }
+  // orbiting tetrahedra
+  for (let i = 0; i < 3; i++) { const a2 = T * 0.03 + i * TAU / 3, dep = Math.sin(a2), x = c.x + Math.cos(a2) * 46, y = c.y - 30 + i * 26 + dep * 6, s2 = 6 * (1 + dep * 0.3), rot = T * 0.1 + i;
+    const vs = [[0, -1.3], [1.1, 0.7], [-1.1, 0.7]].map(([vx, vy]) => [x + (vx * Math.cos(rot) - vy * Math.sin(rot)) * s2, y + (vx * Math.sin(rot) + vy * Math.cos(rot)) * s2]);
+    g.fillStyle = rgba(i % 2 ? '#2a0a5a' : '#06223a', 0.8); g.strokeStyle = i % 2 ? mg : cy; g.lineWidth = 1.2; g.beginPath(); g.moveTo(vs[0][0], vs[0][1]); g.lineTo(vs[1][0], vs[1][1]); g.lineTo(vs[2][0], vs[2][1]); g.closePath(); g.fill(); g.stroke(); g.beginPath(); g.moveTo(vs[0][0], vs[0][1]); g.lineTo(x, y + s2 * 0.2); g.lineTo(vs[1][0], vs[1][1]); g.moveTo(x, y + s2 * 0.2); g.lineTo(vs[2][0], vs[2][1]); g.stroke(); }
+  // rising binary data and occasional glitch slices
+  g.font = '700 7px ' + FONT; for (let i = 0; i < 10; i++) { const ph = (T * 0.012 + i / 10) % 1; g.fillStyle = rgba(i % 2 ? cy : mg, 0.8 * Math.sin(ph * Math.PI)); g.fillText(i % 3 ? '1' : '0', c.x + Math.sin(i * 2.7) * 38, h.y + 60 - ph * 220); }
+  if ((T % 90) < 4) { const y = c.y - 40 + ((T * 37) % 120); g.fillStyle = rgba(mg, 0.35); g.fillRect(c.x - 40, y, 80, 3); g.fillStyle = rgba(cy, 0.35); g.fillRect(c.x - 34, y + 5, 70, 2); }
   // HUD-style visor and scanline sweep
   const hd = q.head;
+  for (let i = 0; i < 2; i++) { g.strokeStyle = rgba(i ? mg : cy, 0.7); g.lineWidth = 1; g.beginPath(); g.ellipse(hd.x, hd.y - 24 - i * 6, 14 + i * 5, 3.5 + i, Math.sin(T * 0.02 + i) * 0.2, 0, TAU); g.stroke(); }   // halo rings
   if (F) { D.neon([[hd.x - 8, hd.y - 2], [hd.x + 8, hd.y - 2]], 2.4, mg, 1); D.glow(hd.x, hd.y - 2, 22, mg, 0.5); }
   D.glow(c.x, c.y - 2, 18, cy, 0.5);
   const sy = q.head.y - 16 + ((T * 1.6) % 200);
@@ -6732,58 +7036,101 @@ ART.vector.paint = function (D, q, f) {
 /* ---------------------------------------------------------------------------
  *  CASSIAN — The Pale Rider
  * ------------------------------------------------------------------------- */
-ART.cassian = {
-  sw: 24, hold: { hR: [2, -118, 0.25, 1], eR: [6, -132, 0.05, 1], hL: [2, -118, 0.25, 1], eL: [6, -132, 0.05, 1] },
-  C: { coat: '#3a3532', coat2: '#2a2624', skin: '#b8b0a8', hat: '#26221f', silver: '#c8c8cc', amber: '#ffb04a', leather: '#5a3a22', vest: '#4a3a2a', shirt: '#8a7e70' },
-  revolver(D, sd) {
-    const G = D.grip(sd, { rest: Math.PI / 2 + (sd === 'L' ? 0.35 : -0.35), nat: 24 }), h = G.h, n = [-G.u[1], G.u[0]];
-    const P = (t, s) => { const a = G.at(t); return [a.x + n[0] * s * h.k, a.y + n[1] * s * h.k]; };
-    D.poly([P(-2, -2), P(2, -2), P(-6, 7), P(-10, 6)], '#4a2a16', { lw: 0.7 });            // grip
-    D.poly([P(-2, -3), P(6, -3), P(6, 3), P(-2, 3)], { c: '#3a3a40', k: 'metal' });        // frame
-    D.ball(...P(3, 0), 3.4 * h.k, { c: this.C.silver, k: 'metal' }, { lw: 0.7 });          // cylinder
-    D.stick({ x: P(6, -1.2)[0], y: P(6, -1.2)[1] }, { x: P(22, -1.2)[0], y: P(22, -1.2)[1] }, 1.5 * h.k, { c: '#2a2a30', k: 'metal' });
-    if (D.on) { const m = P(22, -1.2); D.glow(m[0], m[1], 4 * h.k, this.C.amber, 0.5); const p = D.p; if (D.f.state === 'attack' && p.phase === 'h' && D.f.move && D.f.move.anim === 'shot') { D.glow(m[0] + G.u[0] * 6, m[1] + G.u[1] * 6, 18 * h.k, '#ffb04a', 1); } }
+ART.reyne = {
+  sw: 25, hold: { hR: [4, -150, 0.1, 1], eR: [13, -126, 0.05, 1], hL: [-2, -116, 0.4, 1], eL: [8, -126, 0.15, 1] },
+  C: { skin: '#c48a5e', beard: '#6a3a1e', helmet: '#d8c8a0', band: '#4a5a2a', shirt: '#e6dcc2', vest: '#6a7a3a', vest2: '#4e5a2a', pants: '#b8a070', boot: '#4a2e1a', scarf: '#b8342a', rope: '#c8a868', gold: '#e8b840', teal: '#3ae0d0', steel: '#9aa2ae', wood: '#6a4224' },
+  chains: [{ id: 'nk', j: 'neck', n: 5, len: 6, grav: 0.35, wind: -1.1, flut: 1.4, at: p => ({ x: p.neck.x + 5, y: p.neck.y + 5 }) }],
+  /** the explorer: low and ready, mattock hefted over the shoulder, the relic held out and burning */
+  stance(p, T, f, mix, w) {
+    const b = Math.sin(T * 0.05);
+    for (const k of ['hip', 'chest', 'neck', 'head', 'sL', 'sR']) p[k].y += 3 * w;
+    p.chest.z = (p.chest.z || 0) + 0.08 * w; p.head.y += 1 * w;
+    mix('fL', -25, 0, 0.3, w); mix('fR', 22, 0, -0.1, w); mix('kL', -20, -46, 0.35, w); mix('kR', 18, -48, 0, w);
+    mix('hR', 26, -156, 0.05, w); mix('eR', 36, -130, 0.05, w);
+    mix('hL', -18, -120 + b * 2, 0.55, w); mix('eL', -30, -124, 0.2, w);
   },
-  paint(D, q, f) {
-    const C = this.C, F = D.front, T = D.T, hd = q.head, r = 11.5 * hd.k, h = q.hip, c = q.chest, lat = -(f.vis.lat || 0) * 10;
-    // duster: back panel flaring behind the legs
-    const coatBack = () => { const kL = q.kL, kR = q.kR; D.smooth([[q.sL.x + 2, q.sL.y], [q.sR.x - 2, q.sR.y], [h.x + 22, h.y], [kR.x + 16 + lat, kR.y + 16 + wave(T, 3, 0.07)], [h.x + lat, h.y + 62], [kL.x - 16 + lat, kL.y + 16 + wave(T, 3, 0.07, 1)], [h.x - 22, h.y]], F ? C.coat2 : C.coat, null, 2); };
-    if (F) coatBack();
-    D.legs(q, { c: '#3a342c', boot: '#2a1e14', bootTop: 0.6, thigh: 9.5, knee: 7.5, ankle: 5.5, foot: 8.5 });
-    if (D.on) for (const sd of ['L', 'R']) { const ft = q['f' + sd]; D.line([[ft.x - 8, ft.y - 4], [ft.x - 13, ft.y - 3]], 1.4, C.silver); D.dot(ft.x - 13, ft.y - 3, 1.8, C.silver); }
-    D.torso(q, { chestW: 16, waistW: 12, hipW: 14, pad: 4 }, F ? C.shirt : C.coat);
+  winPose(p, T, f, mix) {
+    mix('fL', -25, 0, 0.3, 1); mix('fR', 22, 0, -0.1, 1); mix('kL', -20, -46, 0.35, 1); mix('kR', 18, -48, 0, 1);
+    mix('hL', -12, -250, 0, 1); mix('eL', -22, -208, 0, 1); mix('hR', 26, -156, 0.05, 1); mix('eR', 36, -130, 0.05, 1); p.head.y -= 4; p.head.z = -0.2;
+  },
+  /** steel mattock as a 3D mesh: ash handle, a pick point one side and a broad adze blade the other */
+  mattock(D, q) {
+    const C = this.C, G = D.grip('R', { rest: -Math.PI / 2 - 0.55, nat: 24 }), hn = q.hR, k = hn.k || 1;
+    const M = Mesh3(D, hn, weaponFrame(D, 'R', G.a), [D.lx * 0.4, -0.35, 0.85], 1.15 * k);
+    M.cyl(-12, 40, 1.7, 1.9, 0, 0, C.wood, 'gloss', { n: 8 });
+    M.cyl(-4, 2, 2.1, 2.1, 0, 0, '#2a1e14', 'soft', { n: 8 });                                  // leather grip wrap
+    M.box(36, 44, -2.6, 2.6, -3.2, 3.2, C.steel);                                               // eye of the head
+    for (let i = 0; i < 4; i++) M.box(37, 43, -1.8 + i * 0.1, 1.8 - i * 0.1, 3.2 + i * 3.4, 6.6 + i * 3.4, C.steel);   // pick, tapering
+    M.box(38, 42, -0.5, 0.5, 16.6, 19, '#c8d0dc');
+    M.box(35, 45, -3.4, 3.4, -11, -3.2, C.steel); M.box(34, 46, -3.8, 3.8, -13.5, -11, '#c8d0dc');    // adze blade
+    M.flush();
+  },
+  /** the sun-disk relic: a gold disc with a turquoise eye, rays flaring with his power */
+  relic(D, q, pw) {
+    const C = this.C, hn = q.hL, e = q.eL, dx = hn.x - e.x, dy = hn.y - e.y, L = Math.hypot(dx, dy) || 1, k = hn.k || 1;
+    const x = hn.x + dx / L * 6 * k, y = hn.y + dy / L * 6 * k, r = 6.5 * k, T = D.T;
+    if (D.on) { D.glow(x, y, r * (3 + pw * 2), C.gold, 0.35 + 0.35 * pw); for (let i = 0; i < 12; i++) { const a = i / 12 * TAU + T * 0.02, l = r * (1.5 + (i % 2) * 0.5 + 0.4 * Math.sin(T * 0.2 + i) + pw); D.neon([[x + Math.cos(a) * r * 1.05, y + Math.sin(a) * r * 1.05], [x + Math.cos(a) * l, y + Math.sin(a) * l]], 0.7, C.gold, 0.6 + 0.3 * pw); } }
+    D.ball(x, y, r, { c: C.gold, k: 'metal' }, { lw: 0.8 });
+    if (D.on) { D.ell(x, y, r * 0.62, r * 0.62, 0, { c: '#b8862a', k: 'metal' }, { lw: 0.5 }); D.ell(x, y, r * 0.42, r * 0.24, 0, '#f6eed8', { ink: false }); D.dot(x, y, r * 0.2, C.teal, 1); D.glow(x, y, r * 0.6, C.teal, 0.7 + 0.3 * pw); }
+    D.fist(hn, 6 * k, C.skin, e);
+  },
+  paint(D, q, f, p) {
+    const C = this.C, F = D.front, T = D.T, hd = q.head, r = 12 * hd.k, h = q.hip, c = q.chest;
+    const pw = clamp((p.glowL || 0) + (p.glowR || 0) + (p.orb || 0) + (p.aura || 0) + (f.state === 'charge' ? 0.8 : 0), 0, 1.5);
+    // jodhpurs flaring at the thigh, tall laced field boots
+    D.legs(q, { c: C.pants, boot: C.boot, bootTop: 0.55, thigh: 12.5, knee: 8, ankle: 6.6, foot: 9.5, bul: 0.3 });
+    if (D.on) for (const sd of ['L', 'R']) { const k = q['k' + sd], ft = q['f' + sd]; for (let i = 1; i < 5; i++) { const m = lerpPt(lerpPt(k, ft, 0.45), ft, i / 5); D.line([[m.x - 4, m.y - 2], [m.x + 4, m.y + 1]], 0.9, '#d8c8a0', 0.8); } }
+    // shirt, open at the collar; olive field vest full of pockets
+    D.torso(q, { chestW: 18, waistW: 14, hipW: 15, pad: 5 }, C.shirt);
     if (F) {
-      D.poly([[c.x - 12, c.y - 10], [c.x + 12, c.y - 10], [h.x + 13, h.y - 8], [h.x - 13, h.y - 8]], C.vest);
-      if (D.on) for (let i = 0; i < 4; i++) D.dot(c.x + 1, c.y - 4 + i * 7, 1, C.silver);
-      // open duster fronts
-      for (const sg of [-1, 1]) { const s = q['s' + (sg < 0 ? 'L' : 'R')]; D.smooth([[s.x - sg * 6, s.y - 4], [s.x + sg * 6, s.y + 2], [h.x + sg * 21, h.y + 4], [q['k' + (sg < 0 ? 'L' : 'R')].x + sg * 12, q.kL.y + 10 + wave(T, 2, 0.08, sg)], [h.x + sg * 10, h.y + 30], [c.x + sg * 9, c.y - 6]], C.coat, null, 2); }
-    }
-    // gun belt with holsters
-    D.poly([[h.x - 15, h.y - 6], [h.x + 15, h.y - 6], [h.x + 16, h.y], [h.x - 16, h.y]], C.leather, { lw: 0.8 });
-    if (F) D.ell(h.x, h.y - 3, 4, 3, 0, { c: C.silver, k: 'metal' }, { lw: 0.6 });
-    for (const sg of [-1, 1]) D.poly([[h.x + sg * 13, h.y - 2], [h.x + sg * 19, h.y - 2], [h.x + sg * 18, h.y + 16], [h.x + sg * 13, h.y + 14]], C.leather, { lw: 0.8 });
-    if (!F) coatBack();
-    const arm = sd => { D.arm(q, sd, { arm: 6.5, fore: 5.5, fist: 6, c: C.coat, cf: C.coat, hand: '#3a2a1e' }); this.revolver(D, sd); };
-    const head = () => {
-      D.neck(q, 4, C.skin);
-      if (D.on) D.ell(q.neck.x, q.neck.y + 4, 8, 4, 0, '#6a625a', { lw: 0.6 });   // bandana knot
-      D.poly(HEAD.pts(hd, r, { jaw: 0.9, chin: 1.08, cheek: 0.9 }), C.skin);
-      if (F) {
-        HEAD.face(D, hd, r, { iris: '#5a6a6a', tilt: 0.25, eyeH: 0.08, mouthW: 0.24, browW: 1.5 });
-        if (D.on) {
-          const ex = hd.x - r * 0.37, ey = hd.y + r * 0.02;   // ember where the left eye was
-          D.dot(ex, ey, r * 0.2, '#1a0a04'); D.glow(ex, ey, r * 0.9, C.amber, 1); D.dot(ex, ey, r * 0.08, '#ffffff');
-          for (let i = 0; i < 2; i++) flameTongues(D, ex, ey - 2, 3, '#ffb04a', '#ff6a1a', 2, i);
-          D.line([[hd.x - r * 0.5, hd.y + r * 0.25], [hd.x - r * 0.42, hd.y + r * 0.62]], D.ink * 0.8, '#6a625a', 0.7);
-          for (let i = 0; i < 14; i++) D.dot(hd.x + (Math.sin(i * 3.1) * 0.55) * r, hd.y + r * (0.6 + (i % 3) * 0.1), 0.35, '#4a4440', 0.7);
-        }
+      D.flat([[c.x - 4, q.neck.y + 6], [c.x + 4, q.neck.y + 6], [c.x, c.y - 2]], C.skin);
+      for (const sg of [-1, 1]) {
+        const s = q[sg < 0 ? 'sL' : 'sR'];
+        D.smooth([[s.x - sg * 4, s.y - 3], [c.x + sg * 7, q.neck.y + 7], [c.x + sg * 5, h.y - 2], [h.x + sg * 16, h.y + 2], [c.x + sg * 18, c.y + 4], [s.x + sg * 4, s.y + 3]], { c: C.vest, k: 'soft' }, null, 2);
+        for (const [yy, ww] of [[c.y - 4, 7], [c.y + 14, 8]]) { D.poly([[c.x + sg * 7, yy], [c.x + sg * (7 + ww), yy], [c.x + sg * (7 + ww), yy + 8], [c.x + sg * 7, yy + 8]], { c: C.vest2, k: 'soft' }, { lw: 0.7 }); if (D.on) D.dot(c.x + sg * (7 + ww / 2), yy + 1.5, 1, '#c8b070'); }
       }
-      // wide-brimmed hat
-      D.ell(hd.x, hd.y - r * 0.55, r * 2.0, r * 0.42, 0, C.hat);
-      D.smooth([[hd.x - r * 0.95, hd.y - r * 0.6], [hd.x - r * 0.85, hd.y - r * 1.45], [hd.x, hd.y - r * 1.25], [hd.x + r * 0.85, hd.y - r * 1.45], [hd.x + r * 0.95, hd.y - r * 0.6]], C.hat, null, 2);
-      if (D.on) D.line([[hd.x - r * 0.95, hd.y - r * 0.72], [hd.x + r * 0.95, hd.y - r * 0.72]], 1.8 * hd.k, '#8a6a4a');
+    } else {
+      D.torso(q, { chestW: 18.5, waistW: 14.5, hipW: 15.5, pad: 5 }, { c: C.vest, k: 'soft' });
+      if (D.on) { D.line([[c.x, q.neck.y + 6], [c.x, h.y - 4]], D.ink, C.vest2); D.line([[c.x - 14, c.y + 2], [c.x + 14, c.y + 2]], D.ink * 1.2, C.vest2); }
+    }
+    // coiled rope with a grappling hook, slung from left shoulder to right hip
+    const rA = { x: q.sL.x + 4, y: q.sL.y }, rB = { x: h.x + 14, y: h.y - 6 };
+    if (D.on) for (let i = 0; i < 3; i++) D.line([[rA.x - 1 + i * 1.5, rA.y - i], [lerp(rA.x, rB.x, 0.5) + i * 1.5, lerp(rA.y, rB.y, 0.5) + i * 1.5], [rB.x + i, rB.y + i]], 2.3, i % 2 ? '#a88848' : C.rope, 0.95);
+    if (D.on) { const m = { x: rB.x + 3, y: rB.y + 4 }; D.ell(m.x, m.y, 6, 4, 0.4, { c: C.rope, k: 'soft' }, { lw: 0.6 }); for (let i = -1; i <= 1; i++) D.curve([[m.x, m.y + 3], [m.x + i * 4, m.y + 7], [m.x + i * 5.5, m.y + 4]], 1.6, C.steel, 1); }
+    // belt with brass buckle, canvas pouches
+    D.poly([[h.x - 16, h.y - 12], [h.x + 16, h.y - 12], [h.x + 16, h.y - 6], [h.x - 16, h.y - 6]], { c: '#4a2e1a', k: 'soft' });
+    if (F) D.poly([[h.x - 3.5, h.y - 12], [h.x + 3.5, h.y - 12], [h.x + 3.5, h.y - 6], [h.x - 3.5, h.y - 6]], { c: C.gold, k: 'metal' }, { lw: 0.5 });
+    for (const sg of [-1, 1]) D.poly([[h.x + sg * 9, h.y - 6], [h.x + sg * 15, h.y - 6], [h.x + sg * 15, h.y + 3], [h.x + sg * 9, h.y + 3]], { c: '#8a7a52', k: 'soft' }, { lw: 0.6 });
+    const arm = sd => {
+      D.arm(q, sd, { arm: 7.6, fore: 6.6, fist: 6.4, c: C.shirt, cf: C.skin, hand: C.skin, bul: 0.2 });
+      const s = q['s' + sd], e = q['e' + sd], m = lerpPt(s, e, 0.82);
+      D.ell(m.x, m.y, 6.4 * m.k, 3.6 * m.k, Math.atan2(e.y - s.y, e.x - s.x) + Math.PI / 2, { c: C.shirt, k: 'soft' }, { lw: 0.6 });   // rolled sleeve
+      MUSC.arm(D, Object.assign({}, q, { ['s' + sd]: e }), sd, C.skin, { w: 0.7 });
     };
-    if (F) { head(); arm('L'); arm('R'); } else { arm('L'); arm('R'); head(); }
+    const head = () => {
+      D.neck(q, 5.5, C.skin);
+      // red neckerchief knotted at the throat
+      D.smooth([[q.neck.x - 7, q.neck.y], [q.neck.x + 7, q.neck.y], [q.neck.x + 6, q.neck.y + 7], [q.neck.x - 6, q.neck.y + 7]], { c: C.scarf, k: 'soft' }, null, 2);
+      const nk = D.chain('nk'); if (nk) D.ribbon(nk, 3, 1.4, C.scarf);
+      D.poly(HEAD.pts(hd, r, { jaw: 1.06, chin: 1.04, cheek: 1.0 }), C.skin);
+      if (F) {
+        HEAD.face(D, hd, r, { iris: '#4a7a8a', tilt: 0.12, mouth: false, browW: 1.3, browY: 0.02, browCol: C.beard });
+        // short beard and moustache, a half smile
+        D.smooth([[hd.x - r * 0.86, hd.y + r * 0.2], [hd.x - r * 0.6, hd.y + r * 0.62], [hd.x - r * 0.2, hd.y + r * 0.56], [hd.x + r * 0.2, hd.y + r * 0.56], [hd.x + r * 0.6, hd.y + r * 0.62], [hd.x + r * 0.86, hd.y + r * 0.2], [hd.x + r * 0.7, hd.y + r * 0.9], [hd.x, hd.y + r * 1.16], [hd.x - r * 0.7, hd.y + r * 0.9]], { c: C.beard, k: 'soft' }, null, 2);
+        if (D.on) { D.curve([[hd.x - r * 0.2, hd.y + r * 0.72], [hd.x + r * 0.05, hd.y + r * 0.76], [hd.x + r * 0.26, hd.y + r * 0.66]], D.ink * 1.1, '#3a1a10'); D.curve([[hd.x - r * 0.42, hd.y + r * 0.48], [hd.x, hd.y + r * 0.42], [hd.x + r * 0.42, hd.y + r * 0.48]], 2 * hd.k, tone(C.beard, -0.2)); }
+        // round wire spectacles
+        if (D.on) { for (const sg of [-1, 1]) { D.g.strokeStyle = '#3a2a1a'; D.g.lineWidth = 0.9 * hd.k; D.g.beginPath(); D.g.arc(hd.x + sg * r * 0.38, hd.y + r * 0.02, r * 0.24, 0, TAU); D.g.stroke(); } D.line([[hd.x - r * 0.14, hd.y], [hd.x + r * 0.14, hd.y]], 0.8 * hd.k, '#3a2a1a'); }
+      } else D.smooth([[hd.x - r * 0.95, hd.y + r * 0.1], [hd.x + r * 0.95, hd.y + r * 0.1], [hd.x + r * 0.8, hd.y + r * 0.8], [hd.x - r * 0.8, hd.y + r * 0.8]], { c: '#5a3018', k: 'soft' }, null, 2);
+      // sun-faded pith helmet with a green band and goggles strapped on the brim
+      const Hy = hd.y - r * 0.45;
+      D.smooth([[hd.x - r * 1.55, Hy + r * 0.25], [hd.x - r * 1.2, Hy - r * 0.05], [hd.x + r * 1.2, Hy - r * 0.05], [hd.x + r * 1.55, Hy + r * 0.25], [hd.x + r * 1.1, Hy + r * 0.38], [hd.x - r * 1.1, Hy + r * 0.38]], { c: tone(C.helmet, -0.08), k: 'soft' }, null, 2);
+      D.smooth([[hd.x - r * 1.0, Hy + r * 0.05], [hd.x - r * 0.95, Hy - r * 0.75], [hd.x - r * 0.4, Hy - r * 1.12], [hd.x + r * 0.4, Hy - r * 1.12], [hd.x + r * 0.95, Hy - r * 0.75], [hd.x + r * 1.0, Hy + r * 0.05]], { c: C.helmet, k: 'soft' }, null, 2);
+      D.poly([[hd.x - r * 1.0, Hy - r * 0.1], [hd.x + r * 1.0, Hy - r * 0.1], [hd.x + r * 0.98, Hy + r * 0.08], [hd.x - r * 0.98, Hy + r * 0.08]], { c: C.band, k: 'soft' }, { lw: 0.6 });
+      if (F) for (const sg of [-1, 1]) { D.ball(hd.x + sg * r * 0.36, Hy - r * 0.02, r * 0.22, { c: '#8a6a3a', k: 'metal' }, { lw: 0.6 }); D.ball(hd.x + sg * r * 0.36, Hy - r * 0.02, r * 0.14, { c: '#7ad0c8', k: 'gem' }, { lw: 0.4 }); }
+      if (D.on) D.dot(hd.x, Hy - r * 1.12, 1.6 * hd.k, '#a89868');
+    };
+    if (F) { head(); arm('L'); arm('R'); this.mattock(D, q); this.relic(D, q, pw); }
+    else { arm('L'); arm('R'); this.mattock(D, q); this.relic(D, q, pw); head(); }
   },
 };
 
@@ -6961,7 +7308,7 @@ ART.sangre = {
  *  XOLOTL — Sun-Priest of the Obsidian Jaguar
  * ------------------------------------------------------------------------- */
 ART.xolotl = {
-  sw: 29, hold: { hR: [3, -118, 0.2, 1], eR: [8, -132, 0.05, 1] },
+  sw: 30, scale: 1.12, hold: { hR: [3, -118, 0.2, 1], eR: [8, -132, 0.05, 1] },
   C: { skin: '#9a5a34', gold: '#e8b830', turq: '#2ab8a8', jade: '#3a8a5a', pelt: '#d8962a', spot: '#2a1808', red: '#b02a1e', obs: '#14101a', wood: '#5a3a1e', feather: '#1e9a4a' },
   club(D, q) {
     const C = this.C, G = D.grip('R', { rest: -Math.PI / 2 + 0.38, nat: 24 }), h = G.h, n = [-G.u[1], G.u[0]];
@@ -6971,48 +7318,95 @@ ART.xolotl = {
     for (let i = 0; i < 7; i++) for (const s of [-1, 1]) { const t = 16 + i * 7.5; D.poly([P(t, s * 5), P(t + 3, s * (11 + (i % 2) * 2)), P(t + 6, s * 5.6)], { c: C.obs, k: 'gem' }, { lw: 0.6 }); }
     if (D.on) D.line([P(16, 0), P(66, 0)], D.ink * 1.2, C.turq, 0.8);
   },
-  headdress(D, hd, r, F) {
-    const C = this.C, n = 13;
-    for (let i = 0; i < n; i++) {
-      const a = -Math.PI / 2 + (i - (n - 1) / 2) * 0.17 + wave(D.T, 0.02, 0.05, i), L = r * (F ? 3.4 : 1.7) * (1 - Math.abs(i - 6) * 0.04);
-      const base = [hd.x + Math.cos(a) * r * 0.6, hd.y - r * 0.5 + Math.sin(a) * r * 0.3], tip = [hd.x + Math.cos(a) * L, hd.y - r * 0.5 + Math.sin(a) * L];
-      D.ribbon([base, [lerp(base[0], tip[0], 0.5), lerp(base[1], tip[1], 0.5)], tip], 2.2 * (r / 12), 3.6 * (r / 12), i % 2 ? C.feather : '#2ac86a');
-      if (D.on) D.dot(tip[0], tip[1], 1.6 * (r / 12), i % 3 ? C.turq : C.gold);
-    }
-    D.poly([[hd.x - r * 1.05, hd.y - r * 0.3], [hd.x - r * 0.9, hd.y - r * 0.9], [hd.x + r * 0.9, hd.y - r * 0.9], [hd.x + r * 1.05, hd.y - r * 0.3]], { c: C.gold, k: 'metal' });
-    if (F) { D.ball(hd.x, hd.y - r * 0.62, r * 0.32, { c: C.turq, k: 'gem' }, { lw: 0.6 }); }
+  /** sun-disk halo: carved gold rings of glyph segments turning slowly behind the god */
+  halo(D, q, pw) {
+    const C = this.C, hd = q.head, T = D.T, cx = hd.x, cy = hd.y - 6, R0 = 46 + pw * 6;
+    if (D.on) D.glow(cx, cy, R0 * 1.4, C.gold, 0.25 + 0.2 * pw);
+    D.ell(cx, cy, R0, R0, 0, { c: C.gold, k: 'metal' }, { lw: 0.9 });
+    D.ell(cx, cy, R0 * 0.8, R0 * 0.8, 0, { c: '#b8862a', k: 'metal' }, { lw: 0.6 });
+    D.ell(cx, cy, R0 * 0.56, R0 * 0.56, 0, { c: C.turq, k: 'gem' }, { lw: 0.6 });
+    if (!D.on) return;
+    for (let i = 0; i < 20; i++) { const a = i / 20 * TAU + T * 0.004, a2 = a + TAU / 40; D.poly([[cx + Math.cos(a) * R0 * 0.82, cy + Math.sin(a) * R0 * 0.82], [cx + Math.cos(a2) * R0 * 0.98, cy + Math.sin(a2) * R0 * 0.98], [cx + Math.cos(a + TAU / 20) * R0 * 0.82, cy + Math.sin(a + TAU / 20) * R0 * 0.82]], { c: '#f0c850', k: 'metal' }, { lw: 0.4 }); }
+    for (let i = 0; i < 8; i++) { const a = i / 8 * TAU - T * 0.006; D.line([[cx + Math.cos(a) * R0 * 0.58, cy + Math.sin(a) * R0 * 0.58], [cx + Math.cos(a) * R0 * 0.78, cy + Math.sin(a) * R0 * 0.78]], 1.4, '#5a3a14', 0.9); D.dot(cx + Math.cos(a + 0.2) * R0 * 0.68, cy + Math.sin(a + 0.2) * R0 * 0.68, 2, C.red, 0.9); }
+    for (let i = 0; i < 16; i++) { const a = i / 16 * TAU + T * 0.01; D.neon([[cx + Math.cos(a) * R0 * 1.03, cy + Math.sin(a) * R0 * 1.03], [cx + Math.cos(a) * R0 * (1.2 + 0.08 * Math.sin(T * 0.1 + i) + pw * 0.2), cy + Math.sin(a) * R0 * (1.2 + 0.08 * Math.sin(T * 0.1 + i) + pw * 0.2)]], 0.9, C.gold, 0.5 + 0.3 * pw); }
   },
-  paint(D, q, f) {
-    const C = this.C, F = D.front, T = D.T, hd = q.head, r = 12 * hd.k, h = q.hip, c = q.chest;
-    const pelt = () => { const pts = [[q.sL.x - 4, q.sL.y - 4], [q.sR.x + 4, q.sR.y - 4], [q.sR.x + 14, q.sR.y + 24]]; for (let i = 0; i <= 6; i++) pts.push([lerp(q.sR.x + 12, q.sL.x - 12, i / 6) + wave(T, 2, 0.06, i), h.y + 30 + (i % 2) * 8]); pts.push([q.sL.x - 14, q.sL.y + 24]); D.poly(pts, F ? tone(C.pelt, -0.3) : C.pelt); if (D.on && !F) for (let i = 0; i < 16; i++) D.ell(c.x + Math.sin(i * 2.7) * 22, c.y + (i * 7) % 70 - 6, 2.4, 1.8, i, C.spot, { ink: false }); };
-    if (F) { this.headdress(D, hd, r, true); pelt(); }
-    D.legs(q, { c: C.skin, boot: '#7a4a24', bootTop: 0.25, thigh: 12, knee: 9, ankle: 7, foot: 9 });
-    for (const sd of ['L', 'R']) { const k = q['k' + sd], ft = q['f' + sd], m = lerpPt(k, ft, 0.15); D.ell(m.x, m.y, 7.5 * m.k, 3, 0, { c: C.gold, k: 'metal' }, { lw: 0.6 }); }
-    D.torso(q, { chestW: 23, waistW: 16, hipW: 17, pad: 7, trap: 8 }, C.skin);
-    MUSC.front(D, q, C.skin, { w: 0.98 }); MUSC.back(D, q, C.skin, { w: 0.98 });
-    if (D.on && F) D.line([[c.x - 18, c.y + 14], [c.x + 18, c.y + 14]], 2.2, C.red, 0.55);
-    // maxtlatl loincloth + belt
-    D.poly([[h.x - 17, h.y - 12], [h.x + 17, h.y - 12], [h.x + 17, h.y - 4], [h.x - 17, h.y - 4]], C.red);
-    D.poly([[h.x - 7, h.y - 4], [h.x + 7, h.y - 4], [h.x + 6, h.y + 30], [h.x - 6, h.y + 30]], '#e8dcc0');
-    if (D.on) for (let i = 0; i < 3; i++) D.line([[h.x - 6, h.y + 8 + i * 8], [h.x + 6, h.y + 8 + i * 8]], 1.4, C.red);
-    // gold pectoral with a turquoise sun-disc
-    if (F) { D.smooth([[q.sL.x + 4, q.sL.y - 2], [q.sR.x - 4, q.sR.y - 2], [c.x + 14, c.y - 4], [c.x, c.y + 4], [c.x - 14, c.y - 4]], { c: C.gold, k: 'metal' }, null, 2); D.ball(c.x, c.y - 6, 6, { c: C.turq, k: 'gem' }, { lw: 0.6 }); if (D.on) for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; D.line([[c.x + Math.cos(a) * 6.5, c.y - 6 + Math.sin(a) * 6.5], [c.x + Math.cos(a) * 9, c.y - 6 + Math.sin(a) * 9]], 1.2, C.gold); } }
-    if (!F) pelt();
-    const arm = sd => { D.arm(q, sd, { arm: 9, fore: 7.4, fist: 7.6, c: C.skin, cf: C.skin, bracer: { c: C.jade, k: 'gem' }, hand: C.skin }); MUSC.arm(D, q, sd, C.skin, { w: 1.0 }); const s = q['s' + sd], e = q['e' + sd], m = lerpPt(s, e, 0.5); D.ell(m.x, m.y, 8.5 * m.k, 3, Math.atan2(e.y - s.y, e.x - s.x) + Math.PI / 2, { c: C.gold, k: 'metal' }, { lw: 0.6 }); };
-    const head = () => {
-      D.neck(q, 6, C.skin);
-      D.poly(HEAD.pts(hd, r, { jaw: 1.05, chin: 1.0 }), C.skin);
-      if (F) {
-        D.flat([[hd.x - r, hd.y - r * 0.2], [hd.x + r, hd.y - r * 0.2], [hd.x + r * 0.95, hd.y + r * 0.2], [hd.x - r * 0.95, hd.y + r * 0.2]], '#0e0a08', 0.85);
-        HEAD.face(D, hd, r, { glow: C.gold, tilt: 0.26, mouthW: 0.24, browW: 1.6 });
-        for (const sg of [-1, 1]) { D.ball(hd.x + sg * r * 1.02, hd.y + r * 0.25, 3 * hd.k, { c: C.jade, k: 'gem' }, { lw: 0.5 }); }
+  /** a spectral feathered serpent coiling around the god — back half behind him, front half in front */
+  serpent(D, q, behind, pw) {
+    if (!D.on || (D.lite && !behind)) return;
+    const C = this.C, c = q.chest, h = q.hip, T = D.T, g = D.g;
+    let prev = null;
+    for (let i = 0; i <= 40; i++) {
+      const t = i / 40, ang = T * 0.03 + t * TAU * 1.5, rad = 34 + 6 * Math.sin(t * 5), pt = { x: c.x + Math.cos(ang) * rad, y: lerp(h.y + 30, c.y - 40, t) + Math.sin(ang) * 8, back: Math.sin(ang) < 0, w: 1.5 + 5 * Math.sin(t * Math.PI) };
+      if (prev && prev.back === behind && pt.back === behind) {
+        g.strokeStyle = rgba('#2ad88a', (0.35 + 0.3 * pw) * Math.sin(t * Math.PI)); g.lineWidth = pt.w * 2; g.lineCap = 'round'; g.beginPath(); g.moveTo(prev.x, prev.y); g.lineTo(pt.x, pt.y); g.stroke();
+        if (i % 4 === 0) { g.strokeStyle = rgba(i % 8 ? C.turq : C.red, 0.6 * Math.sin(t * Math.PI)); g.lineWidth = 1.2; g.beginPath(); g.moveTo(pt.x, pt.y); g.lineTo(pt.x + Math.cos(ang + 1.5) * pt.w * 2.4, pt.y - pt.w * 2); g.stroke(); }   // feathers
       }
-      // jaguar-head helm over the brow
-      D.smooth([[hd.x - r * 1.15, hd.y - r * 0.15], [hd.x - r * 1.0, hd.y - r * 1.0], [hd.x, hd.y - r * 1.25], [hd.x + r * 1.0, hd.y - r * 1.0], [hd.x + r * 1.15, hd.y - r * 0.15], [hd.x, hd.y - r * 0.5]], C.pelt, null, 2);
-      if (D.on) { for (let i = 0; i < 7; i++) D.ell(hd.x + Math.sin(i * 2.3) * r * 0.75, hd.y - r * (0.55 + (i % 3) * 0.18), 1.6, 1.2, 0, C.spot, { ink: false }); if (F) for (const sg of [-1, 1]) D.poly([[hd.x + sg * r * 0.3, hd.y - r * 0.45], [hd.x + sg * r * 0.18, hd.y - r * 0.1], [hd.x + sg * r * 0.08, hd.y - r * 0.45]], '#f4ecd8', { lw: 0.4 }); }
+      if (i === 40 && pt.back === behind) { D.glow(pt.x, pt.y, 10, '#2ad88a', 0.6); D.dot(pt.x - 2, pt.y - 1, 1.3, C.gold, 1); D.dot(pt.x + 2, pt.y - 1, 1.3, C.gold, 1); }
+      prev = pt;
+    }
+  },
+  headdress(D, hd, r, F) {
+    const C = this.C, n = 17, cols = ['#1e9a4a', '#2ac86a', C.turq, '#1e9a4a', C.red];
+    for (let i = 0; i < n; i++) {
+      const a = -Math.PI / 2 + (i - (n - 1) / 2) * 0.15 + wave(D.T, 0.02, 0.05, i), L = r * (F ? 4.3 : 2.2) * (1 - Math.abs(i - 8) * 0.03);
+      const base = [hd.x + Math.cos(a) * r * 0.7, hd.y - r * 0.7 + Math.sin(a) * r * 0.3], tip = [hd.x + Math.cos(a) * L, hd.y - r * 0.7 + Math.sin(a) * L];
+      D.ribbon([base, [lerp(base[0], tip[0], 0.5), lerp(base[1], tip[1], 0.5)], tip], 2.4 * (r / 12), 4.2 * (r / 12), cols[i % cols.length]);
+      if (D.on) { D.line([base, tip], 0.6, '#0e3a1e', 0.6); D.dot(tip[0], tip[1], 2 * (r / 12), i % 3 ? C.turq : C.gold); }
+    }
+    // gold crown frame with a band of jade discs
+    D.poly([[hd.x - r * 1.2, hd.y - r * 0.4], [hd.x - r * 1.05, hd.y - r * 1.1], [hd.x + r * 1.05, hd.y - r * 1.1], [hd.x + r * 1.2, hd.y - r * 0.4]], { c: C.gold, k: 'metal' });
+    if (D.on) for (let i = -2; i <= 2; i++) D.ball(hd.x + i * r * 0.42, hd.y - r * 0.76, r * 0.14, { c: C.jade, k: 'gem' }, { lw: 0.4 });
+  },
+  paint(D, q, f, p) {
+    const C = this.C, F = D.front, T = D.T, hd = q.head, r = 12.5 * hd.k, h = q.hip, c = q.chest;
+    const pw = clamp((p.aura || 0) + (p.glowL || 0) + (p.glowR || 0) + (p.orb || 0) + (f.state === 'charge' ? 0.8 : 0), 0, 1.5);
+    const cape = () => { const pts = [[q.sL.x - 6, q.sL.y - 4], [q.sR.x + 6, q.sR.y - 4], [q.sR.x + 20, q.sR.y + 30]]; for (let i = 0; i <= 8; i++) pts.push([lerp(q.sR.x + 18, q.sL.x - 18, i / 8) + wave(T, 2.5, 0.06, i), h.y + 46 + (i % 2) * 7]); pts.push([q.sL.x - 20, q.sL.y + 30]); D.smooth(pts, { c: '#0e6a34', k: 'soft' }, null, 2);
+      if (D.on) for (let row = 0; row < 6; row++) for (let i = 0; i < 9; i++) { const x = lerp(q.sL.x - 12, q.sR.x + 12, i / 8) + (row % 2) * 4, y = q.sL.y + 8 + row * 13; D.poly([[x - 3, y], [x + 3, y], [x, y + 10]], { c: row % 3 === 0 ? C.turq : row % 3 === 1 ? '#1e9a4a' : C.red, k: 'soft' }, { lw: 0.3 }); } };
+    this.halo(D, q, pw);
+    this.serpent(D, q, true, pw);
+    if (F) { this.headdress(D, hd, r, true); cape(); }
+    D.legs(q, { c: C.skin, boot: '#7a4a24', bootTop: 0.25, thigh: 12.5, knee: 9, ankle: 7, foot: 9 });
+    for (const sd of ['L', 'R']) { const k = q['k' + sd], ft = q['f' + sd], m = lerpPt(k, ft, 0.15), m2 = lerpPt(k, ft, 0.85); D.ell(m.x, m.y, 8 * m.k, 3.2, 0, { c: C.gold, k: 'metal' }, { lw: 0.6 }); D.ell(m2.x, m2.y, 7, 2.6, 0, { c: C.gold, k: 'metal' }, { lw: 0.5 }); if (D.on) for (let i = -1; i <= 1; i++) D.line([[m.x + i * 4, m.y + 2], [m.x + i * 5, m.y + 10]], 2, i ? C.turq : C.red, 0.9); }
+    D.torso(q, { chestW: 24, waistW: 16, hipW: 17, pad: 7, trap: 9 }, C.skin);
+    MUSC.front(D, q, C.skin, { w: 1.02 }); MUSC.back(D, q, C.skin, { w: 1.02 });
+    if (D.on) {   // sacred gold body paint and lightning veins
+      for (const sg of [-1, 1]) { D.line([[c.x + sg * 6, c.y + 14], [c.x + sg * 14, c.y + 26], [c.x + sg * 8, h.y - 10]], 1.8, C.gold, 0.75); D.line([[c.x + sg * 18, c.y + 6], [c.x + sg * 22, c.y + 18]], 1.4, C.gold, 0.7); }
+      if (pw > 0.2) for (let i = 0; i < 2; i++) { const pts = []; let x = c.x + (i ? 10 : -12), y = c.y - 6; for (let j = 0; j < 6; j++) { pts.push([x, y]); x += Math.sin(T * 2 + j * 3 + i) * 6; y += 7; } D.neon(pts, 0.9, '#bff4ff', 0.7 * pw); }
+    }
+    // gold-plated loincloth with a long embroidered flap
+    D.poly([[h.x - 18, h.y - 13], [h.x + 18, h.y - 13], [h.x + 18, h.y - 4], [h.x - 18, h.y - 4]], { c: C.gold, k: 'metal' });
+    if (D.on) for (let i = -2; i <= 2; i++) D.ball(h.x + i * 7, h.y - 8.5, 2, { c: i % 2 ? C.jade : C.turq, k: 'gem' }, { lw: 0.3 });
+    D.poly([[h.x - 8, h.y - 4], [h.x + 8, h.y - 4], [h.x + 7 + wave(T, 2, 0.08), h.y + 38], [h.x - 7 + wave(T, 2, 0.08), h.y + 38]], { c: C.red, k: 'soft' });
+    if (D.on) for (let i = 0; i < 4; i++) { const y = h.y + 6 + i * 8; D.line([[h.x - 6, y], [h.x, y + 3], [h.x + 6, y]], 1.4, C.gold, 0.9); }
+    // a broad collar of gold and jade over the shoulders
+    if (F) {
+      for (let row = 0; row < 3; row++) { const rr = 18 + row * 6; D.ribbon(spline([[q.sL.x + 2, q.sL.y + row * 4], [c.x - rr * 0.6, c.y - 10 + row * 5], [c.x, c.y - 6 + row * 6], [c.x + rr * 0.6, c.y - 10 + row * 5], [q.sR.x - 2, q.sR.y + row * 4]], false, 3), 2.8, 2.8, row === 1 ? { c: C.turq, k: 'gem' } : { c: C.gold, k: 'metal' }, { lw: 0.5 }); }
+      D.ball(c.x, c.y + 6, 5.5, { c: C.jade, k: 'gem' }, { lw: 0.6 }); if (D.on) D.glow(c.x, c.y + 6, 10 + pw * 8, '#2ad88a', 0.6);
+    }
+    if (!F) cape();
+    const arm = sd => { D.arm(q, sd, { arm: 9.5, fore: 7.8, fist: 7.8, c: C.skin, cf: C.skin, bracer: { c: C.gold, k: 'metal' }, hand: C.skin }); MUSC.arm(D, q, sd, C.skin, { w: 1.05 }); const s = q['s' + sd], e = q['e' + sd], m = lerpPt(s, e, 0.5); D.ell(m.x, m.y, 8.8 * m.k, 3, Math.atan2(e.y - s.y, e.x - s.x) + Math.PI / 2, { c: C.gold, k: 'metal' }, { lw: 0.6 }); if (D.on) { const hn = q['h' + sd], w = lerpPt(e, hn, 0.8); for (let i = -1; i <= 1; i++) D.line([[w.x + i * 3, w.y], [w.x + i * 5, w.y + 9]], 2, i ? '#2ac86a' : C.red, 0.9); } };
+    const head = () => {
+      D.neck(q, 6.5, C.skin);
+      if (F) {
+        // the god's face is a canine skull: long muzzle, pointed ears, burning eyes, painted bone
+        for (const sg of [-1, 1]) D.poly([[hd.x + sg * r * 0.5, hd.y - r * 0.6], [hd.x + sg * r * 1.0, hd.y - r * 1.7], [hd.x + sg * r * 1.05, hd.y - r * 0.4]], { c: '#e8dcc0', k: 'metal' }, { lw: 0.7 });
+        D.poly([[hd.x - r * 0.95, hd.y - r * 0.5], [hd.x - r * 0.7, hd.y - r * 1.0], [hd.x + r * 0.7, hd.y - r * 1.0], [hd.x + r * 0.95, hd.y - r * 0.5], [hd.x + r * 0.75, hd.y + r * 0.35], [hd.x + r * 0.45, hd.y + r * 1.25], [hd.x, hd.y + r * 1.4], [hd.x - r * 0.45, hd.y + r * 1.25], [hd.x - r * 0.75, hd.y + r * 0.35]], { c: '#e8dcc0', k: 'metal' });
+        if (D.on) {
+          D.flat([[hd.x - r * 0.9, hd.y - r * 0.15], [hd.x + r * 0.9, hd.y - r * 0.15], [hd.x + r * 0.8, hd.y + r * 0.15], [hd.x - r * 0.8, hd.y + r * 0.15]], rgba('#14101a', 0.85));   // black band of paint across the eyes
+          for (const sg of [-1, 1]) { D.flat([[hd.x + sg * r * 0.15, hd.y - r * 0.2], [hd.x + sg * r * 0.62, hd.y - r * 0.28], [hd.x + sg * r * 0.55, hd.y + r * 0.12], [hd.x + sg * r * 0.2, hd.y + r * 0.1]], '#000'); D.glow(hd.x + sg * r * 0.4, hd.y - r * 0.05, r * (0.45 + 0.3 * pw), C.gold, 0.95); D.dot(hd.x + sg * r * 0.4, hd.y - r * 0.05, r * 0.08, '#fff6d8'); }
+          D.flat([[hd.x - r * 0.14, hd.y + r * 0.95], [hd.x + r * 0.14, hd.y + r * 0.95], [hd.x, hd.y + r * 1.12]], '#000');   // nose
+          D.line([[hd.x - r * 0.55, hd.y + r * 0.8], [hd.x, hd.y + r * 1.25], [hd.x + r * 0.55, hd.y + r * 0.8]], D.ink * 1.1, '#3a2a1a');
+          for (let i = -3; i <= 3; i++) if (i) D.poly([[hd.x + i * r * 0.11 - r * 0.035, hd.y + r * (0.82 + Math.abs(i) * -0.04 + 0.3)], [hd.x + i * r * 0.11 + r * 0.035, hd.y + r * (0.82 + Math.abs(i) * -0.04 + 0.3)], [hd.x + i * r * 0.11, hd.y + r * (1.0 + Math.abs(i) * -0.04 + 0.3)]], '#fff8e8', { lw: 0.3 });
+          for (const sg of [-1, 1]) D.line([[hd.x + sg * r * 0.3, hd.y - r * 0.85], [hd.x + sg * r * 0.1, hd.y - r * 0.4]], 2, C.red, 0.8);   // red ritual stripes
+        }
+        for (const sg of [-1, 1]) D.ball(hd.x + sg * r * 1.1, hd.y + r * 0.2, 3.4 * hd.k, { c: C.gold, k: 'metal' }, { lw: 0.5 });   // gold earspools
+      } else D.poly(HEAD.pts(hd, r, { jaw: 1.05 }), { c: '#e8dcc0', k: 'metal' });
       if (!F) this.headdress(D, hd, r, false);
     };
-    if (F) { head(); arm('L'); arm('R'); this.club(D, q); } else { arm('L'); arm('R'); this.club(D, q); head(); }
+    if (F) { head(); arm('L'); arm('R'); this.club(D, q); }
+    else { arm('L'); arm('R'); this.club(D, q); head(); }
+    this.serpent(D, q, false, pw);
+    if (D.on && pw > 0.3) { const tip = D.grip('R', { rest: -Math.PI / 2 + 0.38, nat: 24 }).at(70); D.glow(tip.x, tip.y, 14 * pw, '#bff4ff', 0.6); }
   },
 };
 
@@ -7242,7 +7636,7 @@ ART.xeno = {
  *  ELEKTRA-V — Gladiatorial Lightning Champion
  * ------------------------------------------------------------------------- */
 ART.elektra = {
-  sw: 20, hold: { hR: [4, -128, 0.15, 1], eR: [10, -130, 0.05, 1], hL: [-14, -112, 0.25, 1], eL: [-8, -128, 0.1, 1] }, soft: { k: 0.3, d: 0.3, g: 0.4 },
+  sw: 20, hold: { hR: [4, -128, 0.15, 1], eR: [10, -130, 0.05, 1], hL: [-14, -112, 0.25, 1], eL: [-8, -128, 0.1, 1] }, soft: { k: 0.26, d: 0.3, g: 0.36 }, bust: 1.62,
   /** the champion: shield held wide, gladius raised behind it, weight thrown onto one leg — light on her toes */
   stance(p, T, f, mix, w) {
     const b = Math.sin(T * 0.11) * 0.7, s = Math.sin(T * 0.03) * 1.4;
@@ -7306,7 +7700,7 @@ ART.elektra = {
     if (F) { this.halfCape(D, q, false); if (pony) D.ribbon(pony, 4, 1.4, C.hair); }
     FEM.legs(D, q, { c: C.skin, boot: GD, bootTop: 1.0 });
     for (const sd of ['L', 'R']) { const sg = sd === 'L' ? -1 : 1, k = q['k' + sd], hp = { x: h.x + sg * 10, y: h.y - sg * ((D.p && D.p.htilt) || 0) }, mt = lerpPt(hp, k, 0.5); D.limb(mt, k, 8.6 * k.k, 7.2 * k.k, GD, 0.05); D.ell(k.x, k.y - 1, 7.8 * k.k, 7 * k.k, 0, GD); if (D.on) { D.line([[mt.x - 9, mt.y], [mt.x + 9, mt.y]], D.ink * 1.6, C.red); D.neon([[k.x - 4, k.y - 1], [k.x + 4, k.y - 1]], 0.7, C.neon, 0.7); } }
-    FEM.sideBust(D, q, f, { skin: C.skin, size: 1.66, w: 19.4, cup: GD });
+    FEM.sideBust(D, q, f, { skin: C.skin, size: 1.62, w: 19.2, cup: GD });
     FEM.body(D, q, C.skin, { chestW: 13.5, bustW: 20.2, waistW: 9.4, hipW: 19.8 });
     FEM.midriff(D, q, C.skin);
     FEM.rear(D, q, f, { skin: C.skin, fabric: GD, trim: C.red, size: 1.08, cut: 0.25 });
@@ -7318,7 +7712,7 @@ ART.elektra = {
       if (F) D.poly([[h.x - 5, h.y - 7], [h.x + 5, h.y - 7], [h.x + 6 + wave(T, 2, 0.1), h.y + 28], [h.x - 6 + wave(T, 2, 0.1), h.y + 28]], C.red);
     });
     // asymmetric gold wrap: the right cup rides higher under a single shoulder strap
-    FEM.bust(D, q, f, { skin: C.skin, size: 1.66, cover(D, sg, B) {
+    FEM.bust(D, q, f, { skin: C.skin, size: 1.62, cover(D, sg, B) {
       const L = sg > 0 ? B.neck(0.28, -0.48, -0.18) : B.neck(0.42, -0.12, -0.26);
       B.cup(L, GD);
       if (D.on) { D.line(L, D.ink * 1.6, tone(C.gold, -0.35)); D.neon(L.slice(2, 7), 0.6, C.neon, 0.55); }
@@ -7351,7 +7745,7 @@ ART.elektra = {
  *  LILITHA — Crimson Succubus
  * ------------------------------------------------------------------------- */
 ART.lilitha = {
-  sw: 19.5, soft: { k: 0.28, d: 0.3, g: 0.4 }, hold: { hL: [-1, -100, 0.05, 1], eL: [9, -118, 0, 1], hR: [-1, -100, 0.05, 1], eR: [9, -118, 0, 1] },
+  sw: 19.5, soft: { k: 0.24, d: 0.28, g: 0.38 }, bust: 1.8, hold: { hL: [-1, -100, 0.05, 1], eL: [9, -118, 0, 1], hR: [-1, -100, 0.05, 1], eR: [9, -118, 0, 1] },
   /** the temptress: hand behind her head, the other on her hip, legs crossed, hips swaying in a slow figure-eight */
   stance(p, T, f, mix, w) {
     const s = Math.sin(T * 0.035), s2 = Math.sin(T * 0.07);
@@ -7388,15 +7782,15 @@ ART.lilitha = {
       for (const sd of ['L', 'R']) { const sg = sd === 'L' ? -1 : 1, k = q['k' + sd], ft = q['f' + sd], hp = { x: h.x + sg * 11, y: h.y - sg * ((D.p && D.p.htilt) || 0) }, top = lerpPt(hp, k, 0.32); D.limb(top, k, 10.8, 7.1 * k.k, NY, 0.2, { noAO: true, lw: 0.6 }); D.limb(k, ft, 7.1 * k.k, 5 * ft.k, NY, 0.1, { noAO: true, lw: 0.6 }); }
       for (const sd of ['L', 'R']) { const sg = sd === 'L' ? -1 : 1, k = q['k' + sd], hp = { x: h.x + sg * 10, y: h.y - sg * ((D.p && D.p.htilt) || 0) }, top = lerpPt(hp, k, 0.32); D.line([[top.x - 9.6, top.y], [top.x + 9.6, top.y]], D.ink * 2.2, C.mag); const ft = q['f' + sd]; D.poly([[ft.x + 2, ft.y - 4], [ft.x + 3, ft.y + 8], [ft.x + 4.5, ft.y - 3]], '#2a1a2a', { lw: 0.5 }); for (let i = -1; i <= 1; i++) D.poly([[ft.x + i * 3 - 1, ft.y + 2], [ft.x + i * 3.5, ft.y + 6], [ft.x + i * 3 + 1, ft.y + 2]], '#d8c8d8', { lw: 0.4 }); }
     }
-    FEM.sideBust(D, q, f, { skin: C.skin, size: 1.72, w: 19.8, cup: { c: '#24122c', k: 'soft' } });
-    FEM.body(D, q, C.skin, { chestW: 13, bustW: 20.6, waistW: 9, hipW: 20.2 });
+    FEM.sideBust(D, q, f, { skin: C.skin, size: 1.8, w: 20.4, cup: { c: '#24122c', k: 'soft' } });
+    FEM.body(D, q, C.skin, { chestW: 13, bustW: 21.4, waistW: 9, hipW: 20.4 });
     FEM.rear(D, q, f, { skin: C.skin, fabric: { c: '#24122c', k: 'gloss' }, trim: C.mag, size: 1.12, cut: 0.22 });
     // corset-leotard: laced front, ultra-high-cut hips (the cups are drawn on the bust itself)
-    const J = f.jig || { x: 0, y: 0 }, k = c.k || 1, uy = c.y + (2.4 + 1.72 * 2.7) * k + 7.1 * 1.72 * k * 0.7 + J.y * 0.5;
+    const J = f.jig || { x: 0, y: 0 }, k = c.k || 1, uy = c.y + (2.2 + 1.8 * 2.6) * k + 7.1 * 1.8 * k * 0.7 + J.y * 0.5;
     if (F) FEM.pelvis(D, q, () => D.poly([[c.x - 13, uy], [c.x - 10, c.y + 16], [h.x - 9, h.y - 14], [h.x - 19.5, h.y - 10], [h.x - 7, h.y + 4], [h.x, h.y + 12], [h.x + 7, h.y + 4], [h.x + 19.5, h.y - 10], [h.x + 9, h.y - 14], [c.x + 10, c.y + 16], [c.x + 13, uy]], SU));
     if (D.on && F) { for (let i = 0; i < 5; i++) { const y = c.y + 16 + i * 6.5; D.line([[c.x - 3, y], [c.x + 3, y + 3]], 1, C.mag); D.line([[c.x + 3, y], [c.x - 3, y + 3]], 1, C.mag); } FEM.pelvis(D, q, () => D.line([[h.x - 19.5, h.y - 10], [h.x, h.y + 12], [h.x + 19.5, h.y - 10]], D.ink * 1.6, C.mag, 0.9)); }
     if (!F) { FEM.pelvis(D, q, () => D.poly([[c.x - 14, c.y - 4], [c.x + 14, c.y - 4], [h.x + 15, h.y - 12], [h.x - 15, h.y - 12]], SU)); if (D.on) for (let i = 0; i < 6; i++) D.line([[c.x - 3, c.y + i * 7], [c.x + 3, c.y + i * 7 + 3]], 1, C.mag); }
-    FEM.bust(D, q, f, { skin: C.skin, size: 1.72, cover(D, sg, B) {
+    FEM.bust(D, q, f, { skin: C.skin, size: 1.8, cover(D, sg, B) {
       const L = B.neck(0.55, 0.12, -0.42);                      // sweetheart: dips at the cleavage, arcs over each breast
       B.cup(L, { c: '#24122c', k: 'soft' });
       if (D.on) D.line(L, D.ink * 1.9, C.mag);
@@ -7477,12 +7871,25 @@ const FXArt = {
     ctx.save(); ctx.globalAlpha = a; ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
     switch (d.type) {
       case 'dart': this.trail(ctx, v, m, p, 4, 0.03, r * 1.1, col); glow(ctx, col, P.x, P.y, r * 3.2); ctx.globalCompositeOperation = 'source-over'; this.ball3(ctx, P.x, P.y, r * 0.9, col); ctx.globalCompositeOperation = 'lighter'; glow(ctx, '#ffffff', P.x - r * 0.2, P.y - r * 0.2, r * 0.7, 0.8); break;
+      case 'vneedle': {
+        // a spinning wireframe dart: chromatic ghost trail, glowing vertices, a hot white core
+        this.trail(ctx, v, m, p, 7, 0.03, r * 0.6, '#ff3df0'); this.trail(ctx, v, m, p, 5, 0.03, r * 0.5, '#00f0ff');
+        glow(ctx, col, P.x, P.y, r * 2.4, 0.8);
+        const sp = T * 0.4, vs = [[0, -1.6, 0], [0.8, 0.5, 0.5], [-0.8, 0.5, 0.5], [0, 0.5, -0.9]].map(([x, y, z]) => { const xr = x * Math.cos(sp) + z * Math.sin(sp); return [P.x + xr * r, P.y + y * r]; });
+        for (const [cc, off] of [['#ff3df0', -1.2], ['#00f0ff', 1.2], ['#ffffff', 0]]) {
+          ctx.strokeStyle = rgba(cc, off ? 0.55 : 1); ctx.lineWidth = Math.max(1, r * (off ? 0.1 : 0.14)); ctx.beginPath();
+          for (const [a2, b2] of [[0, 1], [0, 2], [0, 3], [1, 2], [2, 3], [3, 1]]) { ctx.moveTo(vs[a2][0] + off, vs[a2][1]); ctx.lineTo(vs[b2][0] + off, vs[b2][1]); }
+          ctx.stroke();
+        }
+        for (const [x, y] of vs) glow(ctx, '#ffffff', x, y, r * 0.5, 0.9);
+        break;
+      }
       case 'needle': this.trail(ctx, v, m, p, 6, 0.035, r * 0.8, col); glow(ctx, col, P.x, P.y, r * 2.5); ctx.globalCompositeOperation = 'source-over'; this.ball3(ctx, P.x, P.y, r * 0.75, col); ctx.globalCompositeOperation = 'lighter'; break;
       case 'buck': case 'bullet': this.trail(ctx, v, m, p, d.type === 'buck' ? 3 : 7, 0.025, r * 0.7, col); break;
       case 'cannon': case 'gravbubble': case 'acid': case 'heart': case 'jaguar': case 'anchor': case 'javelin': this.trail(ctx, v, m, p, 6, 0.03, r * 0.9, col); break;
       case 'flare': this.trail(ctx, v, m, p, 9, 0.03, r * 0.9, '#ff5a2a'); break;
       case 'molotov': this.trail(ctx, v, m, p, 6, 0.03, r * 0.8, '#ff8a2a'); break;
-      case 'needleCurve': case 'lance': case 'boomer': case 'hubcap': case 'rocket': case 'orb': case 'wraith': case 'tusk': case 'trident': case 'spear':
+      case 'needleCurve': case 'lance': case 'boomer': case 'hubcap': case 'belt': case 'chair': case 'rocket': case 'orb': case 'wraith': case 'tusk': case 'trident': case 'spear':
         this.trail(ctx, v, m, p, 8, 0.03, r * (d.type === 'orb' ? 1.2 : 0.8), col);
         break;
       case 'feather': case 'kunai': case 'shuriken': case 'soul': case 'fireball': case 'rock':
@@ -7707,6 +8114,12 @@ const FXArt = {
         ctx.fillStyle = g; ctx.fillRect(P.x - w, P.y - h, w * 2, h * 2);
         ctx.fillStyle = rgba('#ffffff', 0.9); ctx.fillRect(P.x - w * 0.85, P.y - h * 0.25, w * 1.7, h * 0.5);
         for (let i = 1; i < 4; i++) { ctx.fillStyle = rgba(col, 0.3 / i); ctx.fillRect(P.x - w * 0.8, P.y - h - i * h * 1.4, w * 1.6, h * 0.4); }
+        // a perspective wireframe wall rides the scanline, with glitching data blocks
+        ctx.strokeStyle = rgba(col, 0.5); ctx.lineWidth = 1; ctx.beginPath();
+        for (let i = 0; i <= 8; i++) { const x = P.x - w + i * w / 4; ctx.moveTo(x, P.y - h); ctx.lineTo(P.x + (x - P.x) * 0.7, P.y - h * 6); }
+        for (let i = 1; i <= 3; i++) { const yy = P.y - h - i * h * 1.7, k2 = 1 - i * 0.1; ctx.moveTo(P.x - w * k2, yy); ctx.lineTo(P.x + w * k2, yy); }
+        ctx.stroke();
+        for (let i = 0; i < 6; i++) { ctx.fillStyle = rgba(i % 2 ? '#ff3df0' : '#00f0ff', 0.7); ctx.fillRect(P.x + (Math.random() - 0.5) * w * 1.8, P.y - h * (1 + Math.random() * 4), Math.max(3, w * 0.08), Math.max(2, h * 0.3)); }
         break;
       }
       case 'prism': {
@@ -7824,6 +8237,31 @@ const FXArt = {
         ctx.strokeStyle = 'rgba(26,18,10,0.6)'; ctx.beginPath(); ctx.moveTo(-rr * 0.4, -rr * 0.2); ctx.lineTo(rr * 0.1, rr * 0.1); ctx.lineTo(rr * 0.2, rr * 0.5); ctx.stroke();
         ctx.restore(); break;
       }
+      case 'chair': {
+        // a folding steel chair tumbling end over end
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.save(); ctx.translate(P.x, P.y); ctx.rotate(T * 0.25); const u = r * 0.9;
+        const st = (x0, y0, x1, y1, w) => { ctx.strokeStyle = '#1a1c22'; ctx.lineWidth = w + 2; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); ctx.strokeStyle = '#a8b0bc'; ctx.lineWidth = w; ctx.stroke(); };
+        st(-u * 0.6, -u, -u * 0.6, u, Math.max(1.5, u * 0.12)); st(u * 0.6, -u, u * 0.6, u, Math.max(1.5, u * 0.12));
+        const sg = ctx.createLinearGradient(-u * 0.6, 0, u * 0.6, 0); sg.addColorStop(0, '#6a7280'); sg.addColorStop(0.45, '#e8ecf2'); sg.addColorStop(1, '#5a6270');
+        ctx.fillStyle = sg; ctx.strokeStyle = '#1a1c22'; ctx.lineWidth = Math.max(1, u * 0.06); ctx.fillRect(-u * 0.62, -u * 0.95, u * 1.24, u * 0.55); ctx.strokeRect(-u * 0.62, -u * 0.95, u * 1.24, u * 0.55);
+        ctx.fillRect(-u * 0.68, -u * 0.05, u * 1.36, u * 0.35); ctx.strokeRect(-u * 0.68, -u * 0.05, u * 1.36, u * 0.35);
+        st(-u * 0.6, u * 0.3, u * 0.6, u, Math.max(1, u * 0.08));
+        ctx.restore(); ctx.globalCompositeOperation = 'lighter'; glow(ctx, '#ffffff', P.x, P.y, r * 0.8, 0.25);
+        break;
+      }
+      case 'belt': {
+        // the championship belt spinning flat like a disc: leather strap and a huge gold plate
+        glow(ctx, '#ffd040', P.x, P.y, r * 1.8, 0.5);
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.save(); ctx.translate(P.x, P.y); ctx.scale(1, 0.5 + 0.12 * Math.sin(T * 0.3)); ctx.rotate(T * 0.5);
+        ctx.strokeStyle = '#1a0a06'; ctx.lineWidth = r * 0.42; ctx.beginPath(); ctx.arc(0, 0, r * 0.95, 0, TAU); ctx.stroke(); ctx.strokeStyle = '#3a2214'; ctx.lineWidth = r * 0.3; ctx.stroke();
+        const gp = ctx.createRadialGradient(-r * 0.2, -r * 0.2, r * 0.05, 0, 0, r * 0.7); gp.addColorStop(0, '#fff4c0'); gp.addColorStop(0.5, '#ffd040'); gp.addColorStop(1, '#a8741a');
+        ctx.fillStyle = gp; ctx.strokeStyle = '#4a2a08'; ctx.lineWidth = Math.max(1, r * 0.06);
+        ctx.beginPath(); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU, rr = i % 2 ? r * 0.5 : r * 0.68; i ? ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); } ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#ff3ad8'; ctx.beginPath(); ctx.arc(0, 0, r * 0.18, 0, TAU); ctx.fill();
+        ctx.restore(); break;
+      }
       case 'tusk': {
         glow(ctx, '#ffe9c8', P.x, P.y, r * 1.8, 0.4);
         ctx.globalCompositeOperation = 'source-over';
@@ -7893,6 +8331,8 @@ const FXArt = {
           ctx.moveTo(A.x + nx * wA * (off + 0.5), A.y + ny * wA * (off + 0.5)); ctx.lineTo(B.x + nx * wB * (off + 0.5), B.y + ny * wB * (off + 0.5));
           ctx.lineTo(B.x + nx * wB * (off - 0.5), B.y + ny * wB * (off - 0.5)); ctx.lineTo(A.x + nx * wA * (off - 0.5), A.y + ny * wA * (off - 0.5)); ctx.closePath(); ctx.fill();
         }
+        for (let i = 0; i < 7; i++) { const t = (T * 0.9 + i / 7) % 1, P = at(t), rw = P.w * 0.95, sq = 0.35 + 0.25 * Math.sin(T * 3 + i); ctx.strokeStyle = rgba(i % 2 ? '#ff3df0' : '#00f0ff', 0.85 * a); ctx.lineWidth = Math.max(1, P.w * 0.05); ctx.beginPath(); for (let k = 0; k <= 6; k++) { const ang = k / 6 * TAU + T * 4; const x = P.x + nx * Math.cos(ang) * rw, y = P.y + ny * Math.cos(ang) * rw + Math.sin(ang) * rw * sq; k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); }
+        ctx.fillStyle = rgba('#d8ffff', 0.8 * a); ctx.font = `700 ${Math.max(8, wB * 0.12) | 0}px ${FONT}`; for (let i = 0; i < 10; i++) { const t = (T * 1.6 + i / 10) % 1, P = at(t); ctx.fillText(i % 2 ? '1' : '0', P.x + nx * P.w * Math.sin(i * 2.3), P.y + ny * P.w * Math.sin(i * 2.3)); }
         for (let i = 0; i < 14; i++) { const t = (T * 2 + i / 14) % 1, P = at(t); ctx.fillStyle = rgba('#ffffff', 0.5 * a); const s2 = Math.max(2, P.w * 0.18); ctx.fillRect(P.x + nx * P.w * vrand(-1, 1) - s2 / 2, P.y + ny * P.w * vrand(-1, 1) - s2 / 2, s2, s2); }
         break;
       case 'architect': // white-edged singularity with orbiting shards
@@ -7944,14 +8384,20 @@ const FXArt = {
         for (let i = 0; i < 7; i++) { const t = (T * 2.2 + i / 7) % 1, P = at(t); ctx.strokeStyle = rgba(i % 2 ? '#ffffff' : '#ff2a4a', 0.85 * a); ctx.lineWidth = Math.max(1.5, P.w * 0.12); ctx.beginPath(); ctx.ellipse(P.x, P.y, P.w * 1.3, P.w * 0.7, ang, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke(); }
         break;
       }
+      case 'thunderslam': { // Main Event Finisher: a thunderbolt rail crackling with stage pyro and confetti
+        ctx.strokeStyle = rgba('#ffffff', a); ctx.lineWidth = Math.max(2, wB * 0.1); ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.stroke();
+        if ((T | 0) % 3 < 2) { ctx.strokeStyle = rgba('#3ad0ff', 0.9 * a); ctx.lineWidth = Math.max(1.5, wB * 0.05); ctx.beginPath(); for (let i = 0; i <= 12; i++) { const t = i / 12, P = at(t), o = (Math.random() - 0.5) * P.w * 1.2; i ? ctx.lineTo(P.x + nx * o, P.y + ny * o) : ctx.moveTo(P.x + nx * o, P.y + ny * o); } ctx.stroke(); }
+        for (let i = 0; i < 14; i++) { const t = (T * 2 + i / 14) % 1, P = at(t), o = Math.sin(i * 3.7 + T) * P.w * 1.1; ctx.fillStyle = rgba(['#ff3ad8', '#ffe14a', '#3ad0ff', '#ffffff'][i % 4], 0.9 * a); ctx.fillRect(P.x + nx * o, P.y + ny * o, Math.max(2, P.w * 0.12), Math.max(2, P.w * 0.06)); }
+        break;
+      }
       case 'korrag': { // Primal Roar: concussive sonic rings and flying grit
         for (let i = 0; i < 8; i++) { const t = (T * 1.8 + i / 8) % 1, P = at(t); ctx.strokeStyle = rgba(i % 2 ? '#fff4d8' : '#ffb24a', (0.8 - t * 0.4) * a); ctx.lineWidth = Math.max(2, P.w * 0.22); ctx.beginPath(); ctx.ellipse(P.x, P.y, P.w * (1.1 + t * 0.6), P.w * (0.45 + t * 0.2), ang, 0, TAU); ctx.stroke(); }
         for (let i = 0; i < 6; i++) { const t = Math.random(), P = at(t), o = vrand(-1.8, 1.8) * P.w, s2 = Math.max(1.5, P.w * 0.12); ctx.fillStyle = rgba('#8a6a40', 0.9 * a); ctx.fillRect(P.x + nx * o, P.y + ny * o, s2, s2); }
         break;
       }
-      case 'cassian': { // High Noon: a white-hot rail with spinning amber rings
+      case 'reyne': { // Wrath of the Sun Disk: a white-hot rail ringed by spinning gold and turquoise sun-glyphs
         ctx.strokeStyle = rgba('#ffffff', a); ctx.lineWidth = Math.max(2, wB * 0.12); ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.stroke();
-        for (let i = 0; i < 10; i++) { const t = (T * 3.6 + i / 10) % 1, P = at(t); ctx.strokeStyle = rgba(i % 2 ? '#ffb04a' : '#fff0c8', 0.85 * a); ctx.lineWidth = Math.max(1.5, P.w * 0.08); ctx.beginPath(); ctx.ellipse(P.x, P.y, P.w * 0.9, P.w * 0.28, ang, 0, TAU); ctx.stroke(); }
+        for (let i = 0; i < 10; i++) { const t = (T * 3.6 + i / 10) % 1, P = at(t); ctx.strokeStyle = rgba(i % 2 ? '#ffc23a' : '#3ae0d0', 0.85 * a); ctx.lineWidth = Math.max(1.5, P.w * 0.08); ctx.beginPath(); ctx.ellipse(P.x, P.y, P.w * 0.9, P.w * 0.28, ang, 0, TAU); ctx.stroke(); }
         break;
       }
       case 'sangre': { // Tempest Broadside: a churning sea torrent carrying iron cannonballs, split by lightning
@@ -8149,6 +8595,46 @@ const HUD = {
     return m.mode === '2p' ? 'edge' : (DIFF[m.difficulty] || DIFF.normal).assist;
   },
   /** Most urgent unresolved attack aimed at fighter `me` that is visible now. */
+  /** Draws WHERE the incoming attack will travel, in the defender's own view, as a sweep of light that
+   *  fills in during the windup and flashes on impact. The shape answers itself:
+   *   thrust → a spear of light at your chest (step aside or duck) · overhead → a vertical cleave down your
+   *   centre (step aside) · wide → a horizontal arc at head height (duck) · low → an arc skimming the floor (hop)
+   *   · side hook → an arc swinging in from one side (move to the other). */
+  strikePreview(ctx, v, f, th, am, compact) {
+    const H = R.H, w = v.w, x0 = v.cx, lane = w * 0.26, headY = H * 0.6, chestY = H * 0.76, lowY = H * 0.94;
+    const ti = teleInfo(th.lanes), eta = Math.max(0, th.eta);
+    const p = clamp(1 - eta / (am === 'full' ? 44 : 32), 0, 1);           // windup progress → how much of the sweep is lit
+    if (p <= 0) return;
+    const now = eta <= 5, col = th.beam ? (f.opp.form.colors.beam || '#ff3355') : '#ff3355', T = R.time;
+    const base = (am === 'full' ? 0.75 : 0.55) * (compact ? 0.85 : 1);
+    // build the sweep as a polyline (centreline) with a thickness profile
+    let pts = [], thick = H * 0.05;
+    const arc = (xa, xb, y, bow) => { for (let i = 0; i <= 24; i++) { const t = i / 24; pts.push([lerp(xa, xb, t), y - Math.sin(t * Math.PI) * bow]); } };
+    switch (ti.key) {
+      case 'wide': arc(v.x - w * 0.05, v.x + w * 1.05, headY - H * 0.03, H * 0.06); thick = H * 0.06; break;                       // duck under
+      case 'low': arc(v.x - w * 0.05, v.x + w * 1.05, lowY - H * 0.02, -H * 0.03); thick = H * 0.075; break;                                    // hop over
+      case 'overhead': for (let i = 0; i <= 24; i++) { const t = i / 24; pts.push([x0 + Math.sin(t * Math.PI) * w * 0.03, lerp(-H * 0.05, H * 1.02, t)]); } thick = w * 0.11; break;   // step aside
+      case 'straight': { const ox = x0, oy = v.horizonY; for (let i = 0; i <= 24; i++) { const t = i / 24; pts.push([lerp(ox, x0, t), lerp(oy, chestY - H * 0.06, t)]); } thick = w * 0.13; break; }   // step aside or duck
+      default: {   // side hook: sweeps in from the threatened side to just past your centre
+        const fromLeft = safeLanes(th.lanes).includes('R'), xs = fromLeft ? v.x - w * 0.05 : v.x + w * 1.05, xe = x0 + (fromLeft ? 1 : -1) * lane * 0.35;
+        arc(xs, xe, headY + H * 0.05, H * 0.05); thick = H * 0.07;
+      }
+    }
+    const n = pts.length - 1, upto = Math.max(1, Math.round(n * p));
+    const ribbon = (a, b, scale, fill) => {
+      ctx.beginPath();
+      for (let i = a; i <= b; i++) { const [x, y] = pts[i], [x2, y2] = pts[Math.min(n, i + 1)], [x1, y1] = pts[Math.max(0, i - 1)], dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, tw = thick * scale * (0.35 + 0.65 * Math.sin((i / n) * Math.PI * 0.9 + 0.15)); if (i === a) ctx.moveTo(x - dy / L * tw, y + dx / L * tw); else ctx.lineTo(x - dy / L * tw, y + dx / L * tw); }
+      for (let i = b; i >= a; i--) { const [x, y] = pts[i], [x2, y2] = pts[Math.min(n, i + 1)], [x1, y1] = pts[Math.max(0, i - 1)], dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, tw = thick * scale * (0.35 + 0.65 * Math.sin((i / n) * Math.PI * 0.9 + 0.15)); ctx.lineTo(x + dy / L * tw, y - dx / L * tw); }
+      ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
+    };
+    ctx.save(); ctx.beginPath(); ctx.rect(v.x, 0, v.w, H); ctx.clip();
+    ctx.globalCompositeOperation = 'lighter';
+    ribbon(0, n, 0.55, rgba(col, 0.1 * base));                                             // the whole path, faint: where it WILL go
+    ribbon(0, upto, 0.5, rgba(col, (0.28 + 0.3 * p) * base));                              // charged so far
+    ribbon(Math.max(0, upto - 3), upto, 0.6, rgba('#ffffff', 0.35 * base));                // the leading edge
+    if (now) { const fl = 0.6 + 0.4 * Math.sin(T * 50); ribbon(0, n, 0.7, rgba('#ffffff', 0.22 * fl * base)); ribbon(0, n, 0.35, rgba(col, 0.5 * fl * base)); }
+    ctx.restore();
+  },
   threat(m, me) {
     const op = me.opp; let best = null;
     if (m.phase !== 'fight') return null;
@@ -8269,37 +8755,8 @@ const HUD = {
         if (f.counterWin > 0) { const w = gw * f.counterWin / CFG.COUNTER_WIN; ctx.fillStyle = '#ffe14a'; ctx.fillRect(v.cx - w / 2, gy - Math.max(22, H * 0.04), w, 3); }
       }
     }
-    // assist telegraph overlay
-    if (am !== 'none') {
-      const th = this.threat(m, f);
-      if (th) {
-        const urg = clamp(1 - th.eta / 40, 0.25, 1), ea = compact ? 0.6 : 1;
-        const edge = (side, col, a) => {
-          const w = v.w * (compact ? 0.07 : 0.12), h = H * (compact ? 0.07 : 0.12);
-          let gr;
-          if (side === 'L') gr = ctx.createLinearGradient(v.x, 0, v.x + w, 0);
-          else if (side === 'R') gr = ctx.createLinearGradient(v.x + v.w, 0, v.x + v.w - w, 0);
-          else if (side === 'D') gr = ctx.createLinearGradient(0, H, 0, H - h);
-          else gr = ctx.createLinearGradient(0, 0, 0, h);
-          gr.addColorStop(0, rgba(col, a)); gr.addColorStop(1, rgba(col, 0));
-          ctx.fillStyle = gr;
-          if (side === 'L') ctx.fillRect(v.x, 0, w, H); else if (side === 'R') ctx.fillRect(v.x + v.w - w, 0, w, H);
-          else if (side === 'D') ctx.fillRect(v.x, H - h, v.w, h); else ctx.fillRect(v.x, 0, v.w, h);
-        };
-        for (const l of ['L', 'R', 'D', 'H']) if (th.lanes.includes(l)) edge(l, '#ff2244', 0.45 * urg * ea);
-        if (am === 'full') {
-          for (const l of safeLanes(th.lanes)) edge(l, '#4aff7a', 0.22 * urg * ea);
-          const ti = teleInfo(th.lanes), s = answerText(th.lanes);
-          const sz = UIArt.fitText(ctx, s, v.w * 0.9, Math.max(12, H * (compact ? 0.026 : 0.03)), 900, FONT);
-          const yy = compact ? H * 0.9 : H * 0.66;
-          ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.font = `900 ${sz}px ${FONT}`;
-          const w = ctx.measureText(s).width;
-          ctx.fillRect(v.cx - w / 2 - 10, yy - sz, w + 20, sz * 1.5);
-          UIArt.text(ctx, s, v.cx, yy + sz * 0.15, sz, '#4aff7a', 'center', 900, FONT);
-          UIArt.text(ctx, th.name + ' · ' + ti.label, v.cx, yy - sz * 1.15, sz * 0.55, ti.color, 'center', 800, FONT);
-        }
-      }
-    }
+    // telegraph: the incoming strike is drawn as a shape of light around you — no words, read it and move
+    if (am !== 'none') { const th = this.threat(m, f); if (th) this.strikePreview(ctx, v, f, th, am, compact); }
     // callouts
     const list = v.st.callouts;
     for (let i = list.length - 1; i >= 0; i--) { const c = list[i]; c.t += 1; if (c.t > c.dur) list.splice(i, 1); }
@@ -8444,10 +8901,10 @@ const Controls = {
     const dev = Input.devs.touch;
     for (const b of Input.touchButtons) {
       const down = b.a === 'pad' ? false : dev.down.has(b.a);
-      if (b.shape === 'ring') this.drawRing(ctx, b, me, A, safe, danger, pulse, am === 'full');
+      if (b.shape === 'ring') this.drawRing(ctx, b, me, A, [], '', pulse, false);
       else if (b.shape === 'rect') this.drawPill(ctx, b, me, m, A, down, th);
       else {
-        const k = b.a, glowCol = (k === 'hop' && safe.includes('H') && am === 'full') ? '#4aff7a' : ((k === 'lp' || k === 'rp') && me.counterWin > 0) ? '#ffe14a' : null;
+        const k = b.a, glowCol = ((k === 'lp' || k === 'rp') && me.counterWin > 0) ? '#ffe14a' : null;
         ctx.save();
         const g = ctx.createRadialGradient(b.x - b.r * 0.3, b.y - b.r * 0.4, b.r * 0.1, b.x, b.y, b.r);
         g.addColorStop(0, down ? rgba(A, 0.55) : 'rgba(255,255,255,0.14)'); g.addColorStop(1, down ? rgba(A, 0.25) : 'rgba(0,0,0,0.45)');
@@ -8630,6 +9087,7 @@ const Game = {
     const m = new Match({ c1: a, c2: b, ctrl: [new VirtualController(), new VirtualController()], mode: 'demo', difficulty: 'normal', silent: true, seed: (Math.random() * 1e9) | 0 });
     new CPU(m, m.f[0], 'hard'); new CPU(m, m.f[1], 'hard');
     m.f[0].energy = m.f[1].energy = 60;
+    m.arena = m.f[(Math.random() * 2) | 0].base.universe;   // the demo shares one arena too
     this.demo = m; R.resetFX();
   },
   /** one shared arena per match: arcade fights on the opponent's home turf; other modes pick either
@@ -9237,7 +9695,7 @@ const Screens = {
       if (this.t < 0.8) return;
       this.navigate(evs, this.resItems.length, i => {
         const it = this.resItems[i];
-        if (it === 'REMATCH') { Net.requestRematch(); this.resItems = ['WAITING FOR OPPONENT…', 'FIND NEW OPPONENT', 'MAIN MENU']; return; }
+        if (it === 'REMATCH' && this.mode === 'online') { Net.requestRematch(); this.resItems = ['WAITING FOR OPPONENT…', 'FIND NEW OPPONENT', 'MAIN MENU']; return; }
         if (it === 'WAITING FOR OPPONENT…') return;
         if (it === 'FIND NEW OPPONENT') { Net.leave(); this.set('online'); return; }
         if (this.mode === 'online') { Net.leave(); this.set('menu'); return; }
